@@ -457,7 +457,7 @@ tpl('wall', (-0.8, 0.6, 1.55), (PX, -0.15, 1.6), 32, 2.8)
 tpl('wide', (-0.2, -1.75, 1.35), (0.05, 0.0, 1.3), 35, 5.6)
 tpl('boxcam', tuple(BOXP + Vector((0.18, -0.78, 1.32))), tuple(BOXP + Vector((0.0, 0.08, 0.84))), 30, 3.2)
 tpl('hero', tuple(H_N + Vector((-0.6, -0.95, -0.12))), tuple(H_N + Vector((0, 0, -0.2))), 40, 4.0)   # eye level now
-tpl('ecu', tuple(H_N + Vector((-0.75, -1.1, 0.0))), tuple(H_N + Vector((0, 0, -0.02))), 85, 3.5)
+tpl('ecu', tuple(H_N + Vector((-0.75, -1.1, 0.0))), tuple(H_N + Vector((0, 0, -0.02))), 85, 8.0)
 tpl('clock', tuple(CLOCK + Vector((-0.12, -0.7, -0.05))), tuple(CLOCK), 45, 2.8)
 tpl('baro', tuple(BARO + Vector((0.12, -0.7, -0.05))), tuple(BARO), 45, 2.8)
 lines = {l['i']: l for l in TL['lines']}
@@ -687,6 +687,23 @@ if MOCAP:
     _fa, _fb = (int(x) for x in arg('--frames', '1,%d' % N).split(','))
     for f_ in range(_fa, _fb + 1):                                    # pre-pass: sampling moves the scene frame
         for w_ in rig: MP[w_][f_] = mocap_pose(w_, (f_ - 1) / FPS)
+    # Caesar 28 Nov: "hands shaking". The retargeted capture carries frame-to-frame tremor (30 -> 24 fps sampling and
+    # the direction-copy solve); smooth every bone over +-3 frames (weighted, hemisphere-aligned quaternion mean).
+    _W = (0.05, 0.1, 0.2, 0.3, 0.2, 0.1, 0.05)
+    for w_ in rig:
+        sm_ = {}
+        for f_ in range(_fa, _fb + 1):
+            cur = MP[w_][f_]; out_ = {}
+            for b_, q0 in cur.items():
+                acc = Quaternion((0, 0, 0, 0)); tw = 0.0
+                for k_, wk in zip(range(-3, 4), _W):
+                    q_ = MP[w_].get(f_ + k_, {}).get(b_)
+                    if q_ is None: continue
+                    if q_.dot(q0) < 0: q_ = -q_
+                    acc = Quaternion((acc.w + wk * q_.w, acc.x + wk * q_.x, acc.y + wk * q_.y, acc.z + wk * q_.z)); tw += wk
+                acc.normalize(); out_[b_] = acc
+            sm_[f_] = out_
+        MP[w_] = sm_
 
 for f in range(1, N + 1):
     t = (f - 1) / FPS

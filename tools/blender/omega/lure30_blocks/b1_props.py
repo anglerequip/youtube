@@ -7,7 +7,7 @@ TL = json.load(open(arg('--timeline'))); N = int(math.ceil(TL['total'] * FPS))
 bpy.context.preferences.edit.keyframe_new_interpolation_type = 'LINEAR'
 theo.location = (-0.58, -0.46, 0); bpy.context.view_layer.update()           # close enough to reach the box
 H_T = theo.matrix_world @ Vector((0, -0.03, 1.56))
-def clean_regions(name, iters=4):
+def clean_regions(name, iters=8):
     """Mode filter on the painted clothing regions: a face takes the material most of its neighbours have, so
     stray patches (yellow flecks on a grey sleeve, blue blots on the bib) disappear and borders stop being ragged."""
     o = bpy.data.objects.get(name)
