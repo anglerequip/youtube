@@ -2,7 +2,7 @@ PH = Vector((0.15, -0.8, 1.3))                                             # the
 tpl('burst', (0.5, -1.6, 1.0), (0.05, -0.05, 0.62), 22, 6.0)
 tpl('boots', tuple(NF_ + Vector((0.6, -0.95, 0.2))), tuple(NF_ + Vector((-0.15, -0.05, 0.12))), 24, 3.2)
 tpl('window', (0.0, -0.35, 1.45), (0.0, D1 + 0.5, 1.5), 30, 8.0)
-tpl('phone', tuple(PH + Vector((0.02, -0.24, 0.02))), tuple(PH), 50, 2.2)
+tpl('phone', tuple(PH + Vector((0.02, -0.24, 0.02))), tuple(PH), 50, 4.5)
 tpl('float', (0.5, -1.25, 0.8), (0.12, -0.08, 0.62), 30, 4.0)
 T_OUT = word_t(4, 'outside') - 0.12
 T_PRES = word_t(5, 'Pressure') - 0.15

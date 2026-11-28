@@ -15,7 +15,7 @@ i_beats = find('# beats from the script'); i_bl = find('BLINK = {w: [] for w in 
 i_src = find("    SRC = retarget.Source("); i_ms = find('    def mocap_state(who, t):'); i_mp = find('    def mocap_pose(who, t):')
 i_set = find("                    pb_.rotation_quaternion = q_", i_mp)
 i_min = find("    hands['minute'].rotation_euler")
-out = (L[:i_act] + B('b1_props.py') + L[i_cam:i_cuts] + B('b2_cuts.py') + L[i_eo:i_mark] + B('b2b_whip.py') + L[i_mark:i_beats]
+out = (L[:i_act] + B('b0_lookdev.py') + B('b1_props.py') + L[i_cam:i_cuts] + B('b2_cuts.py') + L[i_eo:i_mark] + B('b2b_whip.py') + L[i_mark:i_beats]
        + B('b3_acting.py') + L[i_bl:i_src]
        + ["    SRC = retarget.Source(kit.asset(r'D:\\CounterPhysical\\assets-cc0\\anim\\UAL1_Standard.glb'), [kit.asset(r'D:\\CounterPhysical\\assets-cc0\\anim\\UAL2_Standard.glb')])"]
        + L[i_src + 1:i_ms] + B('b4_mocap_state.py') + L[i_mp:i_set]

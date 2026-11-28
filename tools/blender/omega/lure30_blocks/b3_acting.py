@@ -48,8 +48,20 @@ ARMS = {s: (f'upper_arm.{s}', f'forearm.{s}', f'hand.{s}') for s in 'LR'}
 OVR = {'nils': [(-1, 2.85, ARMS['L']), (4.1, 27.7, ARMS['L']), (28.95, 99, ARMS['L']),
                 (ts(8), 24.75, ARMS['R']), (ts(12), 99, ARMS['R'])],
        'theo': [(ts(3) - 0.4, ts(3) + 1.9, ARMS['L'] + ARMS['R']), (22.4, 24.9, ARMS['L'])]}
+# Caesar 28 Nov: "animation on hand movement needs work". Deliberate gestures on the key words, each held, instead of
+# the captured talking loop flapping on every line (the One Bold Chemist host holds a pose and moves on purpose).
+def gwin(who, t0, t1, pose_, bones, T=6):
+    pose(who, F(t0), pose_, T=T); OVR[who].append((t0, t1, bones))
+gwin('nils', ts(2) + 0.1, ts(2) + 1.9, G('R', -34, 22, -55, 8, 25), ARMS['R'])                      # "Every lure." palm to the pile
+gwin('nils', word_t(4, 'outside') - 0.25, word_t(4, 'outside') + 1.3, G('R', -75, 30, -10, 0), ARMS['R'], T=5)   # points at the window
+gwin('nils', ts(5) + 0.05, ts(5) + 2.9, G('R', -30, 6, -95, -5), ARMS['R'])                          # counts it off
+gwin('nils', ts(6) + 0.05, ts(6) + 2.4, G('R', -45, 14, -70, -10), ARMS['R'])                        # "the windy bank"
+gwin('theo', 0.95, 2.7, {**G('L', -12, 24, -70, 0, 35), **G('R', -12, 24, -70, 0, 35)}, ARMS['L'] + ARMS['R'])   # proud shrug
+gwin('theo', ts(7) + 0.05, ts(7) + 1.6, {**G('L', -20, 30, -60, 0, 40), **G('R', -20, 30, -60, 0, 40)}, ARMS['L'] + ARMS['R'])
+gwin('theo', ts(10) + 0.05, ts(10) + 1.4, G('R', -40, 10, -15, 0), ARMS['R'])                         # at the pile
+ARM_BONES = set(ARMS['L'] + ARMS['R'])
 def ovr(who, bone, t):
-    w = 0.0
+    w = 0.35 if bone in ARM_BONES else 0.0                            # calmer captured arms between gestures
     for (a, b, bones) in OVR[who]:
         if bone in bones:
             u = min(1.0, max(0.0, (t - a) / 0.35), max(0.0, (b - t) / 0.35)); w = max(w, u * u * (3 - 2 * u))

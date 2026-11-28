@@ -22,7 +22,7 @@
     PHONE.keyframe_insert('location', frame=f); PHONE.keyframe_insert('rotation_quaternion', frame=f)
     # the phone insert, held in its own space with a little hand drift; its pin pulses
     if ts(9) - 0.2 <= t <= 22.6:
-        PHONE_HERO.location = PH + Vector((0.004 * math.sin(t * 1.3), 0, 0.003 * math.sin(t * 1.7)))
+        PHONE_HERO.location = PH
         PHONE_HERO.rotation_euler = (math.radians(4 + 1.0 * math.sin(t * 0.9)), math.radians(-3), math.radians(2 * math.sin(t * 0.7)))
         u_ = ((t - ts(9)) % 1.0)
         mw_ = Matrix.Translation(PHONE_HERO.location) @ PHONE_HERO.rotation_euler.to_matrix().to_4x4()
