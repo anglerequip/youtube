@@ -1,0 +1,31 @@
+name: omega-collect
+# Joins the frame artifacts of an omega-render run into one near-lossless clip and attaches it to a DRAFT release
+# (drafts are visible only to repo collaborators). Nothing is published anywhere.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["render-jobs/collect.json"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: python3 -c "import json;j=json.load(open('render-jobs/collect.json'));print('run='+str(j['run_id']));print('tag='+j['tag'])" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ steps.c.outputs.run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: art
+          merge-multiple: true
+      - run: |
+          ls art | head; ls art | wc -l
+          ffmpeg -y -loglevel error -framerate 24 -start_number 1 -i art/f%04d.png -c:v libx264 -preset slow -crf 8 -pix_fmt yuv444p raw.mp4
+          ls -la raw.mp4
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ steps.c.outputs.tag }}" raw.mp4 --draft --title "${{ steps.c.outputs.tag }} (private draft, frames only)" --notes "Raw render for review. Not for publishing." --target "${GITHUB_SHA}"
