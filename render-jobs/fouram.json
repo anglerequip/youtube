@@ -1,0 +1,2 @@
+{"name": "fouram", "script": "tools/blender/omega/fouram.py", "timeline": "assets/omega/fouram/timeline.json",
+ "pct": 50, "samples": 16, "first": 1, "last": 744, "chunk": 38, "extra": ["--mocap", "--sheetface"]}

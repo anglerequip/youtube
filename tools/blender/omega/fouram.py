@@ -627,7 +627,13 @@ SUN.data.color = hexc('#a9bdf0')[:3]; SUN.data.energy = 0.9                     
 WFILL.data.color = hexc('#7a96d8')[:3]; WFILL.data.energy = 22
 sc.world.node_tree.nodes['Background'].inputs['Color'].default_value = hexc('#1a2638')
 sc.world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.16
-bpy.data.objects['lamp'].data.energy = 130                                        # the shed lamp is the key at 4 a.m.
+bpy.data.objects['lamp'].data.energy = 130
+_nl = kit.flat('night_leaf', '#16221a', rough=0.9)
+for o in BUSHES: o.data.materials.clear(); o.data.materials.append(_nl)
+for o in [o for o in bpy.data.objects if o.name.startswith(('jar', 'lidj')) and o.location.x > 0.5 and o.location.z > 1.5]:
+    bpy.data.objects.remove(o)                                               # the jars hid the clock face
+_go = bpy.data.materials.get('grass_out')
+                                        # the shed lamp is the key at 4 a.m.
 # ----------------------------------------------------------------------------------------------- cameras + cuts
 TL = json.load(open(arg('--timeline'))); N = int(math.ceil(TL['total'] * FPS))
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, N
@@ -656,6 +662,7 @@ def word_t(i, word):
 # (start, template, move); moves: ('creep', frac) | ('punch', time, lens_factor) | ('rack', near_m)
 PH = Vector((0.15, -0.8, 1.3))                                             # the phone insert, staged on its own
 def ts_dur(i): return lines[i]['dur']
+tpl('two', (-0.1, -2.15, 1.45), (0.0, 0.0, 1.18), 26, 8.0)
 tpl('window', (0.0, -0.35, 1.45), (0.25, D1 + 0.5, 1.62), 30, 8.0)
 tpl('phone', tuple(PH + Vector((0.02, -0.24, 0.02))), tuple(PH), 50, 4.5)
 tpl('theo_mcu', tuple(H_T + Vector((0.95, -0.62, -0.12))), tuple(H_T + Vector((0.02, 0, -0.28))), 40, 4.0)
@@ -1011,8 +1018,9 @@ for f in range(1, N + 1):
     # Theo's rod: held upright and eager, until "...for nothing?" lets the tip sink
     hr_t = tail('theo', 'hand.R'); fe_ = tail('theo', 'forearm.R')
     fwd = Vector(((H_N - H_T).x, (H_N - H_T).y, 0)).normalized()
-    up_d = (Vector((0, 0, 1.0)) + fwd * 0.28 + (hr_t - fe_).normalized() * 0.12).normalized()
-    dn_d = (fwd * 1.0 + Vector((0, 0, -0.42))).normalized()
+    side = tail('theo', 'shoulder.R') - tail('theo', 'shoulder.L'); side = Vector((side.x, side.y, 0)).normalized()
+    up_d = (Vector((0, 0, 1.0)) + fwd * 0.12 + side * 0.55).normalized()               # tip forward and out, clear of his face
+    dn_d = (fwd * 1.0 + side * 0.3 + Vector((0, 0, -0.42))).normalized()
     u_ = ss((t - T_DROOP) / 0.9)
     d_ = up_d.lerp(dn_d, u_).normalized()
     d_ = (d_ + Vector((0, 0, 0.012 * math.sin(t * 7.0) * (1 - u_)))).normalized()   # eager little bounce
