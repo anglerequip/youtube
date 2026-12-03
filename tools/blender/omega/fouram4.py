@@ -487,7 +487,7 @@ T_END = ts(11) - 0.1
 # Theo 1: bouncing in, rod pumped on "let's go", fist on "biting"
 TT['bounce'].k(0.0, 0.0).k(0.25, 0.05, 'io', 0.25).k(0.5, 0.0, 'io', 0.25).k(0.75, 0.04, 'io', 0.25).k(1.0, 0.0, 'io', 0.25)
 TT['armR'].k(wt(1, "let's") + 0.1, (-34.0, 18.0, -84.0), 'back', 0.35).k(wt(1, 'fish'), (-24.0, 14.0, -72.0), 'io', 0.4)
-TT['armL'].k(wt(1, 'biting') + 0.05, (-60.0, 30.0, -120.0), 'back', 0.3).k(ts(2) + 0.2, (-6.0, 9.0, -12.0), 'io', 0.45)
+TT['armL'].k(wt(1, 'biting') + 0.05, (-38.0, 48.0, -96.0), 'back', 0.3).k(ts(2) + 0.2, (-6.0, 9.0, -12.0), 'io', 0.45)
 TT['rod'].k(wt(1, "let's") + 0.1, -18.0, 'back', 0.35).k(wt(1, 'fish'), -6.0, 'io', 0.4)
 TT['brows'].k(0.3, 0.9).k(ts(2) + 0.6, 0.45, 'io', 0.5)
 TT['smile'].k(0.3, 0.95)
@@ -505,7 +505,7 @@ TT['brows'].k(wt(3, 'early'), 0.85, 'back', 0.3)
 # Nils 4: slow head shake, then a big sip
 NT['yaw'].k(wt(4, 'never') + 0.1, -9.0, 'io', 0.3).k(wt(4, 'read') + 0.1, 7.0, 'io', 0.32).k(wt(4, 'that') + 0.2, -4.0, 'io', 0.3).k(wt(4, 'book') + 0.3, 0.0, 'io', 0.3)
 NT['lid'].k(wt(4, 'pike'), 0.7, 'io', 0.3)
-NT['armR'].k(T_SIP + 0.35, (-75.0, 4.0, -118.0), 'io', 0.45).k(T_SIP + 1.05, (-40.0, 10.0, -62.0), 'io', 0.45)
+NT['armR'].k(T_SIP + 0.35, (-28.0, 14.0, -128.0), 'io', 0.45).k(T_SIP + 1.05, (-40.0, 10.0, -62.0), 'io', 0.45)
 NT['mug'].k(T_SIP + 0.35, 28.0, 'io', 0.45).k(T_SIP + 1.05, 0.0, 'io', 0.45)
 NT['pitch'].k(T_SIP + 0.4, 12.0, 'io', 0.4).k(T_SIP + 1.05, 0.0, 'io', 0.4)
 NT['lid'].k(T_SIP + 0.4, 0.15, 'io', 0.25).k(T_SIP + 1.0, 0.75, 'io', 0.3)
@@ -526,8 +526,8 @@ NT['lid'].k(ts(6), 0.8, 'io', 0.3)
 NT['brows'].k(wt(6, 'moon'), 0.45).k(te(6), 0.15)
 TT['yaw'].k(wt(6, 'sun') + 0.1, -40.0, 'io', 0.45).k(wt(6, 'and') + 0.1, 15.0, 'io', 0.5).k(te(6) + 0.3, 0.0, 'io', 0.4)
 # Nils 7: phone out of the bib pocket, held up between them
-NT['armL'].k(T_PHONE + 0.25, (-20.0, -18.0, -120.0), 'io', 0.35).k(T_PHONE + 0.75, (-58.0, -8.0, -88.0), 'back', 0.4)\
-    .k(te(8) + 0.25, (-58.0, -8.0, -88.0)).k(te(8) + 0.75, (-6.0, 10.0, -14.0), 'io', 0.45)
+NT['armL'].k(T_PHONE + 0.25, (-20.0, -18.0, -110.0), 'io', 0.35).k(T_PHONE + 0.75, (-42.0, -14.0, -66.0), 'back', 0.4)\
+    .k(te(8) + 0.25, (-42.0, -14.0, -66.0)).k(te(8) + 0.75, (-6.0, 10.0, -14.0), 'io', 0.45)
 NT['phone'].k(T_PHONE + 0.25, 0.0, 'io', 0.01).k(T_PHONE + 0.3, 1.0, 'io', 0.05).k(te(8) + 0.75, 1.0).k(te(8) + 0.8, 0.0, 'io', 0.05)
 NT['pitch'].k(wt(7, 'scores'), -8.0, 'io', 0.4).k(te(8) + 0.3, 0.0, 'io', 0.4)
 NT['smile'].k(wt(8, 'two'), 0.45, 'io', 0.4)
@@ -652,6 +652,10 @@ for f in range(1, N + 1):
     fwd_n = Vector((math.sin(-hz) * -1, -math.cos(hz), 0)); side_n = Vector((math.cos(hz), math.sin(hz), 0))
     hR = NILS.arm['R'][2].matrix_world @ Vector((0.0, -0.045, -0.065))     # in front of the palm of the big hand
     MUG_PIV.location = hR + fwd_n * 0.03
+    sipw = smoother(NT['mug'](t) / 28.0)          # during the sip the mug goes to his lips, not to wherever the long arm ends
+    if sipw > 0.001:
+        lips = NILS.mouth_o.matrix_world.translation + fwd_n * 0.09 + Vector((0, 0, -0.07))
+        MUG_PIV.location = MUG_PIV.location.lerp(lips.lerp(MUG_PIV.location, 0.3), sipw)
     MUG_PIV.rotation_euler = (math.radians(NT['mug'](t)) * math.cos(hz), math.radians(NT['mug'](t)) * math.sin(hz), hz + math.radians(150))
     ph = NT['phone'](t)
     PHONE.scale = (ph * 1.4,) * 3 if ph > 0.01 else (0.0001, 0.0001, 0.0001)
@@ -728,7 +732,7 @@ for k_, cu_ in enumerate(CUTS):
         tg2 = tg_ + Vector((0, 0, 0.18 if nm_.startswith('nils') else 0.13)); lo2 = tg2 + (lo_ - tg_) * 1.32
         CUTS[k_] = (t0_, nm_, lo2, tg2) + tuple(cu_[4:])
     elif nm_ in ('two', 'end'):
-        tg2 = tg_ + Vector((0, 0, 0.12)); lo2 = tg2 + (lo_ - tg_) * 1.08 + Vector((0, 0, 0.1))
+        tg2 = tg_ + Vector((0, 0, 0.2)); lo2 = tg2 + (lo_ - tg_) * 0.9 + Vector((0, 0, 0.06))
         CUTS[k_] = (t0_, nm_, lo2, tg2) + tuple(cu_[4:])
 def phone_cam():
     """an insert that follows the phone in Nils's hand, framed so the hand is in the picture"""

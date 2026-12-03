@@ -215,11 +215,9 @@ def build(M=None, pos=(0, 0, 0), face=0.0, name='nils'):
         toe = dk.tapered_box(f'{name}_toe{sx}', 0.25, 0.17, 0.2, 0.12, 0.11, M['boot'], subsurf=0)
         tb = toe.modifiers.new('bev', 'BEVEL'); tb.width = 0.03; tb.segments = 2
         toe.location = (sx * 0.13, -0.19, 0.035); own(toe, root)
-        for t_ in range(5):
-            tr = dk.tapered_box(f'{name}_tread{sx}_{t_}', 0.27, 0.035, 0.27, 0.035, 0.02, M['sole'], subsurf=0)
-            tr.location = (sx * 0.13, -0.24 + t_ * 0.085, -0.012); own(tr, root, 0.002)
-        so = dk.tapered_box(f'{name}_sole{sx}', 0.26, 0.44, 0.26, 0.44, 0.04, M['sole'], subsurf=0)
-        so.location = (sx * 0.13, -0.06, 0.0); own(so, root, 0.003)
+        # the sole follows the boot outline (a rectangular slab read as a model stand in the wide shots)
+        so = dk.prism(f'{name}_sole{sx}', [(0.0, 0.131, 0.222, 0, -0.06), (0.035, 0.131, 0.222, 0, -0.06)], sides=8, mat=M['sole'], jitter=0.0)
+        so.location = (sx * 0.14, 0, 0); own(so, root, 0.003)
     # overall legs: baggy faceted tubes down to the boot tops
     for sx in (-1, 1):
         lg = dk.prism(f'{name}_leg{sx}', [(-0.43, 0.1), (-0.36, 0.14), (-0.24, 0.148), (-0.1, 0.15), (0.0, 0.15)],

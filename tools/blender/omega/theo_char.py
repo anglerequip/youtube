@@ -132,7 +132,8 @@ def build(M, pos=(0, 0, 0), face=0.0, name='theo'):
         b = dk.prism(f'{name}_welly{sx}', [(0.0, 0.1, 0.17, 0, -0.05), (0.07, 0.1, 0.16, 0, -0.04), (0.14, 0.085, 0.1, 0, -0.01),
                                            (0.38, 0.095, 0.095), (0.4, 0.1, 0.1)], sides=10, mat=M['welly'], jitter=0.05, seed=7 + sx)
         b.location = (sx * 0.1, 0, 0); own(b, root)
-        so = dk.tapered_box(f'{name}_wsole{sx}', 0.2, 0.36, 0.2, 0.36, 0.03, M['sole'], subsurf=0); so.location = (sx * 0.1, -0.05, 0); own(so, root, 0.003)
+        so = dk.prism(f'{name}_wsole{sx}', [(0.0, 0.105, 0.178, 0, -0.05), (0.028, 0.105, 0.178, 0, -0.05)], sides=10, mat=M['sole'], jitter=0.0)
+        so.location = (sx * 0.1, 0, 0); own(so, root, 0.003)
     # skinny jeans
     for sx in (-1, 1):
         lg = dk.prism(f'{name}_leg{sx}', [(-0.5, 0.066), (-0.3, 0.07), (-0.1, 0.08), (0.02, 0.09)], sides=9, mat=M['jeans'], jitter=0.06, seed=17 + sx)
