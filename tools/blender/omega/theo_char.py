@@ -1,6 +1,6 @@
 """Theo, the eager young angler, designed to stand next to Caesar's Nils Brack in the same drawn style:
-tall and lanky against Nils's stout block, narrow head with a pointed chin and a small upturned nose, big round
-glasses, freckles, a brown fringe poking out of a teal knit beanie with a pompom, a yellow rain jacket that flares
+tall and lanky against Nils's stout block, a friendly open face with a soft jaw, a small button nose, warm brown
+eyes and a few freckles, a brown fringe poking out of a teal knit beanie with a pompom, a yellow rain jacket that flares
 at the hem, skinny jeans and big green wellies.   import theo_char; T = theo_char.build(M)"""
 import math
 import bpy, bmesh
@@ -12,7 +12,7 @@ from nils_brack import empty, hand, seg_box, line_world
 def materials(M):
     C = kit.hexc
     M.update(
-        tskin=dk.toon('tskin', C('#efc2a0'), thr=-0.35), tnose=dk.toon('tnose', C('#e8a184'), thr=-0.35),
+        tskin=dk.toon('tskin', C('#efc2a0'), thr=-0.35), tnose=dk.toon('tnose', C('#eebb99'), thr=-0.35), iris=dk._em_mat('iris', C('#4a3020')),
         hair=dk.toon('hair', C('#7a4526'), thr=-0.2), beanie=dk.toon('beanie', C('#2c8f86'), thr=-0.2),
         jacket=dk.toon('jacket', C('#e9b931'), thr=-0.1), jeans=dk.toon('jeans', C('#33466a'), thr=-0.1),
         welly=dk.toon('welly', C('#3f6e3a'), thr=-0.1), frame=dk._em_mat('frame', C('#1d1916')),
@@ -27,12 +27,12 @@ def build_head(M):
     def fn(v):
         x, y, z = v.x / R, v.y / R, v.z / R
         front = max(0.0, -y)
-        x *= 0.78; y *= 0.84; z *= 1.12 if z > 0 else 1.3
-        if z < 0:                                   # tapers to a pointed chin
-            k = min(1.0, -z / 1.3)
-            x *= 1 - 0.42 * k ** 1.4
-            y *= 1 - 0.15 * k
-            y -= 0.1 * k * front
+        x *= 0.82; y *= 0.86; z *= 1.1 if z > 0 else 1.04
+        if z < 0:                                   # a soft, gently tapered jaw with a rounded chin
+            k = min(1.0, -z / 1.04)
+            x *= 1 - 0.3 * k ** 1.6
+            y *= 1 - 0.1 * k
+            y -= 0.05 * k * front
         if z > 0.35: x *= 1 + 0.05 * (z - 0.35)      # a big rounded forehead
         if -0.1 < z < 0.2 and 0.15 < abs(x) < 0.6: y += 0.04 * front
         return Vector((x * R, y * R, z * R))
@@ -47,46 +47,35 @@ def build_head(M):
     def stroke(name, pts, w=0.0015, out=0.0012, mat=None):
         return line_world(name, [surf(x, z, out)[0] for x, z in pts], mat or dark, w)
     # nose: small, upturned
-    nv = [(-0.012, 0.0, 0.03), (0.012, 0.0, 0.03), (0.0, 0.02, 0.034),
-          (-0.02, -0.032, -0.01), (0.02, -0.032, -0.01), (0.0, -0.045, -0.002), (-0.016, 0.0, -0.016), (0.016, 0.0, -0.016)]
-    nf = [(0, 1, 4, 5, 3), (1, 2, 7, 4), (2, 0, 3, 6), (3, 5, 4, 7, 6), (0, 2, 1), (6, 7, 2)]
-    bm = bmesh.new(); vs = [bm.verts.new(c) for c in nv]
-    for f in nf:
-        try: bm.faces.new([vs[i] for i in f])
-        except ValueError: pass
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    nose = kit.from_bm('t_nose', bm, M['tnose'], smooth_angle=30)
-    p_, _ = surf(0, -0.012, -0.006); nose.location = p_; dk.hull(nose, INK, 0.0025)
-    # eyes: big and bright behind round glasses
+    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=16, radius=1.0)
+    for v in bm.verts:
+        c = v.co; v.co = Vector((c.x * 0.013, c.y * 0.015 - 0.003 * max(0.0, -c.z), c.z * 0.012))
+    nose = kit.from_bm('t_nose', bm, M['tnose'], smooth_angle=80)
+    p_, _ = surf(0, -0.008, -0.004); nose.location = p_ + Vector((0, -0.002, 0)); dk.hull(nose, INK, 0.002)
+    # eyes: warm almond eyes with brown irises and a catch light, an upper lid line; no glasses (Caesar, 4 Dec: too dorky)
     eyes = []
     for sx in (-1, 1):
-        c, _ = surf(sx * 0.04, 0.026, 0.0)
-        e = kit.cyl(f't_eye{sx}', 0.019, 0.006, loc=tuple(c), rot=(math.radians(90), 0, 0), seg=32, mat=M['white'], bev=0)
-        i = kit.cyl(f't_iris{sx}', 0.0095, 0.004, loc=tuple(c + Vector((0, -0.004, 0))), rot=(math.radians(90), 0, 0), seg=24, mat=dark, bev=0)
-        g = kit.cyl(f't_glint{sx}', 0.003, 0.002, loc=tuple(c + Vector((0.004, -0.0065, 0.004))), rot=(math.radians(90), 0, 0), seg=12, mat=M['white'], bev=0)
+        c, _ = surf(sx * 0.038, 0.024, 0.0)
+        e = kit.cyl(f't_eye{sx}', 0.0152, 0.005, loc=tuple(c), rot=(math.radians(90), 0, 0), seg=32, mat=M['white'], bev=0)
+        e.scale = (1.1, 0.9, 1.0)
+        i = kit.cyl(f't_iris{sx}', 0.0108, 0.004, loc=tuple(c + Vector((0, -0.0035, -0.0006))), rot=(math.radians(90), 0, 0), seg=24, mat=M['iris'], bev=0)
+        g = kit.cyl(f't_glint{sx}', 0.0028, 0.002, loc=tuple(c + Vector((0.0032, -0.006, 0.0034))), rot=(math.radians(90), 0, 0), seg=12, mat=M['white'], bev=0)
         eyes.append((e, i, g))
-        ring = bpy.data.objects.new(f't_glass{sx}', None)
-        bm = bmesh.new(); bmesh.ops.create_circle(bm, segments=40, radius=0.03)
-        me = bpy.data.meshes.new(f't_glassm{sx}'); bm.to_mesh(me); bm.free()
-        gl = bpy.data.objects.new(f't_glass{sx}', me); bpy.context.scene.collection.objects.link(gl)
-        sk = gl.modifiers.new('skin', 'SKIN')
-        for vtx in me.skin_vertices[0].data: vtx.radius = (0.0032, 0.0032)
-        gl.data.materials.append(M['frame'])
-        gl.rotation_euler = (math.radians(90), 0, 0); gl.location = tuple(c + Vector((0, -0.016, 0)))
-    line_world('t_bridge', [surf(-0.011, 0.03, 0.017)[0], surf(0, 0.034, 0.02)[0], surf(0.011, 0.03, 0.017)[0]], M['frame'], 0.0028)
-    # brows, grin, freckles
+        stroke(f't_lid{sx}', [(sx * 0.024, 0.027), (sx * 0.031, 0.035), (sx * 0.044, 0.036), (sx * 0.054, 0.029)], w=0.0028, out=0.0025)
+    # brows, smile, a few freckles
     brows = []
     for sx in (-1, 1):
-        brows.append(stroke(f't_brow{sx}', [(sx * 0.022, 0.066), (sx * 0.04, 0.073), (sx * 0.058, 0.068)], w=0.0035, out=0.004, mat=M['hair']))
-    mouth = stroke('t_mouth', [(-0.03, -0.05), (-0.012, -0.062), (0.012, -0.062), (0.03, -0.05)], w=0.0024)
-    for k, (x, z) in enumerate(((-0.05, -0.008), (-0.06, -0.016), (-0.044, -0.02), (0.05, -0.008), (0.06, -0.016), (0.044, -0.02))):
+        brows.append(stroke(f't_brow{sx}', [(sx * 0.02, 0.058), (sx * 0.036, 0.066), (sx * 0.054, 0.063)], w=0.0032, out=0.004, mat=M['hair']))
+    mouth = stroke('t_mouth', [(-0.026, -0.05), (-0.01, -0.06), (0.01, -0.06), (0.026, -0.05)], w=0.0022)
+    stroke('t_dimple', [(0.03, -0.044), (0.033, -0.05)], w=0.0011)
+    for k, (x, z) in enumerate(((-0.046, -0.004), (-0.054, -0.012), (0.046, -0.004), (0.054, -0.012))):
         c, _ = surf(x, z, 0.0008)
-        kit.cyl(f't_freckle{k}', 0.0028, 0.001, loc=tuple(c), rot=(math.radians(90), 0, 0), seg=10, mat=M['freckle'], bev=0)
+        kit.cyl(f't_freckle{k}', 0.0022, 0.001, loc=tuple(c), rot=(math.radians(90), 0, 0), seg=10, mat=M['freckle'], bev=0)
     # ears: big
     for sx in (-1, 1):
         hit, loc, nor, _ = head.evaluated_get(dg).ray_cast(Vector((sx, 0.01, 0.0)), Vector((-sx, 0, 0)))
-        ear = kit.cyl(f't_ear{sx}', 0.03, 0.012, loc=(loc.x + sx * 0.004, 0.012, 0.0), rot=(0, math.radians(90), 0), seg=32, mat=M['tskin'], bev=0.004)
-        ear.scale = (1.0, 0.85, 1.3); ear.rotation_euler = (0, math.radians(90), sx * math.radians(-18)); dk.hull(ear, INK, 0.003)
+        ear = kit.cyl(f't_ear{sx}', 0.024, 0.011, loc=(loc.x + sx * 0.004, 0.012, 0.0), rot=(0, math.radians(90), 0), seg=32, mat=M['tskin'], bev=0.004)
+        ear.scale = (1.0, 0.85, 1.25); ear.rotation_euler = (0, math.radians(90), sx * math.radians(-8)); dk.hull(ear, INK, 0.003)
     # fringe: a few chunky locks poking out under the beanie
     for k, (x, ang) in enumerate(((-0.06, 25), (-0.035, 8), (-0.008, -12), (0.02, 14), (0.05, -6))):
         lk = dk.tapered_box(f't_lock{k}', 0.034, 0.016, 0.006, 0.008, 0.024, M['hair'], subsurf=0)
