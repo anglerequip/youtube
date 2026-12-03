@@ -470,7 +470,7 @@ NT['tilt'].k(wt(2, 'they'), -7.0, 'io', 0.35).k(ts(4), 0.0, 'io', 0.5)
 NT['smile'].k(ts(2), 0.0, 'io', 0.3)
 # Theo 3: chest out, thumb to his own chest, chin up
 TT['lean'].k(wt(3, 'early') + 0.15, -7.0, 'back', 0.35).k(ts(4) + 0.4, 0.0, 'io', 0.5)
-TT['armL'].k(wt(3, 'bird'), (-35.0, -12.0, -125.0), 'back', 0.35).k(ts(4) + 0.4, (-6.0, 9.0, -12.0), 'io', 0.5)
+TT['armL'].k(wt(3, 'bird'), (-28.0, -30.0, -128.0), 'back', 0.35).k(ts(4) + 0.4, (-6.0, 9.0, -12.0), 'io', 0.5)
 TT['pitch'].k(wt(3, 'pike'), 10.0, 'back', 0.3).k(ts(4) + 0.4, 0.0, 'io', 0.5)
 TT['brows'].k(wt(3, 'early'), 0.85, 'back', 0.3)
 # Nils 4: slow head shake, then a big sip
@@ -604,7 +604,7 @@ for f in range(1, N + 1):
     if t < T_END:
         ROD.parent = THEO.arm['R'][2]
         ROD.location = (0, -0.01, 0.0)
-        ROD.rotation_euler = (math.radians(TT['rod'](t)), 0, math.radians(-8))
+        ROD.rotation_euler = (math.radians(TT['rod'](t)), 0, math.radians(-15))
         ROD.scale = (1, 1, 1)
     else:
         ROD.scale = (0.0001, 0.0001, 0.0001)
@@ -669,7 +669,7 @@ def cut(t0, name, loc, tgt, lens, fstop=5.6, creep=0.04, push=None):
 # Theo medium close-up, from Nils's side
 cut(0.0, 'theo_a', HT0 + Vector((0.5, -1.4, -0.12)), HT0 + Vector((0.02, 0, -0.24)), 62, 4.0, 0.06, (wt(1, 'biting'), 1.15))
 cut(ts(2) - 0.15, 'nils_a', HN0 + Vector((-0.42, -1.3, 0.0)), HN0 + Vector((0, 0, -0.18)), 64, 4.0, 0.03, (wt(2, 'they'), 1.18))
-cut(ts(3) - 0.15, 'theo_b', HT0 + Vector((0.35, -1.25, -0.05)), HT0 + Vector((0.02, 0, -0.16)), 72, 4.0, 0.05, None)
+cut(ts(3) - 0.15, 'theo_b', HT0 + Vector((0.4, -1.35, -0.05)), HT0 + Vector((0.02, 0, -0.24)), 60, 4.0, 0.05, None)
 cut(ts(4) - 0.15, 'two', MID + Vector((0.05, -2.2, -0.15)), MID + Vector((0.0, 0.2, -0.22)), 38, 8.0, 0.04, None)
 cut(ts(5) - 0.15, 'theo_c', HT0 + Vector((0.6, -1.3, -0.08)), HT0 + Vector((0.02, 0, -0.2)), 60, 4.0, 0.03, (wt(5, 'when'), 1.15))
 cut(ts(6) - 0.15, 'nils_b', HN0 + Vector((-0.6, -1.45, -0.05)), HN0 + Vector((0, 0, -0.24)), 52, 4.0, 0.03, None)
