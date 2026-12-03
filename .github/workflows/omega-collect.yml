@@ -24,7 +24,7 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg >/dev/null
       - run: |
           ls art | head; ls art | wc -l
-          ffmpeg -y -loglevel error -framerate 24 -start_number 1 -i art/f%04d.png -c:v libx264 -preset slow -crf 8 -pix_fmt yuv444p raw.mp4
+          ffmpeg -y -loglevel error -framerate 24 -pattern_type glob -i 'art/f*.png' -c:v libx264 -preset slow -crf 8 -pix_fmt yuv444p raw.mp4
           ls -la raw.mp4
       - env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
