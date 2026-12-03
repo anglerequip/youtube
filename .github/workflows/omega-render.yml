@@ -3,7 +3,7 @@ name: omega-render
 on:
   push:
     branches: ["claude/**"]
-    paths: ["render-jobs/*.json"]
+    paths: ["render-jobs/*.json", "!render-jobs/collect.json"]
   workflow_dispatch:
 jobs:
   plan:
