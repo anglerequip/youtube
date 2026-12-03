@@ -58,7 +58,7 @@ M = dict(
     beam=mat('beam', '#33241b', 0.8), bench=mat('bench', '#6e4b31', 0.6), rug=mat('rug', '#3f6a6e', 0.9),
     frame=mat('frame', '#2c2019', 0.6), sky=mat('sky', '#1d2f52', 1.0, emit=0.9), moon=mat('moon', '#f4eed6', 1.0, emit=6.0),
     star=mat('star', '#fff8e8', 1.0, emit=8.0), tree=mat('tree', '#0e1a1a', 1.0), glass=mat('glass', '#9fb8d8', 0.05),
-    clockface=mat('clockface', '#efe8d8', 0.6), ink=mat('ink', '#1e1c1a', 0.5), brass=mat('brass', '#b8903f', 0.35, metal=0.7),
+    clockface=mat('clockface', '#efe8d8', 0.6), ink=mat('ink', '#1e1c1a', 0.5), brass=mat('brass', '#c99a3e', 0.55),
     red=mat('red', '#b6552a', 0.5), shade=mat('shade', '#4c6b3a', 0.5), bulb=mat('bulb', '#ffd9a0', 0.3, emit=25.0),
     pot=mat('pot', '#2b2f33', 0.35, metal=0.4), card=mat('card', '#e2d9ba', 0.7), olive=mat('olive', '#748c3f', 0.6),
     skin_n=mat('skin_n', '#e7b08c', 0.5), skin_t=mat('skin_t', '#f0c39e', 0.5), cheek=mat('cheek', '#e8957f', 0.6),
@@ -217,18 +217,32 @@ for nm, L, w in (('hour', 0.095, 0.018), ('minute', 0.14, 0.011)):
     rbox(f'hand_{nm}', (w, 0.005, L), (0, 0, L / 2 - 0.015), M['ink'], parent=piv, bev=0.002)
     hands[nm] = piv
 sphere('clock_pin', 0.012, tuple(CLOCK + Vector((0, -0.07, 0))), M['ink'], seg=16, rings=8)
-# barometer above the bench
+# barometer above the bench: a clean cartoon dial on a wooden plaque (Caesar, 3 Dec: the brass and lettering version looked buggy)
 BARO = Vector((1.55, WALL_Y - 0.04, 1.72))
-torus('baro_ring', 0.15, 0.025, M['brass'], loc=tuple(BARO + Vector((0, -0.03, 0))), rot=(math.pi / 2, 0, 0))
-kit.cyl('baro_face', 0.15, 0.03, loc=tuple(BARO + Vector((0, -0.02, 0))), rot=(math.pi / 2, 0, 0), seg=48, mat=M['clockface'], bev=0)
-for k, (word, a) in enumerate((('RAIN', -50), ('CHANGE', 0), ('FAIR', 50))):
-    r_ = math.radians(a)
-    t_ = kit.text_mesh(f'baro_t{k}', word, 0.026, tuple(BARO + Vector((0.095 * math.sin(r_), -0.037, 0.095 * math.cos(r_)))),
-                       (math.pi / 2, 0, -0.0), M['ink'], font_bold=False)
-    t_.rotation_euler = (math.pi / 2, -r_, 0)
-needle = empty('baro_needle', tuple(BARO + Vector((0, -0.045, 0))))
-rbox('needle', (0.008, 0.004, 0.12), (0, 0, 0.045), M['red'], parent=needle, bev=0.001)
-sphere('baro_pin', 0.012, tuple(BARO + Vector((0, -0.05, 0))), M['brass'], seg=16, rings=8)
+rbox('baro_plaque', (0.4, 0.03, 0.4), tuple(BARO + Vector((0, 0.005, 0))), M['bench'], bev=0.05)
+lathe('baro_rim', [(0.0, -0.02), (0.16, -0.02), (0.172, -0.008), (0.172, 0.008), (0.16, 0.02), (0.0, 0.02)], M['brass'],
+      loc=tuple(BARO + Vector((0, -0.03, 0)))).rotation_euler = (math.pi / 2, 0, 0)
+kit.cyl('baro_face', 0.142, 0.01, loc=tuple(BARO + Vector((0, -0.048, 0))), rot=(math.pi / 2, 0, 0), seg=64, mat=M['clockface'], bev=0)
+FACE_Y = -0.054
+for k in range(11):
+    a_ = math.radians(-70 + 14 * k); big = k in (0, 5, 10)
+    rbox(f'baro_tick{k}', (0.007 if big else 0.005, 0.003, 0.022 if big else 0.013),
+         tuple(BARO + Vector((0.112 * math.sin(a_), FACE_Y, 0.112 * math.cos(a_)))), M['ink'], bev=0.001, rot=(0, a_, 0))
+# rain on the left, sun on the right: icons instead of small words
+r_ = math.radians(-48); c_ = BARO + Vector((0.072 * math.sin(r_), FACE_Y - 0.004, 0.072 * math.cos(r_)))
+sphere('baro_drop', 0.016, tuple(c_ + Vector((0, 0, -0.004))), mat('drop', '#4c7680', 0.5), seg=24, rings=16, scale=(1, 0.4, 1))
+kit.cyl('baro_drop_tip', 0.0155, 0.022, loc=tuple(c_ + Vector((0, 0, 0.012))), rot=(0, 0, 0), seg=24, mat=M.get('drop') or bpy.data.materials['drop'], bev=0, r2=0.0005).scale = (1, 0.4, 1)
+r_ = math.radians(48); c_ = BARO + Vector((0.072 * math.sin(r_), FACE_Y - 0.004, 0.072 * math.cos(r_)))
+sun_m = mat('sun', '#e2b23a', 0.5)
+kit.cyl('baro_sun', 0.014, 0.004, loc=tuple(c_), rot=(math.pi / 2, 0, 0), seg=32, mat=sun_m, bev=0)
+for k in range(8):
+    a_ = 2 * math.pi * k / 8
+    rbox(f'baro_ray{k}', (0.004, 0.003, 0.008), tuple(c_ + Vector((0.024 * math.sin(a_), 0, 0.024 * math.cos(a_)))), sun_m, bev=0.001, rot=(0, a_, 0))
+needle = empty('baro_needle', tuple(BARO + Vector((0, FACE_Y - 0.01, 0))))
+rbox('needle', (0.009, 0.004, 0.115), (0, 0, 0.035), M['red'], parent=needle, bev=0.002)
+kit.cyl('needle_tip', 0.012, 0.022, loc=(0, 0, 0.1), rot=(0, 0, 0), seg=4, mat=M['red'], bev=0, r2=0.0005).parent = needle
+bpy.data.objects['needle_tip'].scale = (1, 0.3, 1)
+kit.cyl('baro_pin', 0.016, 0.012, loc=tuple(BARO + Vector((0, FACE_Y - 0.016, 0))), rot=(math.pi / 2, 0, 0), seg=32, mat=M['brass'], bev=0.002)
 # a rod rack on the left wall and a pike-shaped sign: quiet set dressing
 for k in range(3):
     kit.cyl(f'rack_rod{k}', 0.008, 1.9, loc=(-WALL_X + 0.08, 0.6 - k * 0.14, 1.05), rot=(0, 0.08, 0), seg=12, mat=M['rod'], bev=0)
