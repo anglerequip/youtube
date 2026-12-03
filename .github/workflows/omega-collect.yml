@@ -21,6 +21,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: art
           merge-multiple: true
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg >/dev/null
       - run: |
           ls art | head; ls art | wc -l
           ffmpeg -y -loglevel error -framerate 24 -start_number 1 -i art/f%04d.png -c:v libx264 -preset slow -crf 8 -pix_fmt yuv444p raw.mp4
