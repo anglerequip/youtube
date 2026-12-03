@@ -89,19 +89,19 @@ def build_head(M):
         ear.scale = (1.0, 0.85, 1.3); ear.rotation_euler = (0, math.radians(90), sx * math.radians(-18)); dk.hull(ear, INK, 0.003)
     # fringe: a few chunky locks poking out under the beanie
     for k, (x, ang) in enumerate(((-0.06, 25), (-0.035, 8), (-0.008, -12), (0.02, 14), (0.05, -6))):
-        lk = dk.tapered_box(f't_lock{k}', 0.034, 0.016, 0.006, 0.008, 0.032, M['hair'], subsurf=0)
-        p_, _ = surf(x, 0.1, 0.0); lk.location = p_ + Vector((0, -0.024, 0.008))
+        lk = dk.tapered_box(f't_lock{k}', 0.034, 0.016, 0.006, 0.008, 0.024, M['hair'], subsurf=0)
+        p_, _ = surf(x, 0.1, 0.0); lk.location = p_ + Vector((0, -0.02, -0.006))
         lk.rotation_euler = (math.radians(180 - 12), math.radians(ang), 0); dk.hull(lk, INK, 0.0025)
     # side hair behind the ears and at the nape
     for k, (sx, y, z, rz) in enumerate(((-1, 0.03, 0.07, -10), (-1, 0.07, 0.065, 15), (1, 0.03, 0.07, 10), (1, 0.07, 0.065, -15), (-1, 0.11, 0.06, 0), (1, 0.11, 0.06, 0))):
-        loc, nor = Vector((sx * (0.094 - 0.12 * max(0.0, y - 0.03)), y, z)), Vector((sx, 0, 0))
+        loc, nor = Vector((sx * (0.084 - 0.14 * max(0.0, y - 0.03)), y, z - 0.012)), Vector((sx, 0, 0))
         sh = dk.tapered_box(f't_side{k}', 0.03, 0.022, 0.008, 0.01, 0.05, M['hair'], subsurf=0)
         sh.location = loc + nor * 0.004 + Vector((0, 0, 0.012)); sh.rotation_euler = (math.radians(180), math.radians(sx * 10), math.radians(rz)); dk.hull(sh, INK, 0.0025)
     # beanie: teal knit with a cuff and a pompom
     bn = kit.lathe('t_beanie', [(0.0, 0.2), (0.06, 0.195), (0.1, 0.17), (0.12, 0.13), (0.124, 0.075)], seg=64, mat=M['beanie'], angle=180)
-    bn.location = (0, 0.012, 0.04); bn.rotation_euler = (math.radians(-12), 0, math.radians(4))
+    bn.location = (0, 0.008, 0.03); bn.rotation_euler = (math.radians(-12), 0, math.radians(4)); bn.scale = (0.8, 0.82, 0.88)
     cf = kit.lathe('t_bcuff', [(0.122, 0.0), (0.136, 0.012), (0.138, 0.036), (0.126, 0.05)], seg=64, mat=M['beanie'], angle=180)
-    cf.location = (0, 0.012, 0.07); cf.rotation_euler = bn.rotation_euler
+    cf.location = (0, 0.008, 0.058); cf.rotation_euler = bn.rotation_euler; cf.scale = (0.8, 0.82, 0.9)
     pp = dk.prism('t_pompom', [(-0.03, 0.001), (-0.025, 0.022), (0.0, 0.034), (0.025, 0.022), (0.03, 0.001)], sides=12, mat=M['beanie'], jitter=0.12, seed=4)
     for o in (bn, cf, pp): dk.hull(o, INK, 0.004)
     bpy.context.view_layer.update()
