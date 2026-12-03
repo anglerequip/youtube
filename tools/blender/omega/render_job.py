@@ -7,7 +7,11 @@ A job file (render-jobs/<name>.json) names the script, its timeline and quality,
 Rendering only; nothing here uploads or publishes."""
 import glob, json, os, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-jobs = sorted(glob.glob(os.path.join(R, 'render-jobs', '*.json')), key=os.path.getmtime)
+def _commit_time(f):
+    # file mtimes are all equal on a fresh checkout, so order job files by their last commit instead
+    t = subprocess.run(['git', '-C', R, 'log', '-1', '--format=%ct', '--', f], capture_output=True, text=True).stdout.strip()
+    return (int(t) if t else 0, os.path.getmtime(f))
+jobs = sorted((f for f in glob.glob(os.path.join(R, 'render-jobs', '*.json')) if not f.endswith('collect.json')), key=_commit_time)
 J = json.load(open(jobs[-1])); name = os.path.splitext(os.path.basename(jobs[-1]))[0]
 if J.get('name'): name = J['name']
 if sys.argv[1] == 'plan':
