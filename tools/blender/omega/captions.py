@@ -14,8 +14,10 @@ START = int(sys.argv[sys.argv.index('--start') + 1]) if '--start' in sys.argv el
 TL = json.load(open(tl_path))
 FONT = ImageFont.truetype(next(f for f in (r'C:\Windows\Fonts\arial.ttf', '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf', '/usr/share/fonts/opentype/inter/Inter-Medium.otf') if os.path.exists(f)), 92)       # reviewer c2: regular grotesk, ~7 % height
 
+DROP = {int(x) for x in sys.argv[sys.argv.index('--drop') + 1].split(',')} if '--drop' in sys.argv else set()   # lines an end card already shows
 groups = []
 for L in TL['lines']:
+    if L['i'] in DROP: continue
     ws = [(w['w'], w['s'] + L['start'], w['e'] + L['start']) for w in L['words']]
     # 'www .anglermind .com' -> one token
     merged = []
