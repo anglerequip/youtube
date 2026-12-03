@@ -76,6 +76,7 @@ M = dict(
     beanie=mat('beanie', '#2f9a8f', 0.85), jacket=mat('jacket', '#efc136', 0.5), zip=mat('zip', '#c99c22', 0.5),
     jeans=mat('jeans', '#34476a', 0.8), boots_t=mat('boots_t', '#3d6e3a', 0.55), hair_t=mat('hair_t', '#8a4f2a', 0.8),
     glasses=mat('glasses', '#1c1c1c', 0.3), rod=mat('rod', '#24302a', 0.35), cork=mat('cork', '#c7a172', 0.8),
+    nose_t=mat('nose_t', '#e6a083', 0.5),
     reel=mat('reel', '#9aa2a8', 0.3, metal=0.8), phone=mat('phone', '#1b1d20', 0.3), mug2=mat('mug2', '#d9c7a0', 0.35),
 )
 def screen_mat():
@@ -332,15 +333,15 @@ NILS = build_char('nils', dict(
     pos=(0.62, 0.15, 0), face=-32, hip=0.42, leg_x=0.1, leg_r=0.075, legs=M['overall'], boots=M['boots_n'],
     torso=[(0.0, -0.06), (0.17, -0.05), (0.24, 0.05), (0.27, 0.2), (0.26, 0.34), (0.22, 0.46), (0.15, 0.53), (0.0, 0.55)],
     depth=0.9, body=M['shirt'], sh_z=0.9, head_r=0.215, skin=M['skin_n'],
-    eye_yaw=0.33, eye_pitch=0.1, eye_r=0.03, brow_up=0.22, brow_r=0.017, brow_len=0.075, brow=M['brow_n'],
-    nose_pitch=-0.06, nose_r=0.06, nose_m=M['skin_n'], nose_s=(1.0, 0.85, 0.85), mouth_pitch=-0.3, mouth_w=0.05, mouth_k=1.0,
+    eye_yaw=0.37, eye_pitch=0.1, eye_r=0.03, brow_up=0.22, brow_r=0.017, brow_len=0.075, brow=M['brow_n'],
+    nose_pitch=-0.06, nose_r=0.05, nose_m=M['skin_n'], nose_s=(1.0, 0.85, 0.85), mouth_pitch=-0.3, mouth_w=0.05, mouth_k=1.0,
     sh_x=0.24, arm_r=0.055, upper=0.2, fore=0.19, hand_r=0.062, sleeve=M['shirt']))
 THEO = build_char('theo', dict(
     pos=(-0.62, 0.05, 0), face=30, hip=0.8, leg_x=0.085, leg_r=0.058, legs=M['jeans'], boots=M['boots_t'],
     torso=[(0.0, -0.08), (0.15, -0.07), (0.175, 0.05), (0.175, 0.3), (0.185, 0.45), (0.17, 0.52), (0.12, 0.56), (0.0, 0.58)],
     depth=0.82, body=M['jacket'], sh_z=1.32, head_r=0.19, skin=M['skin_t'],
     eye_yaw=0.32, eye_pitch=0.04, eye_r=0.034, brow_up=0.27, brow_r=0.012, brow_len=0.06, brow=M['hair_t'],
-    nose_pitch=-0.12, nose_r=0.032, nose_m=M['skin_t'], nose_s=(1.0, 0.9, 0.9), mouth_pitch=-0.4, mouth_w=0.042,
+    nose_pitch=-0.12, nose_r=0.032, nose_m=M['nose_t'], nose_s=(1.0, 0.9, 0.9), mouth_pitch=-0.4, mouth_w=0.042,
     sh_x=0.2, arm_r=0.045, upper=0.28, fore=0.25, hand_r=0.052, sleeve=M['jacket']))
 
 # Nils: overall bib and straps, grey beard and moustache, orange knit cap
@@ -458,7 +459,8 @@ def toonify(m):
     ramp = N_.new('ShaderNodeValToRGB'); ramp.color_ramp.interpolation = 'CONSTANT'
     E = ramp.color_ramp.elements
     E[0].position = 0.0; E[0].color = (0, 0, 0, 1)
-    E[1].position = 0.5 + TOON_T * 0.5; E[1].color = (1, 1, 1, 1)
+    thr = FACE_T if m.name.startswith(FACE_MATS) else TOON_T
+    E[1].position = 0.5 + thr * 0.5; E[1].color = (1, 1, 1, 1)
     mr = N_.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = -1; mr.inputs['From Max'].default_value = 1
     L_.new(dot.outputs['Value'], mr.inputs['Value']); L_.new(mr.outputs['Result'], ramp.inputs[0])
     mix = N_.new('ShaderNodeMix'); mix.data_type = 'RGBA'
@@ -466,13 +468,15 @@ def toonify(m):
     mix.inputs['B'].default_value = base
     L_.new(ramp.outputs['Color'], mix.inputs['Factor']); L_.new(mix.outputs['Result'], em.inputs['Color'])
     em.inputs['Strength'].default_value = 1.0
+FACE_MATS = ('skin', 'cheek', 'beard', 'brow', 'nose', 'mouth', 'hair')
+FACE_T = -0.75
 TOON_T = float(arg('--toon', '-0.15'))   # dot(normal, key) below this is shade
 KEY = tuple(Vector((-0.45, -0.55, 0.7)).normalized())   # from the lamp side, toward the lens, from above
 for m in list(bpy.data.materials): toonify(m)
 for l in bpy.data.lights: l.use_shadow = False
 def line_w(o):
     n = o.name
-    if n.startswith(('nils_', 'theo_')): return 0.0065
+    if n.startswith(('nils_', 'theo_')): return 0.008
     if n.startswith(('wall', 'floor', 'ceil', 'beam', 'bat', 'win', 'rug')): return 0.012
     return 0.006
 SKIP = ('eye', 'pupil', 'glint', 'hl', 'glass', 'lens', 'mouth', 'tongue', 'cheek', 'brow', 'star', 'sky', 'moon', 'tree',
@@ -548,7 +552,7 @@ T_TOAST = wt(10, 'coffee') - 0.1
 T_END = ts(11) - 0.1
 
 # Theo 1: bouncing in, rod pumped on "let's go", fist on "biting"
-TT['bounce'].k(0.0, 0.0)
+TT['bounce'].k(0.0, 0.0).k(0.25, 0.05, 'io', 0.25).k(0.5, 0.0, 'io', 0.25).k(0.75, 0.04, 'io', 0.25).k(1.0, 0.0, 'io', 0.25)
 TT['armR'].k(wt(1, "let's") + 0.1, (-34.0, 18.0, -84.0), 'back', 0.35).k(wt(1, 'fish'), (-24.0, 14.0, -72.0), 'io', 0.4)
 TT['armL'].k(wt(1, 'biting') + 0.05, (-60.0, 30.0, -120.0), 'back', 0.3).k(ts(2) + 0.2, (-6.0, 9.0, -12.0), 'io', 0.45)
 TT['rod'].k(wt(1, "let's") + 0.1, -18.0, 'back', 0.35).k(wt(1, 'fish'), -6.0, 'io', 0.4)
@@ -669,13 +673,13 @@ def apply(c, T, f, t, who):
         if base is None:
             bp['base'] = tuple(bp.location); base = bp['base']
         bv = Vector(base)
-        bp.location = bv + Vector((0, 0, 0.022 * br))
+        bp.location = bv + Vector((0, 0, 0.034 * br))
         rot = bp.get('rot0')
         if rot is None: bp['rot0'] = tuple(bp.rotation_euler); rot = bp['rot0']
-        bp.rotation_euler = Euler((rot[0], rot[1] + sx * math.radians(18 * bt), rot[2]), 'XYZ')
+        bp.rotation_euler = Euler((rot[0], rot[1] + sx * math.radians(26 * bt), rot[2]), 'XYZ')
     sm = T['smile'](t)
     op = min(1.0, env * 1.25) if talk else 0.0
-    c.mouth_o.scale = (1.0 + 0.25 * sm - 0.2 * op, 0.4, 0.14 + 0.5 * op + max(0.0, -sm) * 0.05)
+    c.mouth_o.scale = (1.0 + 0.5 * sm - 0.2 * op, 0.4, 0.16 + 0.8 * op + max(0.0, -sm) * 0.08)
     c.mouth_o.location = (0, 0, 0.004 * sm)
 
 def key_all(objs, f):
@@ -722,7 +726,8 @@ for f in range(1, N + 1):
     tn = wt(6, 'weather') - 0.1
     ang = 32.0 if t < tn else 32.0 - 58.0 * (1 - (1 - min(1.0, (t - tn) / 0.9)) ** 3) + 4.0 * math.exp(-3 * max(0, t - tn - 0.9)) * math.sin(14 * max(0, t - tn - 0.9))
     needle.rotation_euler = (0, math.radians(ang), 0)
-    mins = 0.3 + 1.7 * t / TL['total']
+    t_tick = te(8) + 1.05                     # the minute hand clicks to 4:02 during the clock insert
+    mins = 1.0 if t < t_tick else 2.0 + 0.35 * math.exp(-9 * (t - t_tick)) * math.cos(22 * (t - t_tick))
     hands['minute'].rotation_euler = (0, math.radians(6 * mins), 0)
     hands['hour'].rotation_euler = (0, math.radians(120 + 0.5 * mins), 0)
     key_all(NOBJ + TOBJ + PROPS, f)
@@ -759,10 +764,10 @@ CUTS = []
 def cut(t0, name, loc, tgt, lens, fstop=5.6, creep=0.04, push=None):
     CUTS.append((t0, name, Vector(loc) if loc is not None else None, Vector(tgt) if tgt is not None else None, lens, fstop, creep, push))
 # Theo medium close-up, from Nils's side
-cut(0.0, 'theo_a', HT0 + Vector((0.5, -1.4, -0.12)), HT0 + Vector((0.02, 0, -0.24)), 62, 4.0, 0.06, (wt(1, 'biting'), 1.15))
+cut(0.0, 'theo_a', HT0 + Vector((0.5, -1.4, -0.12)), HT0 + Vector((0.02, 0, -0.2)), 72, 4.0, 0.06, (wt(1, 'biting'), 1.15))
 cut(ts(2) - 0.15, 'nils_a', HN0 + Vector((-0.42, -1.3, 0.0)), HN0 + Vector((0, 0, -0.18)), 64, 4.0, 0.03, (wt(2, 'they'), 1.18))
 cut(ts(3) - 0.15, 'theo_b', HT0 + Vector((0.4, -1.35, -0.05)), HT0 + Vector((0.02, 0, -0.24)), 60, 4.0, 0.05, None)
-cut(ts(4) - 0.15, 'two', MID + Vector((0.05, -2.2, -0.15)), MID + Vector((0.0, 0.2, -0.22)), 38, 8.0, 0.04, None)
+cut(ts(4) - 0.15, 'two', MID + Vector((0.05, -2.75, -0.2)), MID + Vector((0.0, 0.2, -0.16)), 42, 8.0, 0.04, None)
 cut(ts(5) - 0.15, 'theo_c', HT0 + Vector((0.6, -1.3, -0.08)), HT0 + Vector((0.02, 0, -0.2)), 60, 4.0, 0.03, (wt(5, 'when'), 1.15))
 cut(ts(6) - 0.15, 'nils_b', HN0 + Vector((-0.6, -1.45, -0.05)), HN0 + Vector((0, 0, -0.24)), 52, 4.0, 0.03, None)
 cut(wt(6, 'sun') - 0.15, 'window', Vector((WX - 0.45, 0.7, 1.4)), Vector((WX + 0.05, WALL_Y + 1, 1.8)), 30, 8.0, 0.06, None)
@@ -772,7 +777,7 @@ cut(ts(8) - 0.1, 'phone', None, None, 45, 4.5, 0.0, None)
 cut(te(8) + 0.05, 'clock', CLOCK + Vector((-0.1, -0.95, -0.12)), CLOCK + Vector((0, 0, -0.02)), 60, 2.8, 0.05, None)
 cut(wt(9, 'four') + 0.45, 'theo_d', HT0 + Vector((0.55, -1.5, -0.2)), HT0 + Vector((0.0, 0, -0.36)), 50, 4.0, 0.03, None)
 cut(ts(10) - 0.15, 'nils_d', HN0 + Vector((-0.45, -1.35, 0.0)), HN0 + Vector((0, 0, -0.16)), 58, 4.0, 0.02, (T_TOAST, 1.12))
-cut(T_END, 'end', MID + Vector((0.0, -2.2, -0.15)), MID + Vector((0.0, 0.2, -0.2)), 40, 8.0, 0.05, None)
+cut(T_END, 'end', MID + Vector((0.0, -2.75, -0.2)), MID + Vector((0.0, 0.2, -0.16)), 42, 8.0, 0.05, None)
 
 def phone_cam():
     """an insert that follows the phone in Nils's hand, framed so the hand is in the picture"""

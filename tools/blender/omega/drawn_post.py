@@ -23,7 +23,7 @@ def paper(h, w, seed):
     fibre = np.asarray(Image.fromarray(fibre.astype(np.float32)).resize((w, h), Image.BILINEAR))
     blot = ndimage.gaussian_filter(r.standard_normal((h // 16, w // 16)), 2.0)
     blot = np.asarray(Image.fromarray(blot.astype(np.float32)).resize((w, h), Image.BILINEAR))
-    p = 1.0 + 0.010 * tooth / tooth.std() + 0.010 * fibre / fibre.std() + 0.025 * blot / blot.std()
+    p = 1.0 + 0.010 * tooth / tooth.std() + 0.010 * fibre / fibre.std() + 0.012 * blot / blot.std()
     return p.astype(np.float32)
 
 
