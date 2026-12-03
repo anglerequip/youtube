@@ -133,8 +133,27 @@ def build_head(M):
     cuff = kit.lathe('cuff', [(0.128, 0.0), (0.142, 0.012), (0.144, 0.04), (0.132, 0.055)], seg=64, mat=cap, angle=180)
     cuff.location = (0, 0.008, 0.06); cuff.rotation_euler = (math.radians(-8), 0, 0)
     for o in (capm, cuff): dk.hull(o, INK, 0.004)
+    # drawn knit ribs on the cap and the cuff
+    bpy.context.view_layer.update()
+    for k in range(22):
+        a = 2 * math.pi * k / 22
+        ca, sa = math.cos(a), math.sin(a)
+        pts = [(0.1312, 0.065), (0.1302, 0.1), (0.1245, 0.128), (0.1105, 0.148)]
+        line_world(f'rib{k}', [capm.matrix_world @ Vector((r * ca, r * sa, z)) for r, z in pts], dark, 0.0011)
+        line_world(f'crib{k}', [cuff.matrix_world @ Vector((r * ca, r * sa, z)) for r, z in ((0.1445, 0.008), (0.1462, 0.026), (0.1445, 0.046))], dark, 0.001)
     objs = [o for o in bpy.data.objects if o not in before]
     return objs, dict(head=head)
+
+
+def line_world(name, pts, mat, w=0.0015, parent=None):
+    """A drawn ink stroke through world points."""
+    cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = w; cu.bevel_resolution = 1
+    sp = cu.splines.new('BEZIER'); sp.bezier_points.add(len(pts) - 1)
+    for bp, p_ in zip(sp.bezier_points, pts):
+        bp.co = p_; bp.handle_left_type = bp.handle_right_type = 'AUTO'
+    o = bpy.data.objects.new(name, cu); bpy.context.scene.collection.objects.link(o); cu.materials.append(mat)
+    o.parent = parent
+    return o
 
 
 def empty(name, loc=(0, 0, 0), parent=None):
@@ -166,7 +185,7 @@ def hand(name, M, sx, parent):
         fx = (-0.027 + k * 0.018)
         L = 0.055 - abs(k - 1.3) * 0.006
         f1 = dk.prism(f'{name}_f{k}', [(0, 0.0095), (-L * 0.55, 0.0095), (-L, 0.0082)], sides=8, mat=M['skin'], smooth_angle=60)
-        f1.location = (fx, -0.004, -0.083); f1.rotation_euler = (math.radians(-28 - 6 * k), 0, 0); objs.append(f1)
+        f1.location = (fx, -0.004, -0.072); f1.rotation_euler = (math.radians(-28 - 6 * k), 0, 0); objs.append(f1)
     th = dk.prism(f'{name}_thumb', [(0, 0.011), (-0.03, 0.011), (-0.05, 0.0095)], sides=8, mat=M['skin'], smooth_angle=60)
     th.location = (sx * -0.036, -0.014, -0.03); th.rotation_euler = (math.radians(-35), sx * math.radians(-28), 0); objs.append(th)
     for o in objs:
@@ -193,6 +212,12 @@ def build(M=None, pos=(0, 0, 0), face=0.0, name='nils'):
         b = dk.prism(f'{name}_boot{sx}', [(0.0, 0.125, 0.21, 0, -0.06), (0.06, 0.13, 0.215, 0, -0.065), (0.13, 0.125, 0.18, 0, -0.045),
                                           (0.2, 0.11, 0.11, 0, 0.0), (0.33, 0.112, 0.112)], sides=8, mat=M['boot'], jitter=0.05, seed=3 + sx)
         b.location = (sx * 0.14, 0, 0); own(b, root)
+        toe = dk.tapered_box(f'{name}_toe{sx}', 0.25, 0.17, 0.2, 0.12, 0.11, M['boot'], subsurf=0)
+        tb = toe.modifiers.new('bev', 'BEVEL'); tb.width = 0.03; tb.segments = 2
+        toe.location = (sx * 0.13, -0.19, 0.035); own(toe, root)
+        for t_ in range(5):
+            tr = dk.tapered_box(f'{name}_tread{sx}_{t_}', 0.27, 0.035, 0.27, 0.035, 0.02, M['sole'], subsurf=0)
+            tr.location = (sx * 0.13, -0.24 + t_ * 0.085, -0.012); own(tr, root, 0.002)
         so = dk.tapered_box(f'{name}_sole{sx}', 0.26, 0.44, 0.26, 0.44, 0.04, M['sole'], subsurf=0)
         so.location = (sx * 0.13, -0.06, 0.0); own(so, root, 0.003)
     # overall legs: baggy faceted tubes down to the boot tops
@@ -200,6 +225,9 @@ def build(M=None, pos=(0, 0, 0), face=0.0, name='nils'):
         lg = dk.prism(f'{name}_leg{sx}', [(-0.43, 0.1), (-0.36, 0.14), (-0.24, 0.148), (-0.1, 0.15), (0.0, 0.15)],
                       sides=10, mat=M['olive'], jitter=0.14, seed=11 + sx)
         lg.location = (sx * 0.14, 0, 0); own(lg, hips)
+    for sx in (-1, 1):
+        for k, (z0, z1, dx) in enumerate(((-0.12, -0.2, 0.05), (-0.26, -0.33, -0.04), (-0.05, -0.1, -0.06))):
+            line_world(f'{name}_fold{sx}_{k}', [Vector((sx * 0.14 + dx, -0.16, z0)), Vector((sx * 0.14 + dx * 0.3, -0.165, (z0 + z1) / 2)), Vector((sx * 0.14 - dx * 0.4, -0.16, z1))], M['dark'], 0.0022, hips)
     seat = dk.prism(f'{name}_seat', [(-0.12, 0.25, 0.19), (0.0, 0.27, 0.2), (0.14, 0.27, 0.2)], sides=10, mat=M['olive'], jitter=0.06, seed=5)
     own(seat, hips)
     # shirt torso: a barrel chest
