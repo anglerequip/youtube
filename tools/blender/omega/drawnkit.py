@@ -21,7 +21,7 @@ def ink_material(rgba=(0.035, 0.022, 0.016, 1)):
     return m
 
 
-def toon(name, base, thr=-0.15, key=KEY, tint=SHADOW_TINT):
+def toon(name, base, thr=-0.15, key=KEY, tint=SHADOW_TINT, mid_gap=0.5):
     """base: linear RGBA. Shade where dot(normal, key) < thr."""
     m = bpy.data.materials.new(name); m.use_nodes = True
     nt = m.node_tree; N, L = nt.nodes, nt.links; [N.remove(x) for x in list(N)]
@@ -32,11 +32,15 @@ def toon(name, base, thr=-0.15, key=KEY, tint=SHADOW_TINT):
     mr = N.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = -1; mr.inputs['From Max'].default_value = 1
     L.new(dot.outputs['Value'], mr.inputs['Value'])
     ramp = N.new('ShaderNodeValToRGB'); ramp.color_ramp.interpolation = 'CONSTANT'
-    E = ramp.color_ramp.elements; E[0].position = 0; E[0].color = (0, 0, 0, 1); E[1].position = 0.5 + thr * 0.5; E[1].color = (1, 1, 1, 1)
+    E = ramp.color_ramp.elements; E[0].position = 0; E[1].position = 0.5 + thr * 0.5
     L.new(mr.outputs['Result'], ramp.inputs[0])
-    mix = N.new('ShaderNodeMix'); mix.data_type = 'RGBA'
-    mix.inputs['A'].default_value = (base[0] * tint[0], base[1] * tint[1], base[2] * tint[2], 1); mix.inputs['B'].default_value = base
-    L.new(ramp.outputs['Color'], mix.inputs['Factor']); L.new(mix.outputs['Result'], em.inputs['Color'])
+    # three painted values: shade, mid and light. The middle band lets the faceted folds read as planes.
+    ramp.color_ramp.elements.new(min(0.98, 0.5 + (thr + mid_gap) * 0.5))
+    E = ramp.color_ramp.elements
+    sh = (base[0] * tint[0], base[1] * tint[1], base[2] * tint[2], 1)
+    md = tuple(b_ * 0.86 + 0.0 for b_ in base[:3]) + (1,)
+    E[0].color = sh; E[1].color = md; E[2].color = base
+    L.new(ramp.outputs['Color'], em.inputs['Color'])
     return m
 
 

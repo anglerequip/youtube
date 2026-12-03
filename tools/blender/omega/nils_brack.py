@@ -149,6 +149,14 @@ def parent_local(objs, piv):
         if o.parent is None: o.parent = piv
 
 
+def seg_box(name, p0, p1, w, t, mat):
+    """A flat strip from p0 to p1 (strap pieces)."""
+    p0, p1 = Vector(p0), Vector(p1); L = (p1 - p0).length
+    o = dk.tapered_box(name, w, t, w, t, L, mat, subsurf=0)
+    o.location = p0; o.rotation_euler = (p1 - p0).normalized().to_track_quat('Z', 'Y').to_euler()
+    return o
+
+
 def hand(name, M, sx, parent):
     """A big working hand: a squarish palm, four thick fingers in a relaxed curl, a thumb. Hangs down from the wrist."""
     objs = []
@@ -171,12 +179,12 @@ def build(M=None, pos=(0, 0, 0), face=0.0, name='nils'):
     head_objs, H = build_head(M)
     P = {}
     root = empty(f'{name}_root', pos); root.rotation_euler = (0, 0, math.radians(face))
-    hips = empty(f'{name}_hips', (0, 0, 0.8), root); chest = empty(f'{name}_chest', (0, 0, 0.22), hips)
-    neck = empty(f'{name}_neck', (0, 0.01, 0.3), chest)
+    hips = empty(f'{name}_hips', (0, 0, 0.74), root); chest = empty(f'{name}_chest', (0, 0, 0.22), hips)
+    neck = empty(f'{name}_neck', (0, 0.01, 0.36), chest)
     headp = empty(f'{name}_head', (0, 0, 0.2), neck); headp.scale = (1.6, 1.6, 1.6)   # a big stylised head, as on the sheet
     parent_local(head_objs, headp)
     P.update(root=root, hips=hips, chest=chest, neck=neck, head=headp)
-    def own(o, par, w=0.0055):
+    def own(o, par, w=0.008):
         o.parent = par; dk.hull(o, INK, w); return o
     nk = kit.cyl(f'{name}_neckm', 0.085, 0.15, loc=(0, 0, -0.01), seg=32, mat=M['skin'], bev=0); own(nk, neck)
     sw = kit.cyl(f'{name}_sweater', 0.095, 0.05, loc=(0, 0, -0.06), seg=32, mat=M['sweater'], bev=0.008); own(sw, neck)
@@ -184,18 +192,18 @@ def build(M=None, pos=(0, 0, 0), face=0.0, name='nils'):
     for sx in (-1, 1):
         b = dk.prism(f'{name}_boot{sx}', [(0.0, 0.125, 0.21, 0, -0.06), (0.06, 0.13, 0.215, 0, -0.065), (0.13, 0.125, 0.18, 0, -0.045),
                                           (0.2, 0.11, 0.11, 0, 0.0), (0.33, 0.112, 0.112)], sides=8, mat=M['boot'], jitter=0.05, seed=3 + sx)
-        b.location = (sx * 0.13, 0, 0); own(b, root)
+        b.location = (sx * 0.14, 0, 0); own(b, root)
         so = dk.tapered_box(f'{name}_sole{sx}', 0.26, 0.44, 0.26, 0.44, 0.04, M['sole'], subsurf=0)
         so.location = (sx * 0.13, -0.06, 0.0); own(so, root, 0.003)
     # overall legs: baggy faceted tubes down to the boot tops
     for sx in (-1, 1):
-        lg = dk.prism(f'{name}_leg{sx}', [(-0.5, 0.098), (-0.42, 0.12), (-0.28, 0.128), (-0.12, 0.132), (0.0, 0.135)],
-                      sides=9, mat=M['olive'], jitter=0.09, seed=11 + sx)
-        lg.location = (sx * 0.125, 0, 0); own(lg, hips)
+        lg = dk.prism(f'{name}_leg{sx}', [(-0.43, 0.1), (-0.36, 0.14), (-0.24, 0.148), (-0.1, 0.15), (0.0, 0.15)],
+                      sides=10, mat=M['olive'], jitter=0.14, seed=11 + sx)
+        lg.location = (sx * 0.14, 0, 0); own(lg, hips)
     seat = dk.prism(f'{name}_seat', [(-0.12, 0.25, 0.19), (0.0, 0.27, 0.2), (0.14, 0.27, 0.2)], sides=10, mat=M['olive'], jitter=0.06, seed=5)
     own(seat, hips)
     # shirt torso: a barrel chest
-    tor = dk.prism(f'{name}_torso', [(0.06, 0.26, 0.19), (0.22, 0.29, 0.21), (0.36, 0.28, 0.2), (0.45, 0.2, 0.15), (0.5, 0.1, 0.09)],
+    tor = dk.prism(f'{name}_torso', [(0.06, 0.27, 0.2), (0.22, 0.3, 0.22), (0.38, 0.3, 0.21), (0.5, 0.26, 0.18), (0.58, 0.14, 0.11), (0.6, 0.09, 0.08)],
                    sides=10, mat=M['shirt'], jitter=0.07, seed=7)
     own(tor, hips)
     # bib: the broad front panel with its pocket, sitting on the chest
@@ -205,8 +213,9 @@ def build(M=None, pos=(0, 0, 0), face=0.0, name='nils'):
     pk.location = (0, -0.232, 0.26); pk.rotation_euler = (math.radians(-6), 0, 0); own(pk, hips, 0.003)
     # straps over the shoulders, brass buckles at the bib, and the float on his left strap
     for sx in (-1, 1):
-        st = dk.tapered_box(f'{name}_strapF{sx}', 0.045, 0.012, 0.045, 0.012, 0.2, M['strap'], subsurf=0)
-        st.location = (sx * 0.14, -0.2, 0.43); st.rotation_euler = (math.radians(-28), sx * math.radians(-6), 0); own(st, hips, 0.003)
+        for k, (a_, b_) in enumerate((((sx * 0.14, -0.215, 0.43), (sx * 0.17, -0.19, 0.5)), ((sx * 0.17, -0.19, 0.5), (sx * 0.19, -0.07, 0.585)),
+                                       ((sx * 0.19, -0.07, 0.585), (sx * 0.18, 0.12, 0.55)), ((sx * 0.18, 0.12, 0.55), (sx * 0.12, 0.2, 0.2)))):
+            own(seg_box(f'{name}_strap{sx}_{k}', a_, b_, 0.05, 0.014, M['strap']), hips, 0.003)
         bk = dk.tapered_box(f'{name}_buckle{sx}', 0.055, 0.014, 0.055, 0.014, 0.04, M['brass'], subsurf=0)
         bk.location = (sx * 0.14, -0.232, 0.425); own(bk, hips, 0.0025)
     fl = kit.cyl(f'{name}_float_red', 0.026, 0.035, loc=(0.135, -0.245, 0.33), seg=24, mat=M['red'], bev=0.012, r2=0.012); own(fl, hips, 0.003)
@@ -215,20 +224,20 @@ def build(M=None, pos=(0, 0, 0), face=0.0, name='nils'):
     # collar points and the sweater at the neck
     for sx in (-1, 1):
         co = dk.tapered_box(f'{name}_collar{sx}', 0.1, 0.02, 0.03, 0.02, 0.06, M['shirt'], subsurf=0)
-        co.location = (sx * 0.06, -0.09, 0.47); co.rotation_euler = (math.radians(-55), sx * math.radians(20), 0); own(co, hips, 0.003)
+        co.location = (sx * 0.07, -0.08, 0.57); co.rotation_euler = (math.radians(-55), sx * math.radians(20), 0); own(co, hips, 0.003)
     # arms: shoulder -> elbow -> hand pivots, faceted sleeves with a rolled cuff
     P['arm'] = {}
     for sx, side in ((-1, 'R'), (1, 'L')):
-        sh = empty(f'{name}_sh{side}', (sx * 0.31, 0, 0.18), chest)
-        up = dk.prism(f'{name}_upper{side}', [(0.06, 0.06), (0.0, 0.082), (-0.14, 0.08), (-0.28, 0.072)], sides=9, mat=M['shirt'], jitter=0.08, seed=21 + sx)
+        sh = empty(f'{name}_sh{side}', (sx * 0.31, 0, 0.27), chest)
+        up = dk.prism(f'{name}_upper{side}', [(0.07, 0.05), (0.03, 0.09), (-0.14, 0.092), (-0.28, 0.082)], sides=9, mat=M['shirt'], jitter=0.08, seed=21 + sx)
         own(up, sh)
         el = empty(f'{name}_el{side}', (0, 0, -0.28), sh)
-        fo = dk.prism(f'{name}_fore{side}', [(0.03, 0.07), (-0.12, 0.072), (-0.22, 0.066)], sides=9, mat=M['shirt'], jitter=0.1, seed=31 + sx)
+        fo = dk.prism(f'{name}_fore{side}', [(0.03, 0.08), (-0.12, 0.082), (-0.22, 0.074)], sides=9, mat=M['shirt'], jitter=0.1, seed=31 + sx)
         own(fo, el)
-        cuff = dk.prism(f'{name}_cuff{side}', [(-0.2, 0.082), (-0.255, 0.082)], sides=9, mat=M['shirt'], jitter=0.04, seed=41 + sx)
+        cuff = dk.prism(f'{name}_cuff{side}', [(-0.2, 0.09), (-0.255, 0.09)], sides=9, mat=M['shirt'], jitter=0.04, seed=41 + sx)
         own(cuff, el, 0.003)
         ha = empty(f'{name}_hand{side}', (0, 0, -0.26), el)
-        hand(f'{name}_hand{side}', M, sx, ha); ha.scale = (1.5, 1.5, 1.5)
+        hand(f'{name}_hand{side}', M, sx, ha); ha.scale = (2.0, 2.0, 2.0)
         sh.rotation_euler = (0, sx * math.radians(-11), 0); el.rotation_euler = (math.radians(12), 0, 0)
         P['arm'][side] = (sh, el, ha)
     P['M'] = M
