@@ -81,3 +81,29 @@ def tapered_box(name, w0, d0, w1, d1, h, mat=None, subsurf=2, shear=(0, 0)):
          (-w1 / 2 + sx, -d1 / 2 + sy, h), (w1 / 2 + sx, -d1 / 2 + sy, h), (w1 / 2 + sx, d1 / 2 + sy, h), (-w1 / 2 + sx, d1 / 2 + sy, h)]
     f = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
     return cage(name, v, f, mat, subsurf)
+
+
+def prism(name, rings, sides=9, mat=None, jitter=0.0, seed=1, smooth_angle=22.0, scale_y=1.0, cap=True):
+    """A faceted tube from rings [(z, rx[, ry, cx, cy])...]; jitter breaks each ring into uneven planes like the folds
+    on the Nils Brack sheet. Flat facets, crisp edges."""
+    import random
+    rnd = random.Random(seed)
+    bm = bmesh.new(); loops = []
+    for ring in rings:
+        z, rx = ring[0], ring[1]
+        ry = ring[2] if len(ring) > 2 else rx * scale_y
+        cx = ring[3] if len(ring) > 3 else 0.0; cy = ring[4] if len(ring) > 4 else 0.0
+        lp = []
+        for k in range(sides):
+            a = 2 * math.pi * (k + 0.5) / sides
+            j = 1 + jitter * (rnd.random() * 2 - 1)
+            lp.append(bm.verts.new((cx + rx * j * math.cos(a), cy + ry * j * math.sin(a), z + jitter * 0.3 * rx * (rnd.random() * 2 - 1))))
+        loops.append(lp)
+    for a_, b_ in zip(loops, loops[1:]):
+        for k in range(sides):
+            bm.faces.new((a_[k], a_[(k + 1) % sides], b_[(k + 1) % sides], b_[k]))
+    if cap:
+        bm.faces.new(list(reversed(loops[0]))); bm.faces.new(loops[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    import kit
+    return kit.from_bm(name, bm, mat, smooth_angle=smooth_angle)
