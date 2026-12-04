@@ -195,8 +195,34 @@ def check_channel(yt) -> bool:
     return True
 
 
+PUBLISH_NOW = QUEUE / "publish_now.json"
+
+
+def publish_now(yt, ids: list[str]) -> list[str]:
+    """Make already-uploaded videos public right away (Caesar, 2026-12-04: post a scheduled Short now).
+    Keeps every other status field; only the privacy changes and the pending publish time goes."""
+    done = []
+    for vid in ids:
+        items = yt.videos().list(part="status", id=vid).execute().get("items", [])
+        if not items:
+            print(f"publish now: {vid} not found on the channel")
+            continue
+        st = items[0]["status"]
+        keep = {k: st[k] for k in ("embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids",
+                                   "containsSyntheticMedia") if k in st}
+        yt.videos().update(part="status", body={"id": vid, "status": {**keep, "privacyStatus": "public"}}).execute()
+        print(f"published now: https://youtube.com/shorts/{vid}")
+        done.append(vid)
+    return done
+
+
 def run(dry_run: bool = False) -> int:
     from .ledger import Ledger
+    if PUBLISH_NOW.exists() and not dry_run:
+        ids = json.loads(PUBLISH_NOW.read_text(encoding="utf-8"))
+        yt0 = _service()
+        if check_channel(yt0) and len(publish_now(yt0, ids)) == len(ids):
+            PUBLISH_NOW.unlink()          # the commit step records the clean-up
     seen = Ledger().topics()
     folders = sorted(p for p in QUEUE.glob("*") if (p / "package.json").exists() and (p / "video.mp4").exists())
     due = []
