@@ -1,4 +1,6 @@
-# Counterphysical Shorts factory: architecture
+# AnglerMind video factory: architecture
+
+(Formerly the Counterphysical Shorts factory. Brand rules: `docs/BRAND.md`.)
 
 The phases and what is and isn't built are listed at the bottom.
 
