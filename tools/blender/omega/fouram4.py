@@ -606,7 +606,7 @@ def apply(c, T, f, t, who):
         if base is None:
             bp['base'] = tuple(bp.location); base = bp['base']
         bv = Vector(base)
-        bp.location = bv + Vector((0, 0, 0.034 * br))
+        bp.location = bv + Vector((0, 0, (0.034 if who == 'nils' else 0.011) * br))
         rot = bp.get('rot0')
         if rot is None: bp['rot0'] = tuple(bp.rotation_euler); rot = bp['rot0']
         bp.rotation_euler = Euler((rot[0], rot[1] + sx * math.radians(26 * bt), rot[2]), 'XYZ')

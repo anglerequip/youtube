@@ -30,6 +30,7 @@ for r_ in ROOTS:
     for fc in r_.animation_data.action.fcurves if hasattr(r_.animation_data.action, 'fcurves') else []:
         for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
 if WHO == 'both': kit.output(sc, 1920, 1080, int(arg('--pct', '50'))); kit.camera('cam', (0.0, -6.4, 1.05), (0, 0, 0.92), lens=50)
+elif arg('--close'): kit.output(sc, 1080, 1080, int(arg('--pct', '100'))); kit.camera('cam', (0.0, -4.4, float(arg('--close'))), (0, 0, float(arg('--close'))), lens=260)
 else: kit.camera('cam', (0.0, -4.4, 0.95), (0, 0, 0.98), lens=80)
 if arg('--still'):
     for s_ in arg('--still').split(','):
