@@ -129,7 +129,7 @@ def add_to_playlist(yt, video_id: str, name: str, cache: dict) -> None:
             cache.setdefault("", "")
         if name not in cache:
             made = yt.playlists().insert(part="snippet,status", body={
-                "snippet": {"title": name, "description": f"Counterphysical Shorts: {name.lower()}.",
+                "snippet": {"title": name, "description": f"AnglerMind Shorts: {name.lower()}. anglermind.com",
                             "defaultLanguage": "en"},
                 "status": {"privacyStatus": "public"}}).execute()
             cache[name] = made["id"]
@@ -140,11 +140,12 @@ def add_to_playlist(yt, video_id: str, name: str, cache: dict) -> None:
 
 
 def body(pkg: dict) -> dict:
+    from .tagline import rebrand
     status = {"privacyStatus": "private",
               "publishAt": pkg["publish_at"],
               "selfDeclaredMadeForKids": bool(pkg.get("made_for_kids", False)),
               "containsSyntheticMedia": bool(pkg.get("contains_synthetic_media", True))}
-    return {"snippet": {"title": pkg["title"][:100], "description": tidy_description(pkg["description"]),
+    return {"snippet": {"title": pkg["title"][:100], "description": tidy_description(rebrand(pkg["description"])),
                         "tags": tidy_tags(pkg.get("tags", [])), "categoryId": str(pkg.get("category_id", "28")),
                         "defaultLanguage": "en", "defaultAudioLanguage": "en"},
             "status": status}
@@ -177,6 +178,23 @@ def post_one(folder: Path, yt, taken: list[datetime] | None = None, playlists: d
     return vid
 
 
+def whoami(yt) -> dict:
+    """The channel the token posts to. Renaming a channel keeps its id, so the id is the real check."""
+    ch = yt.channels().list(part="snippet", mine=True).execute()["items"][0]
+    return {"id": ch["id"], "title": ch["snippet"]["title"], "handle": ch["snippet"].get("customUrl", "")}
+
+
+def check_channel(yt) -> bool:
+    """Print the token's channel; refuse when YOUTUBE_CHANNEL_ID is set and the token targets another one."""
+    me = whoami(yt)
+    print(f"YouTube token posts to: {me['title']} {me['handle']} ({me['id']})")
+    want = os.environ.get("YOUTUBE_CHANNEL_ID", "").strip()
+    if want and me["id"] != want:
+        print(f"REFUSING: expected channel {want}, the token targets {me['id']}")
+        return False
+    return True
+
+
 def run(dry_run: bool = False) -> int:
     from .ledger import Ledger
     seen = Ledger().topics()
@@ -198,6 +216,8 @@ def run(dry_run: bool = False) -> int:
             print("would schedule:", f.name)
         return 0
     yt = _service()
+    if not check_channel(yt):
+        return 1
     taken, playlists = _taken_times(yt), {}
     due.sort(key=lambda f: json.loads((f / "package.json").read_text(encoding="utf-8"))["publish_at"])
     failures = 0
@@ -221,4 +241,6 @@ def run(dry_run: bool = False) -> int:
 
 
 if __name__ == "__main__":
+    if "--whoami" in sys.argv:
+        sys.exit(0 if check_channel(_service()) else 1)
     sys.exit(run(dry_run="--dry-run" in sys.argv))

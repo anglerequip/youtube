@@ -72,4 +72,4 @@ def test_series_playlist_follows_topic():
     assert playlist(["cats"], "Why cats stare") == "Animal science"
     assert playlist(["gaming"], "Frame rate") == "Video game science"
     assert playlist([], "Ice", "My series") == "My series"
-    assert playlist([], "Something odd") == "Surprising science"
+    assert playlist([], "Something odd") == "AnglerMind Shorts"
