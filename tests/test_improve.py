@@ -32,7 +32,7 @@ def test_seeded_lessons_cover_the_known_failures():
             "render.no-line-shake", "render.sixty-fps"} <= ids
     for x in LS.load():
         assert x["stage"] in LS.STAGES and x["rule"] and x["why"]
-        assert "—" not in x["rule"] + x["why"]
+        assert "\u2014" not in x["rule"] + x["why"]
 
 
 def test_short_line_is_flagged_as_unmeasurable(tmp_path):
@@ -70,7 +70,7 @@ def test_package_checks():
     res = {r["id"]: r["level"] for r in C.package_checks(pkg)}
     assert res["package.em_dash"] == res["package.site_link"] == res["package.no_affiliate"] == "pass"
     assert res["package.hashtags"] == "pass" and res["package.comment_question"] == "pass"
-    bad = dict(pkg, description=pkg["description"] + " — buy at amazon.com/dp/X")
+    bad = dict(pkg, description=pkg["description"] + " \u2014 buy at amazon.com/dp/X")
     res = {r["id"]: r["level"] for r in C.package_checks(bad)}
     assert res["package.em_dash"] == "fail" and res["package.no_affiliate"] == "fail"
 
