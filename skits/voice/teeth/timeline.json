@@ -1,0 +1,365 @@
+{
+ "lines": [
+  {
+   "i": 1,
+   "who": "theo",
+   "text": "Big pike, straight on the braid. Pure style.",
+   "wav": "l01_theo.wav",
+   "dur": 3.66,
+   "start": 0.1,
+   "words": [
+    {
+     "w": "Big",
+     "s": 0.0,
+     "e": 0.36
+    },
+    {
+     "w": "pike,",
+     "s": 0.36,
+     "e": 0.74
+    },
+    {
+     "w": "straight",
+     "s": 1.08,
+     "e": 1.42
+    },
+    {
+     "w": "on",
+     "s": 1.42,
+     "e": 1.66
+    },
+    {
+     "w": "the",
+     "s": 1.66,
+     "e": 1.8
+    },
+    {
+     "w": "braid.",
+     "s": 1.8,
+     "e": 2.22
+    },
+    {
+     "w": "Pure",
+     "s": 2.7,
+     "e": 2.9
+    },
+    {
+     "w": "style.",
+     "s": 2.9,
+     "e": 3.54
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "who": "nils",
+   "text": "No leader?",
+   "wav": "l02_nils.wav",
+   "dur": 1.04,
+   "start": 4.16,
+   "words": [
+    {
+     "w": "No",
+     "s": 0.0,
+     "e": 0.5
+    },
+    {
+     "w": "leader?",
+     "s": 0.5,
+     "e": 0.92
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "who": "theo",
+   "text": "Leaders are for beginners.",
+   "wav": "l03_theo.wav",
+   "dur": 1.12,
+   "start": 5.5,
+   "words": [
+    {
+     "w": "Leaders",
+     "s": 0.06,
+     "e": 0.06
+    },
+    {
+     "w": "are",
+     "s": 0.06,
+     "e": 0.32
+    },
+    {
+     "w": "for",
+     "s": 0.32,
+     "e": 0.5
+    },
+    {
+     "w": "beginners.",
+     "s": 0.5,
+     "e": 1.0
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "who": "nils",
+   "text": "Pike teeth go through braid. And through mono.",
+   "wav": "l04_nils.wav",
+   "dur": 2.72,
+   "start": 7.07,
+   "words": [
+    {
+     "w": "Pike",
+     "s": 0.06,
+     "e": 0.12
+    },
+    {
+     "w": "teeth",
+     "s": 0.12,
+     "e": 0.4
+    },
+    {
+     "w": "go",
+     "s": 0.4,
+     "e": 0.7
+    },
+    {
+     "w": "through",
+     "s": 0.7,
+     "e": 0.94
+    },
+    {
+     "w": "braid.",
+     "s": 0.94,
+     "e": 1.42
+    },
+    {
+     "w": "And",
+     "s": 1.42,
+     "e": 2.02
+    },
+    {
+     "w": "through",
+     "s": 2.02,
+     "e": 2.24
+    },
+    {
+     "w": "mono.",
+     "s": 2.24,
+     "e": 2.6
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "who": "nils",
+   "text": "No leader, and the pike swims off with your lure still in its mouth.",
+   "wav": "l05_nils.wav",
+   "dur": 3.8,
+   "start": 10.19,
+   "words": [
+    {
+     "w": "No",
+     "s": 0.06,
+     "e": 0.28
+    },
+    {
+     "w": "leader,",
+     "s": 0.28,
+     "e": 0.62
+    },
+    {
+     "w": "and",
+     "s": 1.08,
+     "e": 1.1
+    },
+    {
+     "w": "the",
+     "s": 1.1,
+     "e": 1.2
+    },
+    {
+     "w": "pike",
+     "s": 1.2,
+     "e": 1.48
+    },
+    {
+     "w": "swims",
+     "s": 1.48,
+     "e": 1.86
+    },
+    {
+     "w": "off",
+     "s": 1.86,
+     "e": 2.0
+    },
+    {
+     "w": "with",
+     "s": 2.0,
+     "e": 2.2
+    },
+    {
+     "w": "your",
+     "s": 2.2,
+     "e": 2.36
+    },
+    {
+     "w": "lure",
+     "s": 2.36,
+     "e": 2.64
+    },
+    {
+     "w": "still",
+     "s": 2.64,
+     "e": 3.04
+    },
+    {
+     "w": "in",
+     "s": 3.04,
+     "e": 3.22
+    },
+    {
+     "w": "its",
+     "s": 3.22,
+     "e": 3.36
+    },
+    {
+     "w": "mouth.",
+     "s": 3.36,
+     "e": 3.68
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "who": "theo",
+   "text": "So the pike keeps my lure?",
+   "wav": "l06_theo.wav",
+   "dur": 1.9,
+   "start": 14.44,
+   "words": [
+    {
+     "w": "So",
+     "s": 0.06,
+     "e": 0.34
+    },
+    {
+     "w": "the",
+     "s": 0.34,
+     "e": 0.52
+    },
+    {
+     "w": "pike",
+     "s": 0.52,
+     "e": 0.84
+    },
+    {
+     "w": "keeps",
+     "s": 0.84,
+     "e": 1.18
+    },
+    {
+     "w": "my",
+     "s": 1.18,
+     "e": 1.44
+    },
+    {
+     "w": "lure?",
+     "s": 1.44,
+     "e": 1.78
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "who": "nils",
+   "text": "And wears it.",
+   "wav": "l07_nils.wav",
+   "dur": 1.14,
+   "start": 16.69,
+   "words": [
+    {
+     "w": "And",
+     "s": 0.06,
+     "e": 0.34
+    },
+    {
+     "w": "wears",
+     "s": 0.34,
+     "e": 0.66
+    },
+    {
+     "w": "it.",
+     "s": 0.66,
+     "e": 1.02
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "who": "theo",
+   "text": "Do you have a spare leader?",
+   "wav": "l08_theo.wav",
+   "dur": 1.72,
+   "start": 18.33,
+   "words": [
+    {
+     "w": "Do",
+     "s": 0.06,
+     "e": 0.36
+    },
+    {
+     "w": "you",
+     "s": 0.36,
+     "e": 0.58
+    },
+    {
+     "w": "have",
+     "s": 0.58,
+     "e": 0.86
+    },
+    {
+     "w": "a",
+     "s": 0.86,
+     "e": 1.04
+    },
+    {
+     "w": "spare",
+     "s": 1.04,
+     "e": 1.32
+    },
+    {
+     "w": "leader?",
+     "s": 1.32,
+     "e": 1.6
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "who": "nils",
+   "text": "AnglerMind dot com.",
+   "wav": "l09_nils.wav",
+   "dur": 1.38,
+   "start": 20.85,
+   "words": [
+    {
+     "w": "AnglerMind",
+     "s": 0.06,
+     "e": 0.56
+    },
+    {
+     "w": "dot",
+     "s": 0.56,
+     "e": 0.92
+    },
+    {
+     "w": "com.",
+     "s": 0.92,
+     "e": 1.26
+    }
+   ]
+  }
+ ],
+ "total": 23.33
+}

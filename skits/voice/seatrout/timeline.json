@@ -1,0 +1,325 @@
+{
+ "lines": [
+  {
+   "i": 1,
+   "who": "theo",
+   "text": "Sunny day, low clear river. Perfect for sea trout!",
+   "wav": "l01_theo.wav",
+   "dur": 4.3,
+   "start": 0.1,
+   "words": [
+    {
+     "w": "Sunny",
+     "s": 0.0,
+     "e": 0.46
+    },
+    {
+     "w": "day,",
+     "s": 0.46,
+     "e": 0.84
+    },
+    {
+     "w": "low",
+     "s": 1.36,
+     "e": 1.54
+    },
+    {
+     "w": "clear",
+     "s": 1.54,
+     "e": 1.92
+    },
+    {
+     "w": "river.",
+     "s": 1.92,
+     "e": 2.36
+    },
+    {
+     "w": "Perfect",
+     "s": 3.14,
+     "e": 3.14
+    },
+    {
+     "w": "for",
+     "s": 3.14,
+     "e": 3.52
+    },
+    {
+     "w": "sea",
+     "s": 3.52,
+     "e": 3.76
+    },
+    {
+     "w": "trout!",
+     "s": 3.76,
+     "e": 4.18
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "who": "nils",
+   "text": "What time is it?",
+   "wav": "l02_nils.wav",
+   "dur": 1.2,
+   "start": 4.8,
+   "words": [
+    {
+     "w": "What",
+     "s": 0.0,
+     "e": 0.26
+    },
+    {
+     "w": "time",
+     "s": 0.26,
+     "e": 0.56
+    },
+    {
+     "w": "is",
+     "s": 0.56,
+     "e": 0.76
+    },
+    {
+     "w": "it?",
+     "s": 0.76,
+     "e": 1.08
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "who": "theo",
+   "text": "Noon. Prime time.",
+   "wav": "l03_theo.wav",
+   "dur": 1.76,
+   "start": 6.3,
+   "words": [
+    {
+     "w": "Noon.",
+     "s": 0.06,
+     "e": 0.38
+    },
+    {
+     "w": "Prime",
+     "s": 1.14,
+     "e": 1.16
+    },
+    {
+     "w": "time.",
+     "s": 1.16,
+     "e": 1.64
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "who": "nils",
+   "text": "In summer, sea trout rest in the pools all day.",
+   "wav": "l04_nils.wav",
+   "dur": 3.14,
+   "start": 8.51,
+   "words": [
+    {
+     "w": "In",
+     "s": 0.06,
+     "e": 0.18
+    },
+    {
+     "w": "summer,",
+     "s": 0.18,
+     "e": 0.62
+    },
+    {
+     "w": "sea",
+     "s": 1.0,
+     "e": 1.12
+    },
+    {
+     "w": "trout",
+     "s": 1.12,
+     "e": 1.36
+    },
+    {
+     "w": "rest",
+     "s": 1.36,
+     "e": 1.68
+    },
+    {
+     "w": "in",
+     "s": 1.68,
+     "e": 1.9
+    },
+    {
+     "w": "the",
+     "s": 1.9,
+     "e": 2.0
+    },
+    {
+     "w": "pools",
+     "s": 2.0,
+     "e": 2.3
+    },
+    {
+     "w": "all",
+     "s": 2.3,
+     "e": 2.66
+    },
+    {
+     "w": "day.",
+     "s": 2.66,
+     "e": 3.02
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "who": "nils",
+   "text": "They only become catchable after dark.",
+   "wav": "l05_nils.wav",
+   "dur": 2.26,
+   "start": 12.05,
+   "words": [
+    {
+     "w": "They",
+     "s": 0.06,
+     "e": 0.22
+    },
+    {
+     "w": "only",
+     "s": 0.22,
+     "e": 0.44
+    },
+    {
+     "w": "become",
+     "s": 0.44,
+     "e": 0.8
+    },
+    {
+     "w": "catchable",
+     "s": 0.8,
+     "e": 1.36
+    },
+    {
+     "w": "after",
+     "s": 1.36,
+     "e": 1.62
+    },
+    {
+     "w": "dark.",
+     "s": 1.62,
+     "e": 2.14
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "who": "theo",
+   "text": "So I'm... early?",
+   "wav": "l06_theo.wav",
+   "dur": 1.44,
+   "start": 14.76,
+   "words": [
+    {
+     "w": "So",
+     "s": 0.06,
+     "e": 0.24
+    },
+    {
+     "w": "I'm...",
+     "s": 0.24,
+     "e": 0.72
+    },
+    {
+     "w": "early?",
+     "s": 0.72,
+     "e": 1.32
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "who": "nils",
+   "text": "About ten hours early.",
+   "wav": "l07_nils.wav",
+   "dur": 1.22,
+   "start": 16.55,
+   "words": [
+    {
+     "w": "About",
+     "s": 0.06,
+     "e": 0.08
+    },
+    {
+     "w": "ten",
+     "s": 0.08,
+     "e": 0.4
+    },
+    {
+     "w": "hours",
+     "s": 0.4,
+     "e": 0.68
+    },
+    {
+     "w": "early.",
+     "s": 0.68,
+     "e": 1.1
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "who": "theo",
+   "text": "Wake me at midnight.",
+   "wav": "l08_theo.wav",
+   "dur": 1.28,
+   "start": 18.27,
+   "words": [
+    {
+     "w": "Wake",
+     "s": 0.06,
+     "e": 0.36
+    },
+    {
+     "w": "me",
+     "s": 0.36,
+     "e": 0.58
+    },
+    {
+     "w": "at",
+     "s": 0.58,
+     "e": 0.76
+    },
+    {
+     "w": "midnight.",
+     "s": 0.76,
+     "e": 1.16
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "who": "nils",
+   "text": "AnglerMind dot com.",
+   "wav": "l09_nils.wav",
+   "dur": 1.58,
+   "start": 20.35,
+   "words": [
+    {
+     "w": "AnglerMind",
+     "s": 0.06,
+     "e": 0.66
+    },
+    {
+     "w": "dot",
+     "s": 0.66,
+     "e": 1.06
+    },
+    {
+     "w": "com.",
+     "s": 1.06,
+     "e": 1.46
+    }
+   ]
+  }
+ ],
+ "total": 23.03
+}
