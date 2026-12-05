@@ -1,0 +1,38 @@
+name: learn
+
+# The audience half of the learning loop (factory/improve, docs/LEARNING_LOOP.md): once a day, read every public
+# Short's numbers with the existing YouTube token (read only; nothing is uploaded or changed), save a snapshot to
+# content/lessons/performance.jsonl and rewrite content/lessons/insights.md, which every new video's brief reads.
+on:
+  schedule:
+    - cron: "40 4 * * *"        # 05:40 Stockholm (winter)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish                # shares the queue job's lock so the two never push at the same moment
+  cancel-in-progress: false
+
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install the YouTube client only
+        run: pip install "google-api-python-client>=2.100" "google-auth>=2.23" "pyyaml>=6" "numpy>=1.26"
+      - name: Fetch numbers and rebuild insights
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: python -m factory.improve stats
+      - name: Commit the snapshot
+        run: |
+          git config user.name "autopilot"
+          git config user.email "autopilot@users.noreply.github.com"
+          git add content/lessons
+          git diff --cached --quiet || (git commit -m "learn: daily audience numbers and insights" && (git push || (git pull --rebase && git push)))

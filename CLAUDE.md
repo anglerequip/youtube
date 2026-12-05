@@ -48,6 +48,17 @@ character (art-style study in its own thread); then the blueprint is replaced.
    Caesar with its score and the reviewers' notes, whatever it scored. Caesar decides; don't start round 3.
    Fix anything QC flags. Commit the episode folder only (never `out/`, `data/`, `.env`).
 
+## Learning loop (every video, Caesar 2026-12-05)
+
+Every video runs the self-improving loop in `docs/LEARNING_LOOP.md` (`python -m factory.improve`):
+1. Before writing: `brief --phase script --slug <slug>`; before building: `brief --phase build`. Apply every lesson.
+2. After the render: `check <video.mp4> --timeline <timeline.json> --package <package.json> --slug <slug>`. Fix every fail
+   before queueing; listen to or look at every warn. Run it on queued videos again before their slot.
+3. Review with `packet` + a fresh-context reviewer + `review` (max two rounds, the second only under 3.0).
+4. After delivery: `reflect <slug> --title ... --fact ... --tool ... --hook ...`; Caesar's feedback goes in with
+   `lesson add --by caesar`. Commit `content/lessons/` with the episode.
+The daily `learn` workflow adds real YouTube numbers to `content/lessons/insights.md`, which the brief includes.
+
 ## Rules
 
 - AnglerMind copy (scripts, captions, titles, descriptions, docs) never uses the em dash, same as the site
