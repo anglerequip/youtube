@@ -258,6 +258,11 @@ for each video; never a placeholder or a recycled one. Before each video is queu
 2-3 topic or species tags, under a million posts where possible. Write what you found and why in one line of
 `packaging_notes`. TikTok gets the same title idea and hashtags (no `#shorts`).
 
+**Build every ad around a fun fact (Caesar, 2026-12-05):** each video turns one interesting fishing fact into the
+reason the site is useful (a zander's cat-like eyes, a grayling smelling of thyme, a 44 cm perch out-scoring a 90 cm
+pike). Take the fact from an anglermind.com page and show that page. When the good facts run out, improvise a
+funny angle, but every fact stated stays true. Posting cadence: 3 videos a day (12:00, 17:00, 21:00 Stockholm).
+
 **Facebook reels** (`autopilot_queue_facebook/<slug>/package.json`) follow the same rules, adapted: no `#shorts`,
 at most one emoji on the hook line and one on the comment question, the question before sources, sources shortened to one line,
 then "Made by AnglerMind, try it free at anglermind.com. AI voice." (Counterphysical-era reels used
