@@ -10,7 +10,8 @@ Queue layout (committed by the render job, one folder per video):
                                           "playlist": optional series name (else picked from the tags)}
   autopilot_queue/<slug>/video.mp4
   autopilot_queue/<slug>/cover.jpg      optional
-After a successful upload the video moves on to the Facebook queue (autopilot_queue_facebook/, one reel a
+After a successful upload a copy joins the TikTok queue (autopilot_queue_tiktok/, see tiktok_post.py), the
+video moves on to the Facebook queue (autopilot_queue_facebook/, one reel a
 day, see facebook_post.py; Caesar 2026-11-21: new videos go to Facebook too) and the folder is deleted.
 A video with no publish_at is skipped, so an unfinished render is never posted by accident.
 """
@@ -287,9 +288,15 @@ def run(dry_run: bool = False) -> int:
             vid = post_one(f, yt, taken, playlists)
             print(f"scheduled {f.name}: https://youtube.com/shorts/{vid}")
             Ledger().set_status(f.name, "scheduled", f"queued by cloud job, YouTube https://youtube.com/shorts/{vid}")
+            pkg = json.loads((f / "package.json").read_text(encoding="utf-8"))
+            try:
+                from . import tiktok_post
+                if tiktok_post.enqueue(f, pkg):
+                    print(f"queued {f.name} for TikTok")
+            except Exception as e:   # noqa: BLE001  YouTube already has it; never fail the run over TikTok
+                print(f"could not queue {f.name} for TikTok: {type(e).__name__}: {str(e)[:200]}")
             try:
                 from . import facebook_post
-                pkg = json.loads((f / "package.json").read_text(encoding="utf-8"))
                 if facebook_post.enqueue(f, pkg):
                     print(f"queued {f.name} for Facebook")
             except Exception as e:   # noqa: BLE001  YouTube already has it; never fail the run over Facebook

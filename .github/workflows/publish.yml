@@ -1,7 +1,7 @@
 name: publish
 
 # Posts queued videos to YouTube as scheduled (private until their publish time), then posts at most one
-# Facebook reel a day from the Facebook queue (18:00 Stockholm). Uses only the repository's Actions
+# Facebook reel a day from the Facebook queue (18:00 Stockholm), and schedules TikToks through Buffer. Uses only the repository's Actions
 # secrets; no PC is involved. Runs on a schedule and on demand.
 on:
   schedule:
@@ -14,6 +14,11 @@ on:
         default: ""
       check_channel:
         description: "Only print which YouTube channel the token posts to"
+        type: boolean
+        required: false
+        default: false
+      tiktok_only:
+        description: "Only check the Buffer key and schedule the TikTok queue (skips YouTube and Facebook)"
         type: boolean
         required: false
         default: false
@@ -43,23 +48,35 @@ jobs:
           YOUTUBE_CHANNEL_ID: ${{ vars.YOUTUBE_CHANNEL_ID || 'UCZ_PC6G2UtpmA5wmPRhKtww' }}
         run: python -m factory.autopilot.cloud_post --whoami
       - name: Post due videos
-        if: ${{ github.event.inputs.check_channel != 'true' }}
+        if: ${{ github.event.inputs.check_channel != 'true' && github.event.inputs.tiktok_only != 'true' }}
         env:
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           YOUTUBE_CHANNEL_ID: ${{ vars.YOUTUBE_CHANNEL_ID || 'UCZ_PC6G2UtpmA5wmPRhKtww' }}
         run: python -m factory.autopilot.cloud_post
       - name: Post the day's Facebook reel
-        if: ${{ always() && github.event.inputs.check_channel != 'true' }}
+        if: ${{ always() && github.event.inputs.check_channel != 'true' && github.event.inputs.tiktok_only != 'true' }}
         env:
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
           FACEBOOK_POST_NOW: ${{ github.event.inputs.facebook_now }}
         run: python -m factory.autopilot.facebook_post
+      - name: Check the Buffer key and TikTok channel
+        if: ${{ github.event.inputs.tiktok_only == 'true' }}
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_TIKTOK_CHANNEL_ID: ${{ vars.BUFFER_TIKTOK_CHANNEL_ID }}
+        run: python -m factory.autopilot.tiktok_post --whoami
+      - name: Schedule queued TikToks through Buffer
+        if: ${{ always() && github.event.inputs.check_channel != 'true' }}
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_TIKTOK_CHANNEL_ID: ${{ vars.BUFFER_TIKTOK_CHANNEL_ID }}
+        run: python -m factory.autopilot.tiktok_post
       - name: Remove posted queue folders from the repository
         if: always()
         run: |
           git config user.name "autopilot"
           git config user.email "autopilot@users.noreply.github.com"
-          mkdir -p autopilot_queue autopilot_queue_facebook
-          git add -A autopilot_queue autopilot_queue_facebook content/ledger
+          mkdir -p autopilot_queue autopilot_queue_facebook autopilot_queue_tiktok
+          git add -A autopilot_queue autopilot_queue_facebook autopilot_queue_tiktok content/ledger
           git diff --cached --quiet || (git commit -m "autopilot: clean up posted videos and update the topic ledger" && (git push || (git pull --rebase && git push)))
