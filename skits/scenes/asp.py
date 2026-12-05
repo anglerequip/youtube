@@ -93,6 +93,7 @@ def shots():
     cut(ts(3) - 0.12, 'theo_a', HT0 + Vector((0.4, -1.35, -0.05)), HT0 + Vector((0.02, 0, -0.18)), 62, 4.0, 0.03, None)
     cut(ts(4) + 0.1, 'phone', nils_phone_cam, None, 45, 4.5, 0.0, None)
     cut(ts(5) + 0.2, 'wide', MID + Vector((-0.2, -2.6, -0.1)), MID + Vector((-0.2, 0.2, -0.32)), 44, 6.0, 0.04, None)
+    cut(ts(6) - 0.05, 'phone2', nils_phone_cam, None, 52, 4.5, 0.0, None)   # the second screen, and no 8 s still wide (review 2026-12-05)
     cut(ts(7) - 0.12, 'theo_b', HT0 + Vector((0.4, -1.3, -0.05)), HT0 + Vector((0.02, 0, -0.16)), 70, 4.0, 0.0, None)
     cut(ts(8) - 0.6, 'nils_c', HN0 + Vector((-0.55, -1.45, -0.05)), HN0 + Vector((0, 0, -0.2)), 58, 4.0, 0.0, None)
     cut(ts(9) - 0.12, 'theo_c', HT0 + Vector((0.45, -1.5, -0.1)), HT0 + Vector((0.05, 0, -0.25)), 44, 4.0, 0.03, None)

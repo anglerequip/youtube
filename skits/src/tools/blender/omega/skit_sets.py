@@ -77,7 +77,7 @@ def build_beach():
 def build_boat():
     R = _rd.Random(9)
     _hide_shed()
-    _sky_and_shore(R, 0.1, MOOD.get('water', '#2fa6dc'))
+    _sky_and_shore(R, -0.05, MOOD.get('water', '#2fa6dc'))
     # the rowing boat around both characters: a pointed bowl, painted white outside, wood inside
     bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=40, v_segments=24, radius=1.0)
     for v in bm.verts:

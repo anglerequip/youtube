@@ -351,6 +351,17 @@ for _c, _skin in ((NILS, NSKIN), (THEO, TSKIN)):
     for _sd in ('R', 'L'):
         WRIST_LINKS[(_c.nm, _sd)] = (_c, _sd, _unit_cyl(f'{_c.nm}_wrist{_sd}', _skin))
 
+# free hands: the sculpted hand sits 1-2 cm below a wide cuff, so it read as floating (reviewers 2026-12-05, batch 6).
+# A static skin wrist runs from inside the sleeve into the palm, on the elbow pivot so it follows the forearm.
+for _c, _skin in ((NILS, NSKIN), (THEO, TSKIN)):
+    for _sd in ('R', 'L'):
+        _el, _ha = _c.arm[_sd][1], _c.arm[_sd][2]
+        _w = _unit_cyl(f'{_c.nm}_freewrist{_sd}', _skin)
+        _w.parent = _el
+        _z0 = _ha.location.z - 0.035; _z1 = _ha.location.z + 0.05
+        _r = 0.05 if _c is NILS else 0.042
+        _w.location = (0.0, 0.0, _z0); _w.rotation_euler = (0, 0, 0); _w.scale = (_r, _r, _z1 - _z0)
+
 
 def update_wrist_links():
     if os.environ.get('NO_WRIST'): return
