@@ -92,6 +92,9 @@ def enqueue(src: Path, pkg: dict, publish_at: str | None = None, now: datetime |
           "publish_at": publish_at or pkg.get("publish_at") or _fmt(now),
           "queued_at": _fmt(now), "is_ai_generated": bool(pkg.get("contains_synthetic_media", True)),
           "publish_now": bool(pkg.get("publish_now", False))}
+    for k in ("replaces_buffer", "replaces_slug"):       # a replacement video carries the post it replaces
+        if pkg.get(k):
+            tk[k] = pkg[k]
     (dst / "package.json").write_text(json.dumps(tk, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return dst
 
@@ -187,6 +190,25 @@ class Buffer:
                 return {x["name"] for x in (sub.get("__type") or {}).get("inputFields") or []}
         return set()
 
+    def delete_post(self, post_id: str) -> None:
+        """Delete a scheduled Buffer post (used when a video is replaced). The mutation and its input are read from
+        the schema, so nothing about the API is guessed."""
+        q = "query { __schema { mutationType { fields { name args { name type { name kind ofType { name kind } } } } } } }"
+        fields = self.gql(q)["__schema"]["mutationType"]["fields"]
+        f = next((x for x in fields if x["name"].lower() == "deletepost"), None)
+        if not f:
+            raise RuntimeError("Buffer API has no deletePost mutation")
+        arg = f["args"][0]
+        tname = arg["type"].get("name") or (arg["type"].get("ofType") or {}).get("name")
+        sub = self.gql('query($n: String!) { __type(name: $n) { kind inputFields { name } } }', {"n": tname}).get("__type") or {}
+        if sub.get("kind") == "INPUT_OBJECT":
+            key = next(n["name"] for n in sub["inputFields"] if n["name"] in ("id", "postId"))
+            var, val = f"{tname}!", {key: post_id}
+        else:
+            var, val = f"{tname}!", post_id
+        res = self.gql(f"mutation($v: {var}) {{ {f['name']}({arg['name']}: $v) {{ __typename }} }}", {"v": val})
+        print(f"deleted Buffer post {post_id}: {res[f['name']]}")
+
     def schedule(self, channel: str, asset: str, text: str, when: datetime, title: str, ai: bool) -> str:
         inp = {"text": text, "channelId": channel, "schedulingType": "automatic", "mode": "customScheduled",
                "dueAt": _fmt(when), "assets": [{"video": {"id": asset}}]}
@@ -215,6 +237,29 @@ def run(dry_run: bool = False, now: datetime | None = None) -> int:
             if not dry_run:
                 shutil.rmtree(f)
     folders = [f for f in queue_folders() if f.name not in log]
+    # replacements first (Caesar, 2026-12-05: re-mixed audio): delete the old scheduled post, which also frees its
+    # place in Buffer, then the new folder is scheduled below like any other
+    for f in folders:
+        pkg = json.loads((f / "package.json").read_text(encoding="utf-8"))
+        old, old_slug = pkg.get("replaces_buffer"), pkg.get("replaces_slug")
+        if not old or dry_run or (old_slug and not log.get(old_slug, {}).get("posted_at")):
+            continue
+        if old_slug and _ts(log[old_slug]["posted_at"]) <= now + LEAD:
+            print(f"{f.name}: {old_slug} is already live or about to go out on TikTok; replacement skipped")
+            shutil.rmtree(f)
+            continue
+        key = os.environ.get("BUFFER_API_KEY")
+        if not key:
+            break
+        try:
+            Buffer(key).delete_post(old)
+        except Exception as e:   # noqa: BLE001  keep the folder; the next run retries
+            print(f"FAILED to delete Buffer post {old} for {f.name}: {type(e).__name__}: {str(e)[:300]}")
+            continue
+        with LOG.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"slug": old_slug, "buffer_post_id": "", "posted_at": None,
+                                 "how": f"replaced by {f.name} (deleted Buffer post {old})"}) + "\n")
+        log = posted()
     if not folders:
         print("TikTok queue is empty")
         return 0

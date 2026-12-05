@@ -158,6 +158,8 @@ def post_one(folder: Path, yt, taken: list[datetime] | None = None, playlists: d
     if pkg.get("publish_now"):        # Caesar, 2026-12-05: "instapost" a Short; public on upload, no spacing
         if taken is not None:
             taken.append(datetime.now(timezone.utc))
+    elif taken is not None and pkg.get("replaces_youtube"):   # takes the slot of the video it replaces
+        taken.append(_parse(pkg["publish_at"]))
     elif taken is not None:
         when = space_out(pkg["publish_at"], taken)
         if when != pkg["publish_at"]:
@@ -220,6 +222,24 @@ def publish_now(yt, ids: list[str]) -> list[str]:
 
 
 RESCHEDULE = QUEUE / "reschedule.json"
+
+
+def unschedule(yt, vid: str) -> bool:
+    """Take a still-scheduled video off the schedule (private, no publish time) once its replacement is uploaded
+    (Caesar, 2026-12-05: re-mixed audio). Nothing is deleted, and a video that is already public is left alone."""
+    items = yt.videos().list(part="status", id=vid).execute().get("items", [])
+    if not items:
+        print(f"unschedule: {vid} not found on the channel")
+        return False
+    st = items[0]["status"]
+    if st.get("privacyStatus") != "private" or not st.get("publishAt"):
+        print(f"unschedule: {vid} is not a scheduled video ({st.get('privacyStatus')}); left alone")
+        return False
+    keep = {k: st[k] for k in ("embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids",
+                               "containsSyntheticMedia") if k in st}
+    yt.videos().update(part="status", body={"id": vid, "status": {**keep, "privacyStatus": "private"}}).execute()
+    print(f"unscheduled {vid} (was due {st.get('publishAt')}); it stays private on the channel")
+    return True
 
 
 def reschedule(yt, wanted: dict[str, str], now: datetime | None = None) -> list[str]:
@@ -291,6 +311,11 @@ def run(dry_run: bool = False) -> int:
             print(f"scheduled {f.name}: https://youtube.com/shorts/{vid}")
             Ledger().set_status(f.name, "scheduled", f"queued by cloud job, YouTube https://youtube.com/shorts/{vid}")
             pkg = json.loads((f / "package.json").read_text(encoding="utf-8"))
+            if pkg.get("replaces_youtube"):
+                try:
+                    unschedule(yt, pkg["replaces_youtube"])
+                except Exception as e:   # noqa: BLE001  the new upload is in place; report and go on
+                    print(f"could not unschedule {pkg['replaces_youtube']}: {type(e).__name__}: {str(e)[:200]}")
             try:
                 from . import tiktok_post
                 if tiktok_post.enqueue(f, pkg):
