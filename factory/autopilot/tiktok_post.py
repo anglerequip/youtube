@@ -14,7 +14,7 @@ Rules:
 
 Queue layout (one folder per video, earliest `publish_at` first):
   autopilot_queue_tiktok/<slug>/package.json  {"title", "caption", "publish_at" (RFC 3339 UTC),
-                                                "queued_at", "is_ai_generated": true}
+                                                "queued_at", "is_ai_generated": false}
   autopilot_queue_tiktok/<slug>/video.mp4
 After Buffer has the video and the post is scheduled, the folder is deleted (Caesar's clean-up rule).
 
@@ -40,6 +40,10 @@ UPLOADS = "https://uploads.buffer.com/uploads"
 MAX_PENDING = 8
 MIN_GAP = timedelta(hours=4)
 LEAD = timedelta(minutes=15)
+# Caesar, 2026-12-05 ("Do we really need the ai generated tags on tiktok? Can we remove that ... I dont mind risking
+# the account"): TikTok posts no longer carry TikTok's AI-generated label. YouTube and Facebook keep theirs.
+TIKTOK_AI_LABEL = False
+RELABEL = QUEUE / "relabel_off.json"     # Buffer post ids already scheduled whose AI label should be switched off
 CAPTION_MAX = 2200
 
 
@@ -90,7 +94,7 @@ def enqueue(src: Path, pkg: dict, publish_at: str | None = None, now: datetime |
     shutil.copy2(src / "video.mp4", dst / "video.mp4")
     tk = {"title": pkg["title"], "caption": caption(pkg["title"], pkg.get("description", "")),
           "publish_at": publish_at or pkg.get("publish_at") or _fmt(now),
-          "queued_at": _fmt(now), "is_ai_generated": bool(pkg.get("contains_synthetic_media", True)),
+          "queued_at": _fmt(now), "is_ai_generated": TIKTOK_AI_LABEL,
           "publish_now": bool(pkg.get("publish_now", False))}
     for k in ("replaces_buffer", "replaces_slug"):       # a replacement video carries the post it replaces
         if pkg.get(k):
@@ -209,6 +213,27 @@ class Buffer:
         res = self.gql(f"mutation($v: {var}) {{ {f['name']}({arg['name']}: $v) {{ __typename }} }}", {"v": val})
         print(f"deleted Buffer post {post_id}: {res[f['name']]}")
 
+    def set_ai_label(self, post_id: str, ai: bool) -> str:
+        """Switch the TikTok AI-generated label on a scheduled post. The edit mutation and its input are read from the
+        schema; if Buffer offers no way to edit a post's TikTok metadata, this raises and says so."""
+        q = "query { __schema { mutationType { fields { name args { name type { name kind ofType { name kind } } } } } } }"
+        fields = self.gql(q)["__schema"]["mutationType"]["fields"]
+        f = next((x for x in fields if x["name"].lower() in ("editpost", "updatepost")), None)
+        if not f:
+            raise RuntimeError("Buffer API has no editPost/updatePost mutation; mutations: "
+                               + ", ".join(sorted(x["name"] for x in fields)))
+        arg = f["args"][0]
+        tname = arg["type"].get("name") or (arg["type"].get("ofType") or {}).get("name")
+        sub = self.gql('query($n: String!) { __type(name: $n) { inputFields { name } } }', {"n": tname}).get("__type") or {}
+        names = {n["name"] for n in sub.get("inputFields") or []}
+        key = next((k for k in ("id", "postId") if k in names), None)
+        if not key or "metadata" not in names:
+            raise RuntimeError(f"{f['name']} input {tname} has no id/metadata fields: {sorted(names)}")
+        val = {key: post_id, "metadata": {"tiktok": {"isAiGenerated": ai}}}
+        res = self.gql(f"mutation($v: {tname}!) {{ {f['name']}({arg['name']}: $v) {{ __typename "
+                       "... on MutationError { message } }} }}", {"v": val})
+        return str(res[f["name"]])
+
     def schedule(self, channel: str, asset: str, text: str, when: datetime, title: str, ai: bool) -> str:
         inp = {"text": text, "channelId": channel, "schedulingType": "automatic", "mode": "customScheduled",
                "dueAt": _fmt(when), "assets": [{"video": {"id": asset}}]}
@@ -260,6 +285,18 @@ def run(dry_run: bool = False, now: datetime | None = None) -> int:
             fh.write(json.dumps({"slug": old_slug, "buffer_post_id": "", "posted_at": None,
                                  "how": f"replaced by {f.name} (deleted Buffer post {old})"}) + "\n")
         log = posted()
+    # posts scheduled before 2026-12-05 carry the AI label; switch it off where Buffer allows an edit
+    if RELABEL.exists() and not dry_run and os.environ.get("BUFFER_API_KEY"):
+        left = []
+        for pid in json.loads(RELABEL.read_text(encoding="utf-8")):
+            try:
+                print(f"AI label off on Buffer post {pid}: {Buffer(os.environ['BUFFER_API_KEY']).set_ai_label(pid, False)}")
+            except Exception as e:   # noqa: BLE001  report it; the post itself is untouched
+                print(f"FAILED to switch off the AI label on {pid}: {type(e).__name__}: {str(e)[:400]}")
+                left.append(pid)
+        RELABEL.unlink()          # one attempt: a failure is reported, not retried every hour
+        if left:
+            print(f"AI label still on for {len(left)} scheduled posts (edit them in Buffer): {', '.join(left)}")
     if not folders:
         print("TikTok queue is empty")
         return 0
@@ -278,7 +315,7 @@ def run(dry_run: bool = False, now: datetime | None = None) -> int:
         when = now + LEAD if pkg.get("publish_now") else plan_time(_ts(pkg["publish_at"]), now, log)
         try:
             asset = buf.upload(f / "video.mp4")
-            pid = buf.schedule(channel, asset, pkg["caption"], when, pkg["title"], pkg.get("is_ai_generated", True))
+            pid = buf.schedule(channel, asset, pkg["caption"], when, pkg["title"], pkg.get("is_ai_generated", TIKTOK_AI_LABEL))
         except Exception as e:   # noqa: BLE001  keep the folder so the next run retries it
             failures += 1
             print(f"FAILED {f.name}: {type(e).__name__}: {str(e)[:300]}")

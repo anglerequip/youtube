@@ -244,6 +244,8 @@ Four Shorts made public within 7 h on 20 Nov (two in the same minute) got almost
   ignores all of them (the job trims to 5). Tags are minor; the job dedupes them and keeps them under 500 chars.
 - **Settings:** category 28 (Science & Technology), not made for kids, language en. Keep
   `contains_synthetic_media: true` because the voices are AI; YouTube says the label alone does not limit reach.
+  TikTok posts carry no AI label (Caesar, 2026-12-05: "Do we really need the ai generated tags on tiktok? Can we
+  remove that"; he accepts the account risk). `TIKTOK_AI_LABEL` in `factory/autopilot/tiktok_post.py`.
 - **Comments:** the last beat may end on one specific question a viewer can answer in a word or two, drawn
   from the video ("Would you have guessed the dog or the cat?"). Never "like and subscribe". It counts inside
   the normal beat budget, not as extra length.
