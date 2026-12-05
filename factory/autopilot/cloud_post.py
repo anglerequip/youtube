@@ -158,8 +158,12 @@ def post_one(folder: Path, yt, taken: list[datetime] | None = None, playlists: d
     if pkg.get("publish_now"):        # Caesar, 2026-12-05: "instapost" a Short; public on upload, no spacing
         if taken is not None:
             taken.append(datetime.now(timezone.utc))
-    elif taken is not None and pkg.get("replaces_youtube"):   # takes the slot of the video it replaces
-        taken.append(_parse(pkg["publish_at"]))
+    elif pkg.get("replaces_youtube"):                          # takes the slot of the video it replaces
+        if _parse(pkg["publish_at"]) <= datetime.now(timezone.utc) + timedelta(minutes=15):
+            pkg["publish_now"] = True                         # the slot passed while uploads were blocked: post now
+            print(f"{folder.name}: its slot has passed; it goes public on upload")
+        if taken is not None:
+            taken.append(_parse(pkg["publish_at"]))
     elif taken is not None:
         when = space_out(pkg["publish_at"], taken)
         if when != pkg["publish_at"]:
@@ -222,6 +226,7 @@ def publish_now(yt, ids: list[str]) -> list[str]:
 
 
 RESCHEDULE = QUEUE / "reschedule.json"
+UNSCHEDULE = QUEUE / "unschedule.json"     # video ids to take off the schedule (kept private)
 
 
 def unschedule(yt, vid: str) -> bool:
@@ -276,6 +281,12 @@ def run(dry_run: bool = False) -> int:
         yt0 = _service()
         if check_channel(yt0) and len(publish_now(yt0, ids)) == len(ids):
             PUBLISH_NOW.unlink()          # the commit step records the clean-up
+    if UNSCHEDULE.exists() and not dry_run:
+        yt0 = _service()
+        if check_channel(yt0):
+            for vid in json.loads(UNSCHEDULE.read_text(encoding="utf-8")):
+                unschedule(yt0, vid)
+            UNSCHEDULE.unlink()           # one attempt; what happened is in the run log
     if RESCHEDULE.exists() and not dry_run:
         yt0 = _service()
         if check_channel(yt0):
