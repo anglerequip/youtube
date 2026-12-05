@@ -73,6 +73,7 @@ def caption(title: str, description: str) -> str:
     from .tagline import rebrand
     desc = rebrand(description or "")
     desc = re.sub(r"(?i)#shorts?\b\s*", "", desc).strip()
+    title = re.sub(r"(?i)\s*#shorts?\b", "", title).strip()
     text = f"{title.strip()}\n\n{desc}".strip() if desc else title.strip()
     return text[:CAPTION_MAX]
 
