@@ -252,6 +252,12 @@ reasoning in one line in the package (`packaging_notes`) or the PR:
 4. **Comment prompt:** one specific question answerable in a word or two, from the video. No "like and share".
 5. **Hashtags:** 3-5 specific ones (topic + niche), not broad filler.
 
+**Every video, every time (Caesar, 2026-12-05):** think out a smart, funny, friendly title and a matching caption
+for each video; never a placeholder or a recycled one. Before each video is queued, do a quick research pass
+(a web search or two) on which hashtags fit that topic on YouTube and TikTok right now: a broad fishing tag plus
+2-3 topic or species tags, under a million posts where possible. Write what you found and why in one line of
+`packaging_notes`. TikTok gets the same title idea and hashtags (no `#shorts`).
+
 **Facebook reels** (`autopilot_queue_facebook/<slug>/package.json`) follow the same rules, adapted: no `#shorts`,
 at most one emoji on the hook line and one on the comment question, the question before sources, sources shortened to one line,
 then "Made by AnglerMind, try it free at anglermind.com. AI voice." (Counterphysical-era reels used
