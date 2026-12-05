@@ -8,3 +8,7 @@
 {"slug": "sketch-grayling-thyme", "buffer_post_id": "6b13fc62c85efce53b042426", "posted_at": "2026-12-07T11:00:00Z", "how": "cloud queue via Buffer"}
 {"slug": "sketch-half-a-rod", "buffer_post_id": "6b1402594720f928013b0c5f", "posted_at": "2026-12-07T20:00:00Z", "how": "cloud queue via Buffer"}
 {"slug": "sketch-just-in-case", "buffer_post_id": "6b14025a24addd1d949eedf8", "posted_at": "2026-12-08T11:00:00Z", "how": "cloud queue via Buffer"}
+{"slug": "sketch-half-a-rod", "buffer_post_id": "", "posted_at": null, "how": "replaced by sketch-half-a-rod-v2 (deleted Buffer post 6b1402594720f928013b0c5f)"}
+{"slug": "sketch-just-in-case", "buffer_post_id": "", "posted_at": null, "how": "replaced by sketch-just-in-case-v2 (deleted Buffer post 6b14025a24addd1d949eedf8)"}
+{"slug": "sketch-half-a-rod-v2", "buffer_post_id": "6b14343813cbf2249901c89b", "posted_at": "2026-12-07T20:00:00Z", "how": "cloud queue via Buffer"}
+{"slug": "sketch-just-in-case-v2", "buffer_post_id": "6b143439d6128a66acbb699f", "posted_at": "2026-12-08T11:00:00Z", "how": "cloud queue via Buffer"}
