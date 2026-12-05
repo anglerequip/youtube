@@ -89,7 +89,8 @@ def enqueue(src: Path, pkg: dict, publish_at: str | None = None, now: datetime |
     shutil.copy2(src / "video.mp4", dst / "video.mp4")
     tk = {"title": pkg["title"], "caption": caption(pkg["title"], pkg.get("description", "")),
           "publish_at": publish_at or pkg.get("publish_at") or _fmt(now),
-          "queued_at": _fmt(now), "is_ai_generated": bool(pkg.get("contains_synthetic_media", True))}
+          "queued_at": _fmt(now), "is_ai_generated": bool(pkg.get("contains_synthetic_media", True)),
+          "publish_now": bool(pkg.get("publish_now", False))}
     (dst / "package.json").write_text(json.dumps(tk, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return dst
 
@@ -228,7 +229,7 @@ def run(dry_run: bool = False, now: datetime | None = None) -> int:
     channel = buf.tiktok_channel()
     for f in folders[:room]:
         pkg = json.loads((f / "package.json").read_text(encoding="utf-8"))
-        when = plan_time(_ts(pkg["publish_at"]), now, log)
+        when = now + LEAD if pkg.get("publish_now") else plan_time(_ts(pkg["publish_at"]), now, log)
         try:
             asset = buf.upload(f / "video.mp4")
             pid = buf.schedule(channel, asset, pkg["caption"], when, pkg["title"], pkg.get("is_ai_generated", True))

@@ -102,3 +102,12 @@ def test_reschedule_moves_only_scheduled_videos():
     assert done == ["a"]
     assert yt.v.updates == [{"id": "a", "status": {"selfDeclaredMadeForKids": False, "privacyStatus": "private",
                                                    "publishAt": "2026-12-05T11:00:00Z"}}]
+
+
+def test_publish_now_goes_public_without_a_publish_time():
+    from factory.autopilot import cloud_post
+    pkg = {"title": "T", "description": "D", "publish_at": "2026-12-05T12:00:00Z", "publish_now": True}
+    st = cloud_post.body(pkg)["status"]
+    assert st["privacyStatus"] == "public" and "publishAt" not in st
+    st = cloud_post.body({**pkg, "publish_now": False})["status"]
+    assert st["privacyStatus"] == "private" and st["publishAt"] == "2026-12-05T12:00:00Z"

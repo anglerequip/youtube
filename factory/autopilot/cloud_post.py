@@ -142,10 +142,9 @@ def add_to_playlist(yt, video_id: str, name: str, cache: dict) -> None:
 
 def body(pkg: dict) -> dict:
     from .tagline import rebrand
-    status = {"privacyStatus": "private",
-              "publishAt": pkg["publish_at"],
-              "selfDeclaredMadeForKids": bool(pkg.get("made_for_kids", False)),
-              "containsSyntheticMedia": bool(pkg.get("contains_synthetic_media", True))}
+    status = {"privacyStatus": "public"} if pkg.get("publish_now") else {"privacyStatus": "private", "publishAt": pkg["publish_at"]}
+    status.update({"selfDeclaredMadeForKids": bool(pkg.get("made_for_kids", False)),
+                   "containsSyntheticMedia": bool(pkg.get("contains_synthetic_media", True))})
     return {"snippet": {"title": pkg["title"][:100], "description": tidy_description(rebrand(pkg["description"])),
                         "tags": tidy_tags(pkg.get("tags", [])), "categoryId": str(pkg.get("category_id", "28")),
                         "defaultLanguage": "en", "defaultAudioLanguage": "en"},
@@ -156,7 +155,10 @@ def post_one(folder: Path, yt, taken: list[datetime] | None = None, playlists: d
     from googleapiclient.http import MediaFileUpload
     from .tagline import playlist
     pkg = json.loads((folder / "package.json").read_text(encoding="utf-8"))
-    if taken is not None:
+    if pkg.get("publish_now"):        # Caesar, 2026-12-05: "instapost" a Short; public on upload, no spacing
+        if taken is not None:
+            taken.append(datetime.now(timezone.utc))
+    elif taken is not None:
         when = space_out(pkg["publish_at"], taken)
         if when != pkg["publish_at"]:
             print(f"{folder.name}: publish time moved {pkg['publish_at']} -> {when} (keeps Shorts {MIN_GAP} apart)")
