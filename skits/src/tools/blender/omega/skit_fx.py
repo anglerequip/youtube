@@ -184,6 +184,7 @@ build_mouth(THEO, bpy.data.objects['t_head'], 0.021, 0.0017, THEO.mouth_xc, THEO
 
 
 # ------------------------------------------------------------------------------------------------ grip hands
+GRIPS = []     # (parent, wrist point, heel centre) in the parent's local space, for the wrist links
 def _loop(a, b, r):
     """a rounded rectangle loop in XY: half extents a, b of the straight parts, corner radius r. Returns a function
     s (arc length, counter-clockwise from (+a+r, 0)) -> (point, outward normal) and the loop length."""
@@ -250,7 +251,7 @@ def _tube(name, pts, rad, mat, tip=True, ring=12):
 
 
 def grip_hand(name, parent, skin, a, b, r, fr, s_knuckle, finger_len, palm_len, z_fingers, z_thumb, thumb_len,
-              palm_t=None, palm_h=None, ink_w=0.0016, direction=1, wrist_out=0.03, wrist_dz=-0.03):
+              palm_t=None, palm_h=None, ink_w=0.0016, direction=1, wrist_out=0.03, wrist_dz=-0.03, heel_r=None):
     """Build a hand gripping an object whose cross-section (XY, object-local) is the rounded rectangle (a, b, r) and whose
     axis is Z. Fingers start at arc length s_knuckle and wrap `direction` (+1 counter-clockwise) for finger_len; the palm
     hugs the outline back from the knuckles for palm_len; the thumb wraps the other way from the palm's end.
@@ -299,7 +300,7 @@ def grip_hand(name, parent, skin, a, b, r, fr, s_knuckle, finger_len, palm_len, 
     objs.append(palm)
     # the heel: a short tapered link from the palm's end to the wrist
     mid = Vector((p_end.x, p_end.y, zc)) + Vector((n_end.x, n_end.y, 0)) * palm_t * 0.5
-    objs.append(_tube(f'{name}_heel', [mid, mid.lerp(wrist, 0.5), wrist], palm_h * 0.33, skin, tip=True))
+    objs.append(_tube(f'{name}_heel', [mid, mid.lerp(wrist, 0.5), wrist], heel_r or palm_h * 0.33, skin, tip=True))
     # thumb: from the palm's end, wrapping the other way
     pts = []
     for k in range(10):
@@ -310,6 +311,7 @@ def grip_hand(name, parent, skin, a, b, r, fr, s_knuckle, finger_len, palm_len, 
     for o in objs:
         o.parent = parent
         dk.hull(o, FX_INK, ink_w)
+    GRIPS.append((parent, wrist.copy(), mid.copy()))
     return objs, wrist
 
 
@@ -323,6 +325,61 @@ def hide_hand(c, side, hidden):
     if s is None:
         ha['s0'] = tuple(ha.scale); s = ha['s0']
     ha.scale = (1e-4,) * 3 if hidden else tuple(s)
+
+
+# wrist links (reviewer 2026-12-05, Salmon: "hands floating loose from sleeves"). A grip hand is placed by its wrist
+# point on the hidden hand's pivot, but the sleeves are wide and the grip turns with the object, not the forearm, so the
+# hand could read as detached. A skin-coloured wrist now runs from inside the cuff to the heel of whichever grip hand
+# sits on that pivot, every frame.
+def _unit_cyl(name, mat, seg=16):
+    bm = bmesh.new()
+    lo = [bm.verts.new((math.cos(2 * math.pi * j / seg), math.sin(2 * math.pi * j / seg), 0.0)) for j in range(seg)]
+    hi = [bm.verts.new((math.cos(2 * math.pi * j / seg), math.sin(2 * math.pi * j / seg), 1.0)) for j in range(seg)]
+    for j in range(seg):
+        bm.faces.new((lo[j], lo[(j + 1) % seg], hi[(j + 1) % seg], hi[j]))
+    bm.faces.new(list(reversed(lo))); bm.faces.new(hi); bm.normal_update()
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    for p_ in me.polygons: p_.use_smooth = True
+    o = bpy.data.objects.new(name, me); kit.link(o); me.materials.append(mat)
+    s_ = dk.hull(o, FX_INK, 0.05); s_.thickness = 0.05      # local units: radius 1 -> about 1.6 mm of ink at r 0.033
+    o.scale = (1e-4,) * 3
+    return o
+
+
+WRIST_LINKS = {}
+for _c, _skin in ((NILS, NSKIN), (THEO, TSKIN)):
+    for _sd in ('R', 'L'):
+        WRIST_LINKS[(_c.nm, _sd)] = (_c, _sd, _unit_cyl(f'{_c.nm}_wrist{_sd}', _skin))
+
+
+def update_wrist_links():
+    if os.environ.get('NO_WRIST'): return
+    bpy.context.view_layer.update()
+    for (nm, sd), (c, sd_, o) in WRIST_LINKS.items():
+        sh, el, ha = c.arm[sd][:3]
+        best = None
+        if ha.scale.x < 0.01:
+            hp = ha.matrix_world.translation
+            for par, wr, mid in GRIPS:
+                mw = par.matrix_world
+                if mw.to_scale().x < 0.05:
+                    continue
+                d = ((mw @ wr) - hp).length
+                if d < 0.06 and (best is None or d < best[0]):
+                    best = (d, mw @ mid, mw.to_scale().x)
+        if best is None:
+            o.scale = (1e-4,) * 3
+            continue
+        a = el.matrix_world @ (ha.location + Vector((0.0, 0.0, 0.06)))     # 6 cm up inside the sleeve
+        b = best[1]
+        v = b - a
+        if v.length < 1e-4:
+            o.scale = (1e-4,) * 3
+            continue
+        o.location = a
+        o.rotation_euler = v.to_track_quat('Z', 'Y').to_euler()
+        r = 0.026 * min(1.5, max(0.8, best[2]))
+        o.scale = (r, r, v.length)
 
 
 def place_held(obj, wrist_local, hand_piv, rot_euler, scale):

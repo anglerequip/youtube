@@ -640,7 +640,7 @@ for m in list(bpy.data.materials):
 if FX:
     exec(open(os.path.join(HERE, 'skit_grips.py'), encoding='utf-8').read(), globals())
 act()
-PROPS = [ROD, MUG_PIV, PHONE, MUG2_PIV, TITEM, hands['hour'], hands['minute']] + [o for o, _ in N_SCR + T_SCR] + list(globals().get('EXTRA_ANIM', []))
+PROPS = [ROD, MUG_PIV, PHONE, MUG2_PIV, TITEM, hands['hour'], hands['minute']] + [o for o, _ in N_SCR + T_SCR] + list(globals().get('EXTRA_ANIM', [])) + ([w_[2] for w_ in WRIST_LINKS.values()] if FX else [])
 def show_screens(lst, t):
     cur = None
     for o, t0 in lst:
@@ -691,6 +691,7 @@ for f in range(1, N + 1):
     hands['minute'].rotation_euler = (0, math.radians(6 * MOOD.get('clock_min', 10)), 0)
     hands['hour'].rotation_euler = (0, math.radians(30 * MOOD.get('clock_hour', 4) + 0.5 * MOOD.get('clock_min', 10)), 0)
     frame_hook(t)
+    if FX: update_wrist_links()
     key_all(NOBJ + TOBJ + PROPS, f); key_mouths(f)
     if FX: key_mouth_fx(f)
 for o in NOBJ + TOBJ + PROPS:
@@ -734,6 +735,14 @@ for k_, cu_ in enumerate(CUTS):
     elif nm_.startswith(('two', 'end')):
         tg2 = tg_ + Vector((0, 0, 0.2)); lo2 = tg2 + (lo_ - tg_) * 0.9 + Vector((0, 0, 0.06))
         CUTS[k_] = (t0_, nm_, lo2, tg2) + tuple(cu_[4:])
+# reviewer 2026-12-05 (Salmon): small face in the hook and a 6 s static phone shot. The opening close-up is framed
+# tighter, and every phone shot pushes in on the marked sentence (screens7 centre it) instead of holding still.
+for k_, cu_ in enumerate(CUTS):
+    t0_, nm_ = cu_[:2]
+    if k_ == 0 and nm_.startswith(('theo_', 'nils_')):
+        CUTS[k_] = cu_[:4] + (cu_[4] * float(MOOD.get('hook_zoom', 1.6)),) + tuple(cu_[5:])
+    elif 'phone' in nm_:
+        CUTS[k_] = cu_[:6] + (max(cu_[6], float(MOOD.get('phone_push', 0.45))),) + tuple(cu_[7:])
 cams = []
 for k, (t0, name, loc, tgt, lens, fstop, creep, push) in enumerate(CUTS):
     t1 = CUTS[k + 1][0] if k + 1 < len(CUTS) else TL['total'] + 0.1

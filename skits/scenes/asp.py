@@ -1,14 +1,14 @@
 # "Asp": on the beach Theo reels "nice and slow, like a gentleman"; an asp is a carp turned predator, and a slow lure
 # gets a long look and is refused. So he reels like a madman.
 MOOD = dict(set='beach', fx=True, mug=True, sky='#8fd0f5', sky_emit=1.0, shadow=(0.76, 0.74, 0.88), water='#36aee0')
-NILS_SCREENS = [('../screens4/asp_01_carp.png', 0.0)]
+NILS_SCREENS = [('../screens7/asp_01_carp.png', 0.0)]
 THEO_ITEM = None
 EXTRA_ANIM = []
 
 
 def dress():
     global NILS_SCREENS
-    NILS_SCREENS = [('../screens4/asp_01_carp.png', 0.0), ('../screens4/asp_02_slow.png', ts(6) - 0.1)]
+    NILS_SCREENS = [('../screens7/asp_01_carp.png', 0.0), ('../screens7/asp_02_slow.png', ts(6) - 0.1)]
 
 
 def act():
@@ -89,7 +89,7 @@ def nils_phone_cam():
 
 def shots():
     cut(0.0, 'theo_hook', HT0 + Vector((0.45, -1.45, -0.1)), HT0 + Vector((0.05, 0, -0.25)), 46, 4.0, 0.04, None)
-    cut(ts(2) - 0.12, 'nils_a', HN0 + Vector((-0.45, -1.35, 0.0)), HN0 + Vector((0, 0, -0.16)), 64, 4.0, 0.03, None)
+    cut(ts(2) - 0.12, 'nils_a', HN0 + Vector((-0.55, -1.45, -0.05)), HN0 + Vector((0, 0, -0.2)), 58, 4.0, 0.03, None)
     cut(ts(3) - 0.12, 'theo_a', HT0 + Vector((0.4, -1.35, -0.05)), HT0 + Vector((0.02, 0, -0.18)), 62, 4.0, 0.03, None)
     cut(ts(4) + 0.1, 'phone', nils_phone_cam, None, 45, 4.5, 0.0, None)
     cut(ts(5) + 0.2, 'wide', MID + Vector((-0.2, -2.6, -0.1)), MID + Vector((-0.2, 0.2, -0.32)), 44, 6.0, 0.04, None)

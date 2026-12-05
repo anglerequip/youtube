@@ -13,8 +13,10 @@ MUG_WRIST = _mw + Vector(MUG.location)
 # phone: 0.075 x 0.009 x 0.15 in phone_g, screen on -Y. Palm on the back, fingers round the -X edge, thumb round +X
 _PA, _PB, _PR, _PF = 0.0335, 0.0005, 0.004, 0.0109
 _s_k = 0.0005 + _PR * math.pi / 2 + (2 * _PA - 0.008)
-_ph_objs, PHONE_WRIST = grip_hand('nils_phonegrip', PHONE, NSKIN, _PA, _PB, _PR, _PF, _s_k, 0.03, 0.058,
-                                  [0.033, 0.011, -0.011, -0.033], -0.034, 0.026, ink_w=0.0012, wrist_out=0.03, wrist_dz=-0.03)
+# fingers stop at the -X edge and the thumb at the +X edge so nothing covers the site text (reviewer 2026-12-05)
+_ph_objs, PHONE_WRIST = grip_hand('nils_phonegrip', PHONE, NSKIN, _PA, _PB, _PR, _PF, _s_k, 0.016, 0.058,
+                                  [0.033, 0.011, -0.011, -0.033], -0.062, 0.003, ink_w=0.0012, wrist_out=0.03, wrist_dz=-0.03,
+                                  heel_r=0.011)   # a thin heel: the default (palm height / 3) poked through the screen
 
 
 def place_nils_props(t):

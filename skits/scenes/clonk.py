@@ -1,14 +1,14 @@
 # "Clonk": on the boat Theo calls "here fishy fishy"; Nils shows him a clonk, the wooden tool that calls wels catfish up
 # from the bottom with a deep hollow sound. It works in warm water. It is December.
 MOOD = dict(set='boat', fx=True, mug=False, sky='#8fd0f5', sky_emit=1.0, shadow=(0.76, 0.74, 0.88), water='#2fa6dc')
-NILS_SCREENS = [('../screens4/clonk_01_what.png', 0.0)]
+NILS_SCREENS = [('../screens7/clonk_01_what.png', 0.0)]
 THEO_ITEM = None
 EXTRA_ANIM = []
 
 
 def dress():
     global NILS_SCREENS
-    NILS_SCREENS = [('../screens4/clonk_01_what.png', 0.0), ('../screens4/clonk_02_warm.png', ts(8) - 0.1)]
+    NILS_SCREENS = [('../screens7/clonk_01_what.png', 0.0), ('../screens7/clonk_02_warm.png', ts(8) - 0.1)]
 
 
 def _clonk():
@@ -36,8 +36,8 @@ def act():
     REST_N = (-30.0, 14.0, -70.0); SHOW_N = (-82.0, 16.0, -55.0); STRIKE_UP = (-120.0, 30.0, -40.0); STRIKE_DN = (-45.0, 10.0, -35.0)
     TT['armR'].k(0.0, (-36.0, 18.0, -50.0), 'io', 0.01)
     NT['armR'].k(0.0, REST_N, 'io', 0.01)
-    # 1 Theo: free hand at his mouth, calling over the water
-    TT['armL'].k(0.0, (-95.0, 40.0, -115.0), 'io', 0.01).k(te(1) + 0.1, (-95.0, 40.0, -115.0)).k(ts(2) + 0.3, REST_L, 'io', 0.5)
+    # 1 Theo: free arm up high, waving over the water (a hand at the mouth covered his face)
+    TT['armL'].k(0.0, (-135.0, -45.0, -20.0), 'io', 0.01).k(te(1) + 0.1, (-135.0, -45.0, -20.0)).k(ts(2) + 0.3, REST_L, 'io', 0.5)
     TT['yaw'].k(0.0, -20.0, 'io', 0.01).k(te(1), -20.0).k(ts(2) + 0.2, 0.0, 'io', 0.4)
     TT['smile'].k(0.1, 0.8); TT['brows'].k(0.1, 1.0)
     TT['bounce'].k(wt(1, 'fishy'), 0.025, 'back', 0.15).k(wt(1, 'fishy') + 0.3, 0.0, 'io', 0.25)
@@ -100,7 +100,7 @@ def nils_phone_cam():
 
 def shots():
     cut(0.0, 'theo_hook', HT0 + Vector((0.45, -1.45, -0.1)), HT0 + Vector((0.05, 0, -0.25)), 46, 4.0, 0.04, None)
-    cut(ts(2) - 0.12, 'nils_a', HN0 + Vector((-0.45, -1.35, 0.0)), HN0 + Vector((0, 0, -0.16)), 64, 4.0, 0.03, None)
+    cut(ts(2) - 0.12, 'nils_a', HN0 + Vector((-0.55, -1.45, -0.05)), HN0 + Vector((0, 0, -0.2)), 58, 4.0, 0.03, None)
     cut(ts(3) - 0.12, 'theo_a', HT0 + Vector((0.42, -1.4, -0.05)), HT0 + Vector((0.02, 0, -0.2)), 52, 4.0, 0.03, None)
     cut(ts(4) - 0.15, 'nils_b', HN0 + Vector((-0.65, -1.55, -0.15)), HN0 + Vector((0.02, 0, -0.3)), 46, 4.0, 0.04, None)
     cut(ts(6) + 0.05, 'phone', nils_phone_cam, None, 45, 4.5, 0.0, None)

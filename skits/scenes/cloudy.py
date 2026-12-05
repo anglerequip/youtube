@@ -1,14 +1,14 @@
 # "Cloudy": pike in cloudy weather guide. Theo hates the grey sky; overcast is one of the best conditions there is for pike.
 MOOD = dict(set='boat', fx=True, mug=True, sky='#b4bec8', sky_emit=0.85, shadow=(0.76, 0.74, 0.88), water='#5f8aa0', shadow_soft=True)
-NILS_SCREENS = [('../screens5/cloudy_01.png', 0.0)]
+NILS_SCREENS = [('../screens7/cloudy_01.png', 0.0)]
 THEO_ITEM = None
 EXTRA_ANIM = []
 
 
 def dress():
     global NILS_SCREENS
-    NILS_SCREENS = [('../screens5/cloudy_01.png', 0.0)]
-    NILS_SCREENS = [('../screens5/cloudy_01.png', 0.0), ('../screens5/cloudy_02.png', ts(5) - 0.1)]
+    NILS_SCREENS = [('../screens7/cloudy_01.png', 0.0)]
+    NILS_SCREENS = [('../screens7/cloudy_01.png', 0.0), ('../screens7/cloudy_02.png', ts(5) - 0.1)]
 
 
 def act():
@@ -70,7 +70,7 @@ def nils_phone_cam():
 
 def shots():
     cut(0.0, 'theo_hook', HT0 + Vector((0.42, -1.4, -0.05)), HT0 + Vector((0.05, 0, -0.2)), 48, 4.0, 0.04, None)
-    cut(ts(2) - 0.12, 'nils_a', HN0 + Vector((-0.45, -1.35, 0.0)), HN0 + Vector((0, 0, -0.16)), 64, 4.0, 0.03, None)
+    cut(ts(2) - 0.12, 'nils_a', HN0 + Vector((-0.55, -1.45, -0.05)), HN0 + Vector((0, 0, -0.2)), 58, 4.0, 0.03, None)
     cut(ts(3) - 0.12, 'wide', MID + Vector((-0.3, -2.7, -0.2)), MID + Vector((-0.35, 0.2, -0.36)), 44, 8.0, 0.05, None)
     cut(ts(4) + 0.1, 'phone', nils_phone_cam, None, 45, 4.5, 0.0, None)
     cut(ts(6) - 0.12, 'theo_b', HT0 + Vector((0.4, -1.3, -0.05)), HT0 + Vector((0.02, 0, -0.16)), 66, 4.0, 0.0, None)
