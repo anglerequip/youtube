@@ -217,6 +217,36 @@ def publish_now(yt, ids: list[str]) -> list[str]:
     return done
 
 
+RESCHEDULE = QUEUE / "reschedule.json"
+
+
+def reschedule(yt, wanted: dict[str, str], now: datetime | None = None) -> list[str]:
+    """Move already-uploaded, still-scheduled videos to a new publish time (Caesar, 2026-12-05: move a Short
+    from 17:00 to 12:00). `wanted` maps video id -> RFC 3339 time. A video that is already public, or a time
+    that has passed, is left alone. Keeps every other status field."""
+    now = now or datetime.now(timezone.utc)
+    done = []
+    for vid, when in wanted.items():
+        if _parse(when) <= now + timedelta(minutes=15):
+            print(f"reschedule: {vid} time {when} has passed or is too close; left alone")
+            continue
+        items = yt.videos().list(part="status", id=vid).execute().get("items", [])
+        if not items:
+            print(f"reschedule: {vid} not found on the channel")
+            continue
+        st = items[0]["status"]
+        if st.get("privacyStatus") != "private" or not st.get("publishAt"):
+            print(f"reschedule: {vid} is not a scheduled video ({st.get('privacyStatus')}); left alone")
+            continue
+        keep = {k: st[k] for k in ("embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids",
+                                   "containsSyntheticMedia") if k in st}
+        yt.videos().update(part="status", body={"id": vid, "status": {**keep, "privacyStatus": "private",
+                                                                        "publishAt": _fmt(_parse(when))}}).execute()
+        print(f"rescheduled {vid}: {st.get('publishAt')} -> {_fmt(_parse(when))}")
+        done.append(vid)
+    return done
+
+
 def run(dry_run: bool = False) -> int:
     from .ledger import Ledger
     if PUBLISH_NOW.exists() and not dry_run:
@@ -224,6 +254,11 @@ def run(dry_run: bool = False) -> int:
         yt0 = _service()
         if check_channel(yt0) and len(publish_now(yt0, ids)) == len(ids):
             PUBLISH_NOW.unlink()          # the commit step records the clean-up
+    if RESCHEDULE.exists() and not dry_run:
+        yt0 = _service()
+        if check_channel(yt0):
+            reschedule(yt0, json.loads(RESCHEDULE.read_text(encoding="utf-8")))
+            RESCHEDULE.unlink()           # one attempt; what happened is in the run log
     seen = Ledger().topics()
     folders = sorted(p for p in QUEUE.glob("*") if (p / "package.json").exists() and (p / "video.mp4").exists())
     due = []

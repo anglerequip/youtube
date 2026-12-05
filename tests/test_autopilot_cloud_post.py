@@ -73,3 +73,32 @@ def test_series_playlist_follows_topic():
     assert playlist(["gaming"], "Frame rate") == "Video game science"
     assert playlist([], "Ice", "My series") == "My series"
     assert playlist([], "Something odd") == "AnglerMind Shorts"
+
+
+def test_reschedule_moves_only_scheduled_videos():
+    from datetime import datetime, timezone
+    from factory.autopilot import cloud_post as cp
+
+    class Call:
+        def __init__(self, out): self.out = out
+        def execute(self): return self.out
+
+    class Videos:
+        def __init__(self): self.updates = []
+        def list(self, part, id):
+            st = {"a": {"privacyStatus": "private", "publishAt": "2026-12-05T16:00:00Z", "selfDeclaredMadeForKids": False},
+                  "b": {"privacyStatus": "public"}}
+            return Call({"items": [{"status": st[id]}]} if id in st else {"items": []})
+        def update(self, part, body):
+            self.updates.append(body); return Call({})
+
+    class YT:
+        def __init__(self): self.v = Videos()
+        def videos(self): return self.v
+
+    yt = YT(); now = datetime(2026, 12, 4, 23, 30, tzinfo=timezone.utc)
+    done = cp.reschedule(yt, {"a": "2026-12-05T11:00:00Z", "b": "2026-12-05T11:00:00Z", "c": "2026-12-05T11:00:00Z",
+                              "d": "2026-12-04T23:35:00Z"}, now=now)
+    assert done == ["a"]
+    assert yt.v.updates == [{"id": "a", "status": {"selfDeclaredMadeForKids": False, "privacyStatus": "private",
+                                                   "publishAt": "2026-12-05T11:00:00Z"}}]
