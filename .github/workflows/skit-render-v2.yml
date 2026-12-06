@@ -1,0 +1,76 @@
+name: skit-render-v2
+# Cloud render of a v2 sketch (docs/styles/SKETCH_V2.md): only the 3D stretches, in parallel chunks. The frames are
+# packed into one near-lossless video and committed to the branch that asked (skits/renders/<skit>/), because the
+# 2D layer and the mix are built from them afterwards. Nothing here uploads or publishes anywhere.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["skits/jobs_v2/*.json"]
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      chunks: ${{ steps.p.outputs.chunks }}
+      skit: ${{ steps.p.outputs.skit }}
+      fps: ${{ steps.p.outputs.fps }}
+      step: ${{ steps.p.outputs.step }}
+      pct: ${{ steps.p.outputs.pct }}
+      samples: ${{ steps.p.outputs.samples }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: p
+        run: python3 skits/v2/cloud_plan2.py >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        c: ${{ fromJson(needs.plan.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q libegl1 libegl-mesa0 libgl1-mesa-dri libgles2 libxi6 libxkbcommon0 libsm6 >/dev/null
+      - run: pip install -q bpy==5.2.5
+      - name: render frames ${{ matrix.c.a }}-${{ matrix.c.b }}
+        run: |
+          R=$PWD/skits; S=${{ needs.plan.outputs.skit }}
+          python3 $R/src/tools/blender/omega/skit.py -- --fps ${{ needs.plan.outputs.fps }} --step ${{ needs.plan.outputs.step }} \
+            --scene $R/scenes/$S.py --timeline $R/voice/$S/timeline.json --out $PWD/out --pct ${{ needs.plan.outputs.pct }} \
+            --samples ${{ needs.plan.outputs.samples }} --frames ${{ matrix.c.a }},${{ matrix.c.b }} 2>&1 | tail -30
+          ls out/frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v2frames-${{ matrix.c.a }}
+          path: out/frames/
+          retention-days: 3
+  pack:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref_name }}" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v2frames-*
+          path: frames
+          merge-multiple: true
+      - name: pack and commit
+        run: |
+          S=${{ needs.plan.outputs.skit }}; D=skits/renders/$S; mkdir -p $D
+          ls frames | sed 's/^f0*//; s/\.png$//' | sort -n > $D/frames.txt
+          wc -l $D/frames.txt
+          ffmpeg -y -loglevel error -framerate 60 -pattern_type glob -i 'frames/f*.png' -c:v libx264 -preset slow -crf 12 -pix_fmt yuv444p $D/3d.mp4
+          ls -la $D
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $D
+          git commit -m "Sketch v2 render: $S 3D frames"
+          for i in 1 2 3 4; do git pull --rebase origin "${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}" && break; sleep 10; done

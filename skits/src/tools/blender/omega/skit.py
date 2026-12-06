@@ -544,20 +544,44 @@ def blink(who, t):
         if d < 0.09: v = min(v, d / 0.09)
     return v
 
+V2 = bool(MOOD.get('v2'))
+# stressed words (written in capitals in the script) get a body accent: a fast hit on the word, a soft settle after it
+ACCENTS = {'nils': [], 'theo': []}
+for _L in TL['lines']:
+    for _w in _L['words']:
+        _raw = _w['w'].strip('.,?!:;')
+        if len(_raw) >= 2 and _raw.isupper(): ACCENTS[_L['who'].lower()].append(_L['start'] + _w['s'] + 0.06)
+def accent(who, t):
+    v = 0.0
+    for tw in ACCENTS[who]:
+        u = t - tw
+        if -0.09 < u < 0: v = max(v, (u + 0.09) / 0.09)
+        elif 0 <= u < 0.45: v = max(v, (1 - u / 0.45) ** 2)
+    return v
 def apply(c, T, f, t, who):
     s = math.sin
     env = ENV[who][f] if f < len(ENV[who]) else 0.0
     talk = talking(who, t)
     breath = 0.012 * s(2 * math.pi * t / (3.6 if who == 'nils' else 3.0))
     c.root.location.z = T['bounce'](t)
-    if who == 'theo' and t < ts(2) - 0.1:                     # eager bouncing on his toes
+    acc = 0.0
+    if V2:
+        acc = accent(who, t)
+        if not hasattr(c, 'root0'): c.root0 = (tuple(c.root.location), c.root.rotation_euler.z)
+        q = T['sq'](t) + 0.06 * acc - 0.5 * breath * 0
+        c.root.location = (c.root0[0][0] + T['rx'](t), c.root0[0][1] + T['ry'](t), T['bounce'](t) + 0.02 * acc)
+        c.root.rotation_euler.z = c.root0[1] + math.radians(T['ryaw'](t))
+        c.root.scale = (1 / math.sqrt(1 + q), 1 / math.sqrt(1 + q), 1 + q)
+    elif who == 'theo' and t < ts(2) - 0.1:                     # eager bouncing on his toes
         c.root.location.z = 0.03 * max(0.0, s(2 * math.pi * 2.2 * t))
-    c.spine.rotation_euler = (math.radians(T['lean'](t)) + breath * 0.5, math.radians(T['side'](t)), 0)
+    idle = 0.0 if (talk or not V2) else 1.0
+    c.spine.rotation_euler = (math.radians(T['lean'](t) + 3.5 * acc) + breath * 0.5,
+                              math.radians(T['side'](t) + idle * 1.1 * s(0.9 * t + (0.7 if who == 'nils' else 2.9))), 0)
     c.chest.scale = (1 + breath * 0.3, 1 + breath * 0.3, 1 + breath * 0.15)
     nod = 0.0
     if talk:
         nod = 3.5 * env * s(2 * math.pi * 1.6 * t)
-    c.head.rotation_euler = Euler((math.radians(T['pitch'](t) + nod), math.radians(T['tilt'](t)),
+    c.head.rotation_euler = Euler((math.radians(T['pitch'](t) + nod + 7.0 * acc), math.radians(T['tilt'](t) + idle * 1.3 * s(1.3 * t + (1.1 if who == 'nils' else 0.2))),
                                    math.radians(T['yaw'](t) + 1.5 * s(0.7 * t + (0 if who == 'nils' else 2)))), 'XZY')
     for side in ('R', 'L'):
         fwd, out, elb = T['arm' + side](t)
@@ -568,7 +592,12 @@ def apply(c, T, f, t, who):
     # eyes: lids are vertical scale of the dot eyes, blinks multiply in
     lid = max(0.06, min(1.2, T['lid'](t) * blink(who, t)))
     for ep in c.eyes: ep.scale = (1.0, 1.0, lid)
-    br = T['brows'](t); bt = T['browtilt'](t)
+    if V2:
+        ex = T['eyex'](t)
+        for ep in c.eyes:
+            if ep.get('x0') is None: ep['x0'] = ep.location.x
+            ep.location.x = ep['x0'] + 0.009 * ex
+    br = T['brows'](t) + 0.6 * acc; bt = T['browtilt'](t)
     for bp, sx in ((c.browR, -1), (c.browL, 1)):
         base = bp.get('base')
         if base is None:
@@ -629,6 +658,9 @@ elif THEO_ITEM == 'box':
     rbox('gift_rib2', (0.035, 0.204, 0.164), (0, 0, 0.08), rb, parent=TITEM, bev=0.002)
     sphere('gift_bow', 0.03, (0, 0, 0.17), rb, scale=(1.4, 0.7, 0.6), seg=24, rings=12, parent=TITEM)
 TT['item'] = Track(0.0)
+# v2 channels (MOOD v2=True): rx/ry (root offset, m), ryaw (deg), sq (squash - / stretch +), eyex (glance -1..1)
+for _T in (NT, TT):
+    for _k in ('rx', 'ry', 'ryaw', 'sq', 'eyex'): _T[_k] = Track(0.0)
 for o in list(bpy.data.objects):
     if o.parent is TITEM and o.type == 'MESH' and not o.name.startswith('scr_'):
         me = o.data
@@ -729,6 +761,7 @@ shots()
 # the new heads are bigger and taller than the old toy heads: frame the close-ups wider and a little higher
 for k_, cu_ in enumerate(CUTS):
     t0_, nm_, lo_, tg_ = cu_[:4]
+    if V2 or callable(lo_): continue
     if nm_.startswith(('theo_', 'nils_')):
         tg2 = tg_ + Vector((0, 0, 0.18 if nm_.startswith('nils') else 0.13)); lo2 = tg2 + (lo_ - tg_) * 1.32
         CUTS[k_] = (t0_, nm_, lo2, tg2) + tuple(cu_[4:])
@@ -739,6 +772,7 @@ for k_, cu_ in enumerate(CUTS):
 # tighter, and every phone shot pushes in on the marked sentence (screens7 centre it) instead of holding still.
 for k_, cu_ in enumerate(CUTS):
     t0_, nm_ = cu_[:2]
+    if V2: continue
     if k_ == 0 and nm_.startswith(('theo_', 'nils_')):
         CUTS[k_] = cu_[:4] + (cu_[4] * float(MOOD.get('hook_zoom', 1.6)),) + tuple(cu_[5:])
     elif 'phone' in nm_:
@@ -762,16 +796,45 @@ for k, (t0, name, loc, tgt, lens, fstop, creep, push) in enumerate(CUTS):
     cams.append(c)
 sc.camera = cams[0]
 for c in cams: c.data.dof.use_dof = False
-sc.frame_step = int(arg('--step', '2'))   # animated on twos: odd frames are drawn, post holds each one for two
+sc.frame_step = int(arg('--step', '2'))
+# v2: screen positions of named world points per frame, for the 2D layer (effects that stick to hands, heads, props)
+if arg('--tracks'):
+    from bpy_extras.object_utils import world_to_camera_view
+    AN = globals().get('ANCHORS', {})
+    marks = sorted(((m.frame, m.camera, m.name) for m in sc.timeline_markers), key=lambda x: x[0])
+    out_tr = {'fps': FPS, 'n': N, 'cuts': [[(f0 - 1) / FPS, nm] for f0, _c, nm in marks], 'anchors': {k: [] for k in AN}}
+    st_ = int(arg('--tracks-step', '1'))
+    for f in range(1, N + 1, st_):
+        sc.frame_set(f); bpy.context.view_layer.update()
+        cam = [c_ for f0, c_, nm in marks if f0 <= f][-1]
+        for k, fn in AN.items():
+            p = fn() if callable(fn) else fn.matrix_world.translation
+            v = world_to_camera_view(sc, cam, Vector(p)); v2 = world_to_camera_view(sc, cam, Vector(p) + Vector((0, 0, 0.1)))
+            out_tr['anchors'][k].append([round(v.x, 4), round(1 - v.y, 4), round(v.z, 3), round(abs(v2.y - v.y), 4)])
+    out_tr['step'] = st_
+    json.dump(out_tr, open(arg('--tracks'), 'w'))
+    print('TRACKS', arg('--tracks')); sys.exit(0)   # animated on twos: odd frames are drawn, post holds each one for two
 
 if arg('--frames'):
     a_, b_ = (int(x) for x in arg('--frames').split(','))
     sc.frame_start, sc.frame_end = a_, b_
 fdir = os.path.join(OUT, 'frames'); os.makedirs(fdir, exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, 'skit.blend'))
-if arg('--still'):
+if arg('--still-t'):
+    for s_t in arg('--still-t').split(','):
+        sc.frame_set(F(float(s_t))); sc.render.filepath = os.path.join(OUT, f'still_{float(s_t):06.2f}.png'); bpy.ops.render.render(write_still=True)
+elif arg('--still'):
     for s_f in arg('--still').split(','):
         sc.frame_set(int(s_f)); sc.render.filepath = os.path.join(OUT, f'still_{int(s_f):04d}.png'); bpy.ops.render.render(write_still=True)
+elif arg('--ranges-t'):
+    # v2: only these stretches are 3D (the rest of the video is drawn by the 2D layer); seconds, 'a-b,c-d'
+    lo_f, hi_f = sc.frame_start, sc.frame_end; st_ = sc.frame_step
+    for r_ in arg('--ranges-t').split(','):
+        ra, rb = (float(x) for x in r_.split('-'))
+        fa = max(lo_f, F(ra)); fa += (-(fa - 1)) % st_; fb = min(hi_f, F(rb))
+        if fa > fb: continue
+        sc.frame_start, sc.frame_end = fa, fb
+        sc.render.filepath = os.path.join(fdir, 'f'); bpy.ops.render.render(animation=True)
 else:
     sc.render.filepath = os.path.join(fdir, 'f'); bpy.ops.render.render(animation=True)
 print('SKIT', N, 'frames')
