@@ -1,0 +1,325 @@
+{
+ "lines": [
+  {
+   "i": 1,
+   "who": "theo",
+   "text": "Water's like chocolate milk. We're going home.",
+   "wav": "l01_theo.wav",
+   "dur": 3.3,
+   "start": 0.1,
+   "words": [
+    {
+     "w": "Water's",
+     "s": 0.0,
+     "e": 0.54
+    },
+    {
+     "w": "like",
+     "s": 0.54,
+     "e": 0.7
+    },
+    {
+     "w": "chocolate",
+     "s": 0.7,
+     "e": 1.22
+    },
+    {
+     "w": "milk.",
+     "s": 1.22,
+     "e": 1.76
+    },
+    {
+     "w": "We're",
+     "s": 2.28,
+     "e": 2.48
+    },
+    {
+     "w": "going",
+     "s": 2.48,
+     "e": 2.72
+    },
+    {
+     "w": "home.",
+     "s": 2.72,
+     "e": 3.18
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "who": "nils",
+   "text": "What were we fishing for?",
+   "wav": "l02_nils.wav",
+   "dur": 1.52,
+   "start": 3.8,
+   "words": [
+    {
+     "w": "What",
+     "s": 0.0,
+     "e": 0.34
+    },
+    {
+     "w": "were",
+     "s": 0.34,
+     "e": 0.52
+    },
+    {
+     "w": "we",
+     "s": 0.52,
+     "e": 0.72
+    },
+    {
+     "w": "fishing",
+     "s": 0.72,
+     "e": 0.98
+    },
+    {
+     "w": "for?",
+     "s": 0.98,
+     "e": 1.4
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "who": "theo",
+   "text": "Perch.",
+   "wav": "l03_theo.wav",
+   "dur": 0.46,
+   "start": 5.62,
+   "words": [
+    {
+     "w": "Perch.",
+     "s": 0.06,
+     "e": 0.34
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "who": "nils",
+   "text": "In murky water, perch lose their main sense.",
+   "wav": "l04_nils.wav",
+   "dur": 2.78,
+   "start": 6.53,
+   "words": [
+    {
+     "w": "In",
+     "s": 0.06,
+     "e": 0.18
+    },
+    {
+     "w": "murky",
+     "s": 0.18,
+     "e": 0.44
+    },
+    {
+     "w": "water,",
+     "s": 0.44,
+     "e": 1.02
+    },
+    {
+     "w": "perch",
+     "s": 1.34,
+     "e": 1.56
+    },
+    {
+     "w": "lose",
+     "s": 1.56,
+     "e": 1.76
+    },
+    {
+     "w": "their",
+     "s": 1.76,
+     "e": 2.0
+    },
+    {
+     "w": "main",
+     "s": 2.0,
+     "e": 2.2
+    },
+    {
+     "w": "sense.",
+     "s": 2.2,
+     "e": 2.66
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "who": "nils",
+   "text": "Zander gain a working day. The murk pulls them up shallow.",
+   "wav": "l05_nils.wav",
+   "dur": 3.2,
+   "start": 9.71,
+   "words": [
+    {
+     "w": "Zander",
+     "s": 0.06,
+     "e": 0.3
+    },
+    {
+     "w": "gain",
+     "s": 0.3,
+     "e": 0.54
+    },
+    {
+     "w": "a",
+     "s": 0.54,
+     "e": 0.7
+    },
+    {
+     "w": "working",
+     "s": 0.7,
+     "e": 0.94
+    },
+    {
+     "w": "day.",
+     "s": 0.94,
+     "e": 1.32
+    },
+    {
+     "w": "The",
+     "s": 1.7,
+     "e": 1.86
+    },
+    {
+     "w": "murk",
+     "s": 1.86,
+     "e": 2.16
+    },
+    {
+     "w": "pulls",
+     "s": 2.16,
+     "e": 2.38
+    },
+    {
+     "w": "them",
+     "s": 2.38,
+     "e": 2.56
+    },
+    {
+     "w": "up",
+     "s": 2.56,
+     "e": 2.74
+    },
+    {
+     "w": "shallow.",
+     "s": 2.74,
+     "e": 3.08
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "who": "theo",
+   "text": "So the mud is... good?",
+   "wav": "l06_theo.wav",
+   "dur": 1.8,
+   "start": 13.36,
+   "words": [
+    {
+     "w": "So",
+     "s": 0.06,
+     "e": 0.34
+    },
+    {
+     "w": "the",
+     "s": 0.34,
+     "e": 0.52
+    },
+    {
+     "w": "mud",
+     "s": 0.52,
+     "e": 0.82
+    },
+    {
+     "w": "is...",
+     "s": 0.82,
+     "e": 1.14
+    },
+    {
+     "w": "good?",
+     "s": 1.14,
+     "e": 1.68
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "who": "nils",
+   "text": "For zander.",
+   "wav": "l07_nils.wav",
+   "dur": 0.88,
+   "start": 15.51,
+   "words": [
+    {
+     "w": "For",
+     "s": 0.06,
+     "e": 0.26
+    },
+    {
+     "w": "zander.",
+     "s": 0.26,
+     "e": 0.76
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "who": "theo",
+   "text": "I love mud now.",
+   "wav": "l08_theo.wav",
+   "dur": 1.58,
+   "start": 16.89,
+   "words": [
+    {
+     "w": "I",
+     "s": 0.06,
+     "e": 0.32
+    },
+    {
+     "w": "love",
+     "s": 0.32,
+     "e": 0.68
+    },
+    {
+     "w": "mud",
+     "s": 0.68,
+     "e": 1.06
+    },
+    {
+     "w": "now.",
+     "s": 1.06,
+     "e": 1.46
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "who": "nils",
+   "text": "AnglerMind dot com.",
+   "wav": "l09_nils.wav",
+   "dur": 1.44,
+   "start": 19.27,
+   "words": [
+    {
+     "w": "AnglerMind",
+     "s": 0.06,
+     "e": 0.6
+    },
+    {
+     "w": "dot",
+     "s": 0.6,
+     "e": 0.96
+    },
+    {
+     "w": "com.",
+     "s": 0.96,
+     "e": 1.32
+    }
+   ]
+  }
+ ],
+ "total": 21.81
+}

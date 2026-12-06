@@ -1,0 +1,410 @@
+{
+ "lines": [
+  {
+   "i": 1,
+   "who": "theo",
+   "text": "Nice and slow. Like a gentleman.",
+   "wav": "l01_theo.wav",
+   "dur": 2.78,
+   "start": 0.1,
+   "words": [
+    {
+     "w": "Nice",
+     "s": 0.0,
+     "e": 0.42
+    },
+    {
+     "w": "and",
+     "s": 0.42,
+     "e": 0.76
+    },
+    {
+     "w": "slow.",
+     "s": 0.76,
+     "e": 1.22
+    },
+    {
+     "w": "Like",
+     "s": 1.96,
+     "e": 2.0
+    },
+    {
+     "w": "a",
+     "s": 2.0,
+     "e": 2.2
+    },
+    {
+     "w": "gentleman.",
+     "s": 2.2,
+     "e": 2.66
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "who": "nils",
+   "text": "What are you fishing for?",
+   "wav": "l02_nils.wav",
+   "dur": 1.36,
+   "start": 3.28,
+   "words": [
+    {
+     "w": "What",
+     "s": 0.0,
+     "e": 0.26
+    },
+    {
+     "w": "are",
+     "s": 0.26,
+     "e": 0.38
+    },
+    {
+     "w": "you",
+     "s": 0.38,
+     "e": 0.52
+    },
+    {
+     "w": "fishing",
+     "s": 0.52,
+     "e": 0.8
+    },
+    {
+     "w": "for?",
+     "s": 0.8,
+     "e": 1.24
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "who": "theo",
+   "text": "Asp!",
+   "wav": "l03_theo.wav",
+   "dur": 0.56,
+   "start": 4.94,
+   "words": [
+    {
+     "w": "Asp!",
+     "s": 0.06,
+     "e": 0.44
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "who": "nils",
+   "text": "An asp is a carp that turned predator. One of the fastest in fresh water.",
+   "wav": "l04_nils.wav",
+   "dur": 4.58,
+   "start": 5.95,
+   "words": [
+    {
+     "w": "An",
+     "s": 0.06,
+     "e": 0.18
+    },
+    {
+     "w": "asp",
+     "s": 0.18,
+     "e": 0.58
+    },
+    {
+     "w": "is",
+     "s": 0.58,
+     "e": 0.74
+    },
+    {
+     "w": "a",
+     "s": 0.74,
+     "e": 0.96
+    },
+    {
+     "w": "carp",
+     "s": 0.96,
+     "e": 1.16
+    },
+    {
+     "w": "that",
+     "s": 1.16,
+     "e": 1.44
+    },
+    {
+     "w": "turned",
+     "s": 1.44,
+     "e": 1.76
+    },
+    {
+     "w": "predator.",
+     "s": 1.76,
+     "e": 2.3
+    },
+    {
+     "w": "One",
+     "s": 2.82,
+     "e": 2.9
+    },
+    {
+     "w": "of",
+     "s": 2.9,
+     "e": 3.02
+    },
+    {
+     "w": "the",
+     "s": 3.02,
+     "e": 3.12
+    },
+    {
+     "w": "fastest",
+     "s": 3.12,
+     "e": 3.58
+    },
+    {
+     "w": "in",
+     "s": 3.58,
+     "e": 3.86
+    },
+    {
+     "w": "fresh",
+     "s": 3.86,
+     "e": 4.08
+    },
+    {
+     "w": "water.",
+     "s": 4.08,
+     "e": 4.46
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "who": "nils",
+   "text": "It charges small fish at the surface and slaps them with its tail.",
+   "wav": "l05_nils.wav",
+   "dur": 3.6,
+   "start": 10.93,
+   "words": [
+    {
+     "w": "It",
+     "s": 0.06,
+     "e": 0.18
+    },
+    {
+     "w": "charges",
+     "s": 0.18,
+     "e": 0.6
+    },
+    {
+     "w": "small",
+     "s": 0.6,
+     "e": 0.98
+    },
+    {
+     "w": "fish",
+     "s": 0.98,
+     "e": 1.24
+    },
+    {
+     "w": "at",
+     "s": 1.24,
+     "e": 1.42
+    },
+    {
+     "w": "the",
+     "s": 1.42,
+     "e": 1.54
+    },
+    {
+     "w": "surface",
+     "s": 1.54,
+     "e": 1.94
+    },
+    {
+     "w": "and",
+     "s": 1.94,
+     "e": 2.18
+    },
+    {
+     "w": "slaps",
+     "s": 2.18,
+     "e": 2.62
+    },
+    {
+     "w": "them",
+     "s": 2.62,
+     "e": 2.8
+    },
+    {
+     "w": "with",
+     "s": 2.8,
+     "e": 2.96
+    },
+    {
+     "w": "its",
+     "s": 2.96,
+     "e": 3.14
+    },
+    {
+     "w": "tail.",
+     "s": 3.14,
+     "e": 3.48
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "who": "nils",
+   "text": "A slow lure gets a long look... and gets refused.",
+   "wav": "l06_nils.wav",
+   "dur": 3.62,
+   "start": 14.93,
+   "words": [
+    {
+     "w": "A",
+     "s": 0.06,
+     "e": 0.14
+    },
+    {
+     "w": "slow",
+     "s": 0.14,
+     "e": 0.48
+    },
+    {
+     "w": "lure",
+     "s": 0.48,
+     "e": 0.82
+    },
+    {
+     "w": "gets",
+     "s": 0.82,
+     "e": 1.06
+    },
+    {
+     "w": "a",
+     "s": 1.06,
+     "e": 1.28
+    },
+    {
+     "w": "long",
+     "s": 1.28,
+     "e": 1.56
+    },
+    {
+     "w": "look...",
+     "s": 1.56,
+     "e": 1.9
+    },
+    {
+     "w": "and",
+     "s": 1.9,
+     "e": 2.72
+    },
+    {
+     "w": "gets",
+     "s": 2.72,
+     "e": 2.92
+    },
+    {
+     "w": "refused.",
+     "s": 2.92,
+     "e": 3.5
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "who": "theo",
+   "text": "So... faster?",
+   "wav": "l07_theo.wav",
+   "dur": 1.5,
+   "start": 19.0,
+   "words": [
+    {
+     "w": "So...",
+     "s": 0.06,
+     "e": 0.5
+    },
+    {
+     "w": "faster?",
+     "s": 1.04,
+     "e": 1.38
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "who": "nils",
+   "text": "Much faster.",
+   "wav": "l08_nils.wav",
+   "dur": 0.94,
+   "start": 20.85,
+   "words": [
+    {
+     "w": "Much",
+     "s": 0.06,
+     "e": 0.28
+    },
+    {
+     "w": "faster.",
+     "s": 0.28,
+     "e": 0.82
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "who": "theo",
+   "text": "GENTLEMEN DON'T DO THIS!",
+   "wav": "l09_theo.wav",
+   "dur": 1.54,
+   "start": 22.09,
+   "words": [
+    {
+     "w": "GENTLEMEN",
+     "s": 0.06,
+     "e": 0.52
+    },
+    {
+     "w": "DON'T",
+     "s": 0.62,
+     "e": 0.88
+    },
+    {
+     "w": "DO",
+     "s": 0.88,
+     "e": 1.14
+    },
+    {
+     "w": "THIS!",
+     "s": 1.14,
+     "e": 1.42
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "who": "nils",
+   "text": "AnglerMind dot com.",
+   "wav": "l10_nils.wav",
+   "dur": 1.52,
+   "start": 24.43,
+   "words": [
+    {
+     "w": "AnglerMind",
+     "s": 0.06,
+     "e": 0.62
+    },
+    {
+     "w": "dot",
+     "s": 0.62,
+     "e": 1.0
+    },
+    {
+     "w": "com.",
+     "s": 1.0,
+     "e": 1.4
+    }
+   ]
+  }
+ ],
+ "total": 27.05
+}

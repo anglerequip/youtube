@@ -1,0 +1,330 @@
+{
+ "lines": [
+  {
+   "i": 1,
+   "who": "theo",
+   "text": "Tiny fly. Here comes the big brown trout.",
+   "wav": "l01_theo.wav",
+   "dur": 3.46,
+   "start": 0.1,
+   "words": [
+    {
+     "w": "Tiny",
+     "s": 0.0,
+     "e": 0.48
+    },
+    {
+     "w": "fly.",
+     "s": 0.48,
+     "e": 0.86
+    },
+    {
+     "w": "Here",
+     "s": 1.62,
+     "e": 1.78
+    },
+    {
+     "w": "comes",
+     "s": 1.78,
+     "e": 2.0
+    },
+    {
+     "w": "the",
+     "s": 2.0,
+     "e": 2.26
+    },
+    {
+     "w": "big",
+     "s": 2.26,
+     "e": 2.56
+    },
+    {
+     "w": "brown",
+     "s": 2.56,
+     "e": 2.92
+    },
+    {
+     "w": "trout.",
+     "s": 2.92,
+     "e": 3.34
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "who": "nils",
+   "text": "How big?",
+   "wav": "l02_nils.wav",
+   "dur": 0.8,
+   "start": 3.96,
+   "words": [
+    {
+     "w": "How",
+     "s": 0.0,
+     "e": 0.36
+    },
+    {
+     "w": "big?",
+     "s": 0.36,
+     "e": 0.68
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "who": "theo",
+   "text": "Fifty centimetres. At least.",
+   "wav": "l03_theo.wav",
+   "dur": 2.12,
+   "start": 5.06,
+   "words": [
+    {
+     "w": "Fifty",
+     "s": 0.06,
+     "e": 0.36
+    },
+    {
+     "w": "centimetres.",
+     "s": 0.36,
+     "e": 1.14
+    },
+    {
+     "w": "At",
+     "s": 1.46,
+     "e": 1.58
+    },
+    {
+     "w": "least.",
+     "s": 1.58,
+     "e": 2.0
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "who": "nils",
+   "text": "Past about forty centimetres, a brown trout eats other fish.",
+   "wav": "l04_nils.wav",
+   "dur": 3.58,
+   "start": 7.63,
+   "words": [
+    {
+     "w": "Past",
+     "s": 0.06,
+     "e": 0.06
+    },
+    {
+     "w": "about",
+     "s": 0.06,
+     "e": 0.36
+    },
+    {
+     "w": "forty",
+     "s": 0.36,
+     "e": 0.8
+    },
+    {
+     "w": "centimetres,",
+     "s": 0.8,
+     "e": 1.56
+    },
+    {
+     "w": "a",
+     "s": 1.92,
+     "e": 1.98
+    },
+    {
+     "w": "brown",
+     "s": 1.98,
+     "e": 2.2
+    },
+    {
+     "w": "trout",
+     "s": 2.2,
+     "e": 2.5
+    },
+    {
+     "w": "eats",
+     "s": 2.5,
+     "e": 2.78
+    },
+    {
+     "w": "other",
+     "s": 2.78,
+     "e": 3.12
+    },
+    {
+     "w": "fish.",
+     "s": 3.12,
+     "e": 3.46
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "who": "nils",
+   "text": "Big browns want a meal. Not a snack.",
+   "wav": "l05_nils.wav",
+   "dur": 2.54,
+   "start": 11.61,
+   "words": [
+    {
+     "w": "Big",
+     "s": 0.06,
+     "e": 0.2
+    },
+    {
+     "w": "browns",
+     "s": 0.2,
+     "e": 0.68
+    },
+    {
+     "w": "want",
+     "s": 0.68,
+     "e": 0.84
+    },
+    {
+     "w": "a",
+     "s": 0.84,
+     "e": 1.0
+    },
+    {
+     "w": "meal.",
+     "s": 1.0,
+     "e": 1.3
+    },
+    {
+     "w": "Not",
+     "s": 1.66,
+     "e": 1.9
+    },
+    {
+     "w": "a",
+     "s": 1.9,
+     "e": 2.04
+    },
+    {
+     "w": "snack.",
+     "s": 2.04,
+     "e": 2.42
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "who": "theo",
+   "text": "So my fly is... a snack?",
+   "wav": "l06_theo.wav",
+   "dur": 2.3,
+   "start": 14.6,
+   "words": [
+    {
+     "w": "So",
+     "s": 0.06,
+     "e": 0.36
+    },
+    {
+     "w": "my",
+     "s": 0.36,
+     "e": 0.56
+    },
+    {
+     "w": "fly",
+     "s": 0.56,
+     "e": 0.9
+    },
+    {
+     "w": "is...",
+     "s": 0.9,
+     "e": 1.3
+    },
+    {
+     "w": "a",
+     "s": 1.3,
+     "e": 1.72
+    },
+    {
+     "w": "snack?",
+     "s": 1.72,
+     "e": 2.18
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "who": "nils",
+   "text": "A crumb.",
+   "wav": "l07_nils.wav",
+   "dur": 0.86,
+   "start": 17.25,
+   "words": [
+    {
+     "w": "A",
+     "s": 0.06,
+     "e": 0.18
+    },
+    {
+     "w": "crumb.",
+     "s": 0.18,
+     "e": 0.74
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "who": "theo",
+   "text": "I'll bring a sandwich.",
+   "wav": "l08_theo.wav",
+   "dur": 1.1,
+   "start": 18.61,
+   "words": [
+    {
+     "w": "I'll",
+     "s": 0.06,
+     "e": 0.3
+    },
+    {
+     "w": "bring",
+     "s": 0.3,
+     "e": 0.46
+    },
+    {
+     "w": "a",
+     "s": 0.46,
+     "e": 0.6
+    },
+    {
+     "w": "sandwich.",
+     "s": 0.6,
+     "e": 0.98
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "who": "nils",
+   "text": "AnglerMind dot com.",
+   "wav": "l09_nils.wav",
+   "dur": 1.48,
+   "start": 20.51,
+   "words": [
+    {
+     "w": "AnglerMind",
+     "s": 0.06,
+     "e": 0.6
+    },
+    {
+     "w": "dot",
+     "s": 0.6,
+     "e": 0.94
+    },
+    {
+     "w": "com.",
+     "s": 0.94,
+     "e": 1.36
+    }
+   ]
+  }
+ ],
+ "total": 23.09
+}

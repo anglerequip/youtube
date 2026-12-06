@@ -1,0 +1,325 @@
+{
+ "lines": [
+  {
+   "i": 1,
+   "who": "theo",
+   "text": "Same reel size as yours! Three thousand!",
+   "wav": "l01_theo.wav",
+   "dur": 2.86,
+   "start": 0.1,
+   "words": [
+    {
+     "w": "Same",
+     "s": 0.0,
+     "e": 0.38
+    },
+    {
+     "w": "reel",
+     "s": 0.38,
+     "e": 0.66
+    },
+    {
+     "w": "size",
+     "s": 0.66,
+     "e": 0.94
+    },
+    {
+     "w": "as",
+     "s": 0.94,
+     "e": 1.18
+    },
+    {
+     "w": "yours!",
+     "s": 1.18,
+     "e": 1.46
+    },
+    {
+     "w": "Three",
+     "s": 2.04,
+     "e": 2.22
+    },
+    {
+     "w": "thousand!",
+     "s": 2.22,
+     "e": 2.74
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "who": "nils",
+   "text": "Which brand?",
+   "wav": "l02_nils.wav",
+   "dur": 0.78,
+   "start": 3.36,
+   "words": [
+    {
+     "w": "Which",
+     "s": 0.0,
+     "e": 0.32
+    },
+    {
+     "w": "brand?",
+     "s": 0.32,
+     "e": 0.66
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "who": "theo",
+   "text": "Does it matter? Three thousand is three thousand.",
+   "wav": "l03_theo.wav",
+   "dur": 3.12,
+   "start": 4.44,
+   "words": [
+    {
+     "w": "Does",
+     "s": 0.06,
+     "e": 0.36
+    },
+    {
+     "w": "it",
+     "s": 0.36,
+     "e": 0.54
+    },
+    {
+     "w": "matter?",
+     "s": 0.54,
+     "e": 0.86
+    },
+    {
+     "w": "Three",
+     "s": 1.44,
+     "e": 1.56
+    },
+    {
+     "w": "thousand",
+     "s": 1.56,
+     "e": 2.0
+    },
+    {
+     "w": "is",
+     "s": 2.0,
+     "e": 2.3
+    },
+    {
+     "w": "three",
+     "s": 2.3,
+     "e": 2.52
+    },
+    {
+     "w": "thousand.",
+     "s": 2.52,
+     "e": 3.0
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "who": "nils",
+   "text": "Nobody governs reel sizes.",
+   "wav": "l04_nils.wav",
+   "dur": 1.74,
+   "start": 8.01,
+   "words": [
+    {
+     "w": "Nobody",
+     "s": 0.06,
+     "e": 0.32
+    },
+    {
+     "w": "governs",
+     "s": 0.32,
+     "e": 0.76
+    },
+    {
+     "w": "reel",
+     "s": 0.76,
+     "e": 1.14
+    },
+    {
+     "w": "sizes.",
+     "s": 1.14,
+     "e": 1.62
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "who": "nils",
+   "text": "One brand's three thousand holds what another calls a twenty-five hundred.",
+   "wav": "l05_nils.wav",
+   "dur": 3.78,
+   "start": 10.15,
+   "words": [
+    {
+     "w": "One",
+     "s": 0.06,
+     "e": 0.34
+    },
+    {
+     "w": "brand's",
+     "s": 0.34,
+     "e": 0.8
+    },
+    {
+     "w": "three",
+     "s": 0.8,
+     "e": 1.02
+    },
+    {
+     "w": "thousand",
+     "s": 1.02,
+     "e": 1.36
+    },
+    {
+     "w": "holds",
+     "s": 1.36,
+     "e": 1.82
+    },
+    {
+     "w": "what",
+     "s": 1.82,
+     "e": 2.06
+    },
+    {
+     "w": "another",
+     "s": 2.06,
+     "e": 2.32
+    },
+    {
+     "w": "calls",
+     "s": 2.32,
+     "e": 2.7
+    },
+    {
+     "w": "a",
+     "s": 2.7,
+     "e": 2.88
+    },
+    {
+     "w": "twenty-five",
+     "s": 2.88,
+     "e": 3.36
+    },
+    {
+     "w": "hundred.",
+     "s": 3.36,
+     "e": 3.66
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "who": "theo",
+   "text": "So the numbers are... made up?",
+   "wav": "l06_theo.wav",
+   "dur": 2.28,
+   "start": 14.38,
+   "words": [
+    {
+     "w": "So",
+     "s": 0.06,
+     "e": 0.42
+    },
+    {
+     "w": "the",
+     "s": 0.42,
+     "e": 0.62
+    },
+    {
+     "w": "numbers",
+     "s": 0.62,
+     "e": 0.94
+    },
+    {
+     "w": "are...",
+     "s": 0.94,
+     "e": 1.24
+    },
+    {
+     "w": "made",
+     "s": 1.24,
+     "e": 1.82
+    },
+    {
+     "w": "up?",
+     "s": 1.82,
+     "e": 2.16
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "who": "nils",
+   "text": "Basically.",
+   "wav": "l07_nils.wav",
+   "dur": 0.6,
+   "start": 17.01,
+   "words": [
+    {
+     "w": "Basically.",
+     "s": 0.06,
+     "e": 0.48
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "who": "theo",
+   "text": "Then mine's a nine thousand.",
+   "wav": "l08_theo.wav",
+   "dur": 1.9,
+   "start": 18.11,
+   "words": [
+    {
+     "w": "Then",
+     "s": 0.06,
+     "e": 0.34
+    },
+    {
+     "w": "mine's",
+     "s": 0.34,
+     "e": 0.92
+    },
+    {
+     "w": "a",
+     "s": 0.92,
+     "e": 1.02
+    },
+    {
+     "w": "nine",
+     "s": 1.02,
+     "e": 1.34
+    },
+    {
+     "w": "thousand.",
+     "s": 1.34,
+     "e": 1.78
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "who": "nils",
+   "text": "AnglerMind dot com.",
+   "wav": "l09_nils.wav",
+   "dur": 1.66,
+   "start": 20.81,
+   "words": [
+    {
+     "w": "AnglerMind",
+     "s": 0.06,
+     "e": 0.7
+    },
+    {
+     "w": "dot com.",
+     "s": 0.7,
+     "e": 1.54
+    }
+   ]
+  }
+ ],
+ "total": 23.57
+}

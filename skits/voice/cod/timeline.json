@@ -1,0 +1,350 @@
+{
+ "lines": [
+  {
+   "i": 1,
+   "who": "theo",
+   "text": "Cod? In December? Let's wait for summer.",
+   "wav": "l01_theo.wav",
+   "dur": 3.5,
+   "start": 0.1,
+   "words": [
+    {
+     "w": "Cod?",
+     "s": 0.0,
+     "e": 0.5
+    },
+    {
+     "w": "In",
+     "s": 0.88,
+     "e": 1.14
+    },
+    {
+     "w": "December?",
+     "s": 1.14,
+     "e": 1.6
+    },
+    {
+     "w": "Let's",
+     "s": 2.4,
+     "e": 2.68
+    },
+    {
+     "w": "wait",
+     "s": 2.68,
+     "e": 2.8
+    },
+    {
+     "w": "for",
+     "s": 2.8,
+     "e": 2.98
+    },
+    {
+     "w": "summer.",
+     "s": 2.98,
+     "e": 3.38
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "who": "nils",
+   "text": "Why summer?",
+   "wav": "l02_nils.wav",
+   "dur": 1.06,
+   "start": 4.0,
+   "words": [
+    {
+     "w": "Why",
+     "s": 0.0,
+     "e": 0.42
+    },
+    {
+     "w": "summer?",
+     "s": 0.42,
+     "e": 0.94
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "who": "theo",
+   "text": "Warm water. Happy fish.",
+   "wav": "l03_theo.wav",
+   "dur": 2.1,
+   "start": 5.36,
+   "words": [
+    {
+     "w": "Warm",
+     "s": 0.06,
+     "e": 0.28
+    },
+    {
+     "w": "water.",
+     "s": 0.28,
+     "e": 0.78
+    },
+    {
+     "w": "Happy",
+     "s": 1.4,
+     "e": 1.52
+    },
+    {
+     "w": "fish.",
+     "s": 1.52,
+     "e": 1.98
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "who": "nils",
+   "text": "Cod are comfortable in water most anglers would call freezing.",
+   "wav": "l04_nils.wav",
+   "dur": 3.02,
+   "start": 7.91,
+   "words": [
+    {
+     "w": "Cod",
+     "s": 0.06,
+     "e": 0.06
+    },
+    {
+     "w": "are",
+     "s": 0.06,
+     "e": 0.22
+    },
+    {
+     "w": "comfortable",
+     "s": 0.22,
+     "e": 0.6
+    },
+    {
+     "w": "in",
+     "s": 0.6,
+     "e": 0.9
+    },
+    {
+     "w": "water",
+     "s": 0.9,
+     "e": 1.18
+    },
+    {
+     "w": "most",
+     "s": 1.18,
+     "e": 1.54
+    },
+    {
+     "w": "anglers",
+     "s": 1.54,
+     "e": 1.92
+    },
+    {
+     "w": "would",
+     "s": 1.92,
+     "e": 2.14
+    },
+    {
+     "w": "call",
+     "s": 2.14,
+     "e": 2.38
+    },
+    {
+     "w": "freezing.",
+     "s": 2.38,
+     "e": 2.9
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "who": "nils",
+   "text": "And when the sea warms up in summer, they move away.",
+   "wav": "l05_nils.wav",
+   "dur": 3.08,
+   "start": 11.33,
+   "words": [
+    {
+     "w": "And",
+     "s": 0.06,
+     "e": 0.4
+    },
+    {
+     "w": "when",
+     "s": 0.4,
+     "e": 0.54
+    },
+    {
+     "w": "the",
+     "s": 0.54,
+     "e": 0.68
+    },
+    {
+     "w": "sea",
+     "s": 0.68,
+     "e": 0.9
+    },
+    {
+     "w": "warms",
+     "s": 0.9,
+     "e": 1.26
+    },
+    {
+     "w": "up",
+     "s": 1.26,
+     "e": 1.4
+    },
+    {
+     "w": "in",
+     "s": 1.4,
+     "e": 1.58
+    },
+    {
+     "w": "summer,",
+     "s": 1.58,
+     "e": 1.92
+    },
+    {
+     "w": "they",
+     "s": 2.28,
+     "e": 2.4
+    },
+    {
+     "w": "move",
+     "s": 2.4,
+     "e": 2.58
+    },
+    {
+     "w": "away.",
+     "s": 2.58,
+     "e": 2.96
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "who": "theo",
+   "text": "So the cod wants... this?",
+   "wav": "l06_theo.wav",
+   "dur": 2.06,
+   "start": 14.86,
+   "words": [
+    {
+     "w": "So",
+     "s": 0.06,
+     "e": 0.36
+    },
+    {
+     "w": "the",
+     "s": 0.36,
+     "e": 0.54
+    },
+    {
+     "w": "cod",
+     "s": 0.54,
+     "e": 0.86
+    },
+    {
+     "w": "wants...",
+     "s": 0.86,
+     "e": 1.3
+    },
+    {
+     "w": "this?",
+     "s": 1.3,
+     "e": 1.94
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "who": "nils",
+   "text": "The cod loves this.",
+   "wav": "l07_nils.wav",
+   "dur": 1.54,
+   "start": 17.27,
+   "words": [
+    {
+     "w": "The",
+     "s": 0.06,
+     "e": 0.18
+    },
+    {
+     "w": "cod",
+     "s": 0.18,
+     "e": 0.52
+    },
+    {
+     "w": "loves",
+     "s": 0.52,
+     "e": 0.96
+    },
+    {
+     "w": "this.",
+     "s": 0.96,
+     "e": 1.42
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "who": "theo",
+   "text": "The cod is not well.",
+   "wav": "l08_theo.wav",
+   "dur": 1.6,
+   "start": 19.31,
+   "words": [
+    {
+     "w": "The",
+     "s": 0.06,
+     "e": 0.4
+    },
+    {
+     "w": "cod",
+     "s": 0.4,
+     "e": 0.72
+    },
+    {
+     "w": "is",
+     "s": 0.72,
+     "e": 0.9
+    },
+    {
+     "w": "not",
+     "s": 0.9,
+     "e": 1.16
+    },
+    {
+     "w": "well.",
+     "s": 1.16,
+     "e": 1.48
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "who": "nils",
+   "text": "AnglerMind dot com.",
+   "wav": "l09_nils.wav",
+   "dur": 1.54,
+   "start": 21.71,
+   "words": [
+    {
+     "w": "AnglerMind",
+     "s": 0.06,
+     "e": 0.64
+    },
+    {
+     "w": "dot",
+     "s": 0.64,
+     "e": 1.06
+    },
+    {
+     "w": "com.",
+     "s": 1.06,
+     "e": 1.42
+    }
+   ]
+  }
+ ],
+ "total": 24.35
+}

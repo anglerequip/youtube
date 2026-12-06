@@ -1,0 +1,325 @@
+{
+ "lines": [
+  {
+   "i": 1,
+   "who": "theo",
+   "text": "My lucky red lure. Never fails.",
+   "wav": "l01_theo.wav",
+   "dur": 2.96,
+   "start": 0.1,
+   "words": [
+    {
+     "w": "My",
+     "s": 0.0,
+     "e": 0.36
+    },
+    {
+     "w": "lucky",
+     "s": 0.36,
+     "e": 0.86
+    },
+    {
+     "w": "red",
+     "s": 0.86,
+     "e": 1.24
+    },
+    {
+     "w": "lure.",
+     "s": 1.24,
+     "e": 1.56
+    },
+    {
+     "w": "Never",
+     "s": 2.18,
+     "e": 2.38
+    },
+    {
+     "w": "fails.",
+     "s": 2.38,
+     "e": 2.84
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "who": "nils",
+   "text": "How deep are you fishing?",
+   "wav": "l02_nils.wav",
+   "dur": 1.48,
+   "start": 3.46,
+   "words": [
+    {
+     "w": "How",
+     "s": 0.0,
+     "e": 0.36
+    },
+    {
+     "w": "deep",
+     "s": 0.36,
+     "e": 0.64
+    },
+    {
+     "w": "are",
+     "s": 0.64,
+     "e": 0.82
+    },
+    {
+     "w": "you",
+     "s": 0.82,
+     "e": 0.98
+    },
+    {
+     "w": "fishing?",
+     "s": 0.98,
+     "e": 1.36
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "who": "theo",
+   "text": "Six metres. Pike love red!",
+   "wav": "l03_theo.wav",
+   "dur": 2.5,
+   "start": 5.24,
+   "words": [
+    {
+     "w": "Six",
+     "s": 0.06,
+     "e": 0.3
+    },
+    {
+     "w": "metres.",
+     "s": 0.3,
+     "e": 0.66
+    },
+    {
+     "w": "Pike",
+     "s": 1.36,
+     "e": 1.4
+    },
+    {
+     "w": "love",
+     "s": 1.4,
+     "e": 1.94
+    },
+    {
+     "w": "red!",
+     "s": 1.94,
+     "e": 2.38
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "who": "nils",
+   "text": "Red is the first colour the water swallows.",
+   "wav": "l04_nils.wav",
+   "dur": 2.44,
+   "start": 8.19,
+   "words": [
+    {
+     "w": "Red",
+     "s": 0.06,
+     "e": 0.16
+    },
+    {
+     "w": "is",
+     "s": 0.16,
+     "e": 0.36
+    },
+    {
+     "w": "the",
+     "s": 0.36,
+     "e": 0.54
+    },
+    {
+     "w": "first",
+     "s": 0.54,
+     "e": 0.82
+    },
+    {
+     "w": "colour",
+     "s": 0.82,
+     "e": 1.12
+    },
+    {
+     "w": "the",
+     "s": 1.12,
+     "e": 1.32
+    },
+    {
+     "w": "water",
+     "s": 1.32,
+     "e": 1.58
+    },
+    {
+     "w": "swallows.",
+     "s": 1.58,
+     "e": 2.32
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "who": "nils",
+   "text": "A few metres down, it looks dark grey.",
+   "wav": "l05_nils.wav",
+   "dur": 2.58,
+   "start": 11.03,
+   "words": [
+    {
+     "w": "A",
+     "s": 0.06,
+     "e": 0.24
+    },
+    {
+     "w": "few",
+     "s": 0.24,
+     "e": 0.42
+    },
+    {
+     "w": "metres",
+     "s": 0.42,
+     "e": 0.68
+    },
+    {
+     "w": "down,",
+     "s": 0.68,
+     "e": 1.16
+    },
+    {
+     "w": "it",
+     "s": 1.42,
+     "e": 1.52
+    },
+    {
+     "w": "looks",
+     "s": 1.52,
+     "e": 1.74
+    },
+    {
+     "w": "dark",
+     "s": 1.74,
+     "e": 2.1
+    },
+    {
+     "w": "grey.",
+     "s": 2.1,
+     "e": 2.46
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "who": "theo",
+   "text": "So my lucky lure is... grey?",
+   "wav": "l06_theo.wav",
+   "dur": 3.06,
+   "start": 14.06,
+   "words": [
+    {
+     "w": "So",
+     "s": 0.06,
+     "e": 0.46
+    },
+    {
+     "w": "my",
+     "s": 0.46,
+     "e": 0.76
+    },
+    {
+     "w": "lucky",
+     "s": 0.76,
+     "e": 1.22
+    },
+    {
+     "w": "lure",
+     "s": 1.22,
+     "e": 1.62
+    },
+    {
+     "w": "is...",
+     "s": 1.62,
+     "e": 2.12
+    },
+    {
+     "w": "grey?",
+     "s": 2.12,
+     "e": 2.94
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "who": "nils",
+   "text": "Very grey.",
+   "wav": "l07_nils.wav",
+   "dur": 0.82,
+   "start": 17.47,
+   "words": [
+    {
+     "w": "Very",
+     "s": 0.06,
+     "e": 0.3
+    },
+    {
+     "w": "grey.",
+     "s": 0.3,
+     "e": 0.7
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "who": "theo",
+   "text": "It's still lucky.",
+   "wav": "l08_theo.wav",
+   "dur": 0.92,
+   "start": 18.79,
+   "words": [
+    {
+     "w": "It's",
+     "s": 0.06,
+     "e": 0.34
+    },
+    {
+     "w": "still",
+     "s": 0.34,
+     "e": 0.52
+    },
+    {
+     "w": "lucky.",
+     "s": 0.52,
+     "e": 0.8
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "who": "nils",
+   "text": "AnglerMind dot com.",
+   "wav": "l09_nils.wav",
+   "dur": 1.5,
+   "start": 20.51,
+   "words": [
+    {
+     "w": "AnglerMind",
+     "s": 0.06,
+     "e": 0.64
+    },
+    {
+     "w": "dot",
+     "s": 0.64,
+     "e": 1.02
+    },
+    {
+     "w": "com.",
+     "s": 1.02,
+     "e": 1.38
+    }
+   ]
+  }
+ ],
+ "total": 23.11
+}

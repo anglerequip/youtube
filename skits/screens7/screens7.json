@@ -1,0 +1,78 @@
+{
+ "salmon_01_quick": {
+  "url": "https://anglermind.com/guides/salmon-fishing",
+  "marked": "Atlantic salmon stop feeding when they return to fresh water, so you are not offering them a meal: you are provoking a take from a fish that is resting on its way upstream."
+ },
+ "salmon_02_fat": {
+  "url": "https://anglermind.com/guides/salmon-fishing",
+  "marked": "From the moment it enters fresh water it stops feeding and lives on the fat it carried in, sometimes for many months before spawning in late autumn."
+ },
+ "clonk_01_what": {
+  "url": "https://anglermind.com/guides/clonk-fishing-for-wels-catfish",
+  "marked": "A clonk is a handle with a shaped, cupped head, traditionally carved from wood."
+ },
+ "clonk_02_warm": {
+  "url": "https://anglermind.com/guides/clonk-fishing-for-wels-catfish",
+  "marked": "Clonking is a warm-water technique."
+ },
+ "asp_01_carp": {
+  "url": "https://anglermind.com/guides/asp-fishing",
+  "marked": "From roughly 30cm upwards the adult turns almost entirely to fish, and it becomes one of the fastest predators in European fresh water."
+ },
+ "asp_02_slow": {
+  "url": "https://anglermind.com/guides/asp-fishing",
+  "marked": "Cast a long way with a slim spoon, a slim jerkbait or a surface lure and bring it back fast, because a slow lure gets a long look and is refused."
+ },
+ "red_01": {
+  "url": "https://anglermind.com/guides/best-pike-lure-colours",
+  "marked": "Red drops out of visible colour within the first few metres and reads as dark grey below that."
+ },
+ "teeth_01": {
+  "url": "https://anglermind.com/guides/braid-mono-or-fluorocarbon",
+  "marked": "Pike teeth go through braid and through monofilament, and fishing without one loses the fish with the lure still in its mouth."
+ },
+ "reel_01": {
+  "url": "https://anglermind.com/guides/spinning-reel-sizes",
+  "marked": "There is no governing body for reel sizing."
+ },
+ "reel_02": {
+  "url": "https://anglermind.com/guides/spinning-reel-sizes",
+  "marked": "One manufacturer's 3000 can hold what another calls a 2500, and some brands add letters (a trailing H or XG for a faster retrieve, an S for a shallower spool) that change the reel considerably without changing the number."
+ },
+ "brown_01": {
+  "url": "https://anglermind.com/guides/brown-trout-fishing",
+  "marked": "They are the wariest fish on this site, so approach matters more than lure choice, and once a brown passes about 40cm it feeds increasingly at night and increasingly on other fish."
+ },
+ "muddy_01": {
+  "url": "https://anglermind.com/guides/best-lures-zander-muddy-water",
+  "marked": "Perch loses its main sense in stained water; zander gains a working day."
+ },
+ "muddy_02": {
+  "url": "https://anglermind.com/guides/best-lures-zander-muddy-water",
+  "marked": "Fish that would be sulking at 12m in clear conditions come up onto 3m to 5m flats."
+ },
+ "small_01": {
+  "url": "https://anglermind.com/guides/best-depth-for-european-perch",
+  "marked": "Bigger perch sit deeper than small ones almost all year, which is why bank fishing produces numbers rather than size."
+ },
+ "small_02": {
+  "url": "https://anglermind.com/guides/best-depth-for-european-perch",
+  "marked": "The practical version is blunt: if you are catching a steady run of 15cm to 20cm fish, you are fishing the small-perch depth."
+ },
+ "cloudy_01": {
+  "url": "https://anglermind.com/guides/pike-fishing-cloudy-weather",
+  "marked": "On a bright day a pike is doing two things at once: hunting, and staying in shade so it is not the most visible thing in the lake."
+ },
+ "cloudy_02": {
+  "url": "https://anglermind.com/guides/pike-fishing-cloudy-weather",
+  "marked": "Overcast is one of the best conditions there is for pike."
+ },
+ "cod_01": {
+  "url": "https://anglermind.com/guides/cod-fishing",
+  "marked": "They are comfortable in water that most anglers would call freezing, and they move away from water that warms up in summer."
+ },
+ "seatrout_01": {
+  "url": "https://anglermind.com/guides/sea-trout-fishing-at-night",
+  "marked": "In summer, sea trout that have run a river rest in the pools by day and become catchable only after dark, especially when the river is low and clear."
+ }
+}
