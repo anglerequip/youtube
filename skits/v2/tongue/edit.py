@@ -362,7 +362,7 @@ SEGS = [(UW1[0], UW1[1], seg_uw1), (SOUP[0], SOUP[1], seg_soup), (CARD[0], CARD[
 
 def cap_y(t):
     if CARD[0] <= t < CARD[1]: return 0.845
-    if BOOT[0] <= t < BOOT[1]: return None
+    if te(8) - 1.75 <= t < BOOT[1]: return None                       # off his face while he ducks for the boot
     if SOUP[0] <= t < SOUP[1]: return 0.80
     if t >= T_URL - 0.05: return None                              # the address is on its own pill
     if T_SKI0 - 0.1 <= t < ts(11) - 0.15: return 0.2               # the ski run owns the middle of the frame

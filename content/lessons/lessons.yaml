@@ -106,11 +106,12 @@ lessons:
   source: caesar
   checks: []
   first_seen: '2026-12-05'
-  last_seen: '2026-12-05'
+  last_seen: '2026-12-06'
   seen_in:
   - fouram
   - sketch-salmon-fast
-  hits: 3
+  - sketch-swimming-tongue
+  hits: 5
   notes:
   - '2026-12-05 sketch-salmon-fast: Hands are detached from the arms: Theo''s free hand floats beside his hip with
     a visible gap from the sleeve in every wide shot (0.0-2.9, 4.0-7.4, 20.0-21.9, 24.0-26.3), and Nils has a disembodied
@@ -118,6 +119,12 @@ lessons:
   - '2026-12-05 sketch-salmon-fast: Odd and repetitive pose: Theo''s worm arm is folded across his chest with the
     elbow jutting out and the worm hanging from a fist at shoulder height in every wide shot. It reads as a rig
     default, not a proud ges'
+  - '2026-12-06 sketch-swimming-tongue: Caption covers Theo''s face. As he ducks down on the idea beat, the ''Smelliest''
+    pill sits across his forehead and beanie with only eyes and nose showing under it, at the exact moment his expression
+    is the g'
+  - '2026-12-06 sketch-swimming-tongue: Hook framing. The hero lure is cut by the right edge for the first 1.2 s
+    (only a third of it is in frame at 1.2 s), the star burst at 1.6 s is cut by the top edge and hides the lure
+    it advertises, and the '
 - id: scene.props-readable
   stage: scene
   rule: 'Size props for a phone screen: a lure, fish or phone the joke depends on fills a clear part of the frame
@@ -127,14 +134,26 @@ lessons:
   source: caesar
   checks: []
   first_seen: '2026-12-05'
-  last_seen: '2026-12-05'
+  last_seen: '2026-12-06'
   seen_in:
   - sketch-salmon-fast
-  hits: 2
+  - sketch-swimming-tongue
+  hits: 6
   notes:
   - '2026-12-05 sketch-salmon-fast: The AnglerMind salmon guide on the phone (7.7-13.9) can''t be read at phone
     size: the heading is tiny and soft, the body text is a grey blur, and four fingers cover the left third of the
     page. The fact the vide'
+  - '2026-12-06 sketch-swimming-tongue: The payoff shots are too small. In the cast the sock is about 3 percent
+    of the frame, a white blur against the trees, and Theo has his back to us; the top 35 percent of the frame is
+    empty sky and Nils is s'
+  - '2026-12-06 sketch-swimming-tongue: The water-ski punchline is staged as a small centred figure: Theo fills
+    about 30 percent of frame height and shrinks to 20 percent while shouting ''IT WOOOORKS!'', his face is a few
+    dozen pixels, and the bot'
+  - '2026-12-06 sketch-swimming-tongue: Hook framing. The hero lure is cut by the right edge for the first 1.2 s
+    (only a third of it is in frame at 1.2 s), the star burst at 1.6 s is cut by the top edge and hides the lure
+    it advertises, and the '
+  - '2026-12-06 sketch-swimming-tongue: The lure hangs half out of frame as a visual leftover: only its hook shows
+    at the left edge at 24.4 s and half the spoon at 25.4 s, cut by the frame, drawing the eye away from Theo thinking.'
 - id: render.no-line-shake
   stage: render
   rule: No frame-to-frame line boil or wobble on the drawn look; hold the drawing steady.
@@ -189,15 +208,19 @@ lessons:
   checks:
   - audio.late_start
   first_seen: '2026-12-03'
-  last_seen: '2026-12-05'
+  last_seen: '2026-12-06'
   seen_in:
   - fouram
   - sketch-salmon-fast
-  hits: 2
+  - sketch-swimming-tongue
+  hits: 3
   notes:
   - '2026-12-05 sketch-salmon-fast: The hook is a setup, not a surprise. ''Look! The juiciest worm in Sweden!''
     (0.1-3.0) plays on a medium-wide shot where Theo''s face is about a tenth of the frame tall. The problem (salmon
     don''t eat in fresh wate'
+  - '2026-12-06 sketch-swimming-tongue: Hook framing. The hero lure is cut by the right edge for the first 1.2 s
+    (only a third of it is in frame at 1.2 s), the star burst at 1.6 s is cut by the top edge and hides the lure
+    it advertises, and the '
 - id: script.true-fun-fact
   stage: script
   rule: Build the video around one true fun fact taken from an anglermind.com page, show that page, and never overstate
@@ -219,9 +242,14 @@ lessons:
   checks:
   - video.duration
   first_seen: '2026-11-19'
-  last_seen: '2026-11-19'
-  seen_in: []
-  hits: 1
+  last_seen: '2026-12-06'
+  seen_in:
+  - sketch-swimming-tongue
+  hits: 2
+  notes:
+  - '2026-12-06 sketch-swimming-tongue: Length and the closing line. 40.3 s against the 20 to 30 s that sketches
+    should run; Nils''s last line repeats ''Smelliest bait you have'' (already said at 20.2 s and shown highlighted
+    on the card), and from '
 - id: script.props-explained
   stage: script
   rule: Every prop that appears gets a reason on screen; nothing shows up from nowhere at the end.
@@ -230,10 +258,14 @@ lessons:
   source: reviewer
   checks: []
   first_seen: '2026-12-03'
-  last_seen: '2026-12-03'
+  last_seen: '2026-12-06'
   seen_in:
   - fouram
-  hits: 1
+  - sketch-swimming-tongue
+  hits: 2
+  notes:
+  - '2026-12-06 sketch-swimming-tongue: Continuity: the boot comes off in the insert at 26.2 s, but Theo stands
+    in two green boots at 29.6 s, in the cast and on the water at 34.2 s. The sock gag loses its trail.'
 - id: animation.no-held-frame
   stage: animation
   rule: 'Never hold a still picture longer than about 3 seconds: move the subject or cut.'
@@ -243,13 +275,17 @@ lessons:
   checks:
   - video.frozen
   first_seen: '2026-11-21'
-  last_seen: '2026-12-05'
+  last_seen: '2026-12-06'
   seen_in:
   - sketch-salmon-fast
-  hits: 2
+  - sketch-swimming-tongue
+  hits: 3
   notes:
   - '2026-12-05 sketch-salmon-fast: The phone shot is one near-static angle for about 6 s (7.7-13.9) while Nils
     delivers two lines of exposition. Apart from a slight scroll, nothing moves.'
+  - '2026-12-06 sketch-swimming-tongue: The fact cutaway runs 8.5 s on one locked composition (8.4 to 16.9 s) with
+    only label pops and bubbles; measured motion is the lowest sustained stretch of the video from 10 to 15.5 s.
+    The TAIL label is cut'
 - id: package.on-purpose
   stage: package
   rule: Write a fresh, funny title (40-60 characters) and caption for each video, research 3-5 hashtags for it on
@@ -429,6 +465,99 @@ lessons:
   rule: Keep the place ambience audible (about 20 dB under the voice) through every pause and music stop, and lift
     soft words to the speaker's median level.
   why: 'Swimming Tongue round 1: pauses dropped to near silence and Smelliest... sat 8 dB under Theo''s other lines.'
+  status: candidate
+  source: reviewer
+  checks: []
+  first_seen: '2026-12-06'
+  last_seen: '2026-12-06'
+  seen_in:
+  - sketch-swimming-tongue
+  hits: 1
+- id: animation.after-laying-captions-test-every-frame
+  stage: animation
+  rule: After laying captions, test every frame for overlap between the caption box and any character head box or
+    drawn label, and move or clear the caption where they touch.
+  why: A character who ducks or leans into the caption band puts the caption over his face on the reaction frame
+    (25.9 s here).
+  status: candidate
+  source: reviewer
+  checks: []
+  first_seen: '2026-12-06'
+  last_seen: '2026-12-06'
+  seen_in:
+  - sketch-swimming-tongue
+  hits: 1
+- id: scene.the-payoff-action-the-throw-the
+  stage: scene
+  rule: The payoff action (the throw, the yank, the catch) gets its own close shot with the prop at 20 percent of
+    frame height or more and the cause of the motion visible; never play it in the master wide.
+  why: The sock cast and the yank happened as small shapes in a wide shot, so the two biggest physical gags were
+    the least readable pictures in the video.
+  status: candidate
+  source: reviewer
+  checks: []
+  first_seen: '2026-12-06'
+  last_seen: '2026-12-06'
+  seen_in:
+  - sketch-swimming-tongue
+  hits: 1
+- id: scene.keep-hero-props-and-drawn-labels
+  stage: scene
+  rule: Keep hero props and drawn labels fully inside the frame with a safe margin, or fully out; no half lure or
+    clipped label at the frame edge.
+  why: The lure was cut by the edge in the hook and again at 24.4 s, and the TAIL label was clipped at 14.5 s.
+  status: candidate
+  source: reviewer
+  checks: []
+  first_seen: '2026-12-06'
+  last_seen: '2026-12-06'
+  seen_in:
+  - sketch-swimming-tongue
+  hits: 1
+- id: mix.when-the-music-stops-for-a
+  stage: mix
+  rule: When the music stops for a punchline, the place ambience keeps running and every body action in the gap
+    has a recorded sound; fail the mix if any 0.3 s window falls below -35 dB RMS.
+  why: The wind-up before the cast sat at -40 to -50 dB for a full second and reads as an audio dropout.
+  status: candidate
+  source: reviewer
+  checks: []
+  first_seen: '2026-12-06'
+  last_seen: '2026-12-06'
+  seen_in:
+  - sketch-swimming-tongue
+  hits: 1
+- id: animation.a-costume-change-made-in-an
+  stage: animation
+  rule: A costume change made in an insert (boot off, hat lost) stays changed in every later shot.
+  why: The boot came off at 26.2 s and was back on three seconds later.
+  status: candidate
+  source: reviewer
+  checks: []
+  first_seen: '2026-12-06'
+  last_seen: '2026-12-06'
+  seen_in:
+  - sketch-swimming-tongue
+  hits: 1
+- id: review.after-the-fixes-check-every-frame
+  stage: review
+  rule: After the fixes, check every frame sheet for a caption touching a head or a drawn label, and for a hero
+    prop cut by the frame edge.
+  why: 'Swimming Tongue round 2 (2026-12-06): the Smelliest pill sat on Theo''s forehead for 0.3 s and the TAIL
+    label was clipped at the edge after the push-in.'
+  status: candidate
+  source: reviewer
+  checks: []
+  first_seen: '2026-12-06'
+  last_seen: '2026-12-06'
+  seen_in:
+  - sketch-swimming-tongue
+  hits: 1
+- id: scene.a-costume-change-made-in-an
+  stage: scene
+  rule: A costume change made in an insert (a boot off, a hat gone) stays changed in every later shot.
+  why: 'Swimming Tongue round 2: the boot pops off in the insert but Theo wears both boots in the cast and on the
+    water.'
   status: candidate
   source: reviewer
   checks: []
