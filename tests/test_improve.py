@@ -157,3 +157,24 @@ def test_insights_compare_mature_videos_only(tmp_path, monkeypatch):
 
 def test_iso_duration():
     assert ST.iso_seconds("PT27S") == 27 and ST.iso_seconds("PT1M2S") == 62
+
+
+def test_motion_stats_tell_a_still_video_from_a_moving_one():
+    rng = np.random.default_rng(0)
+    base = rng.integers(0, 255, (170, 96)).astype(np.uint8)
+    still = np.stack([base] * 40)
+    moving = np.stack([np.roll(base, 3 * k, axis=1) for k in range(40)])
+    assert C.motion_stats(still)["still_share"] == 1.0
+    m = C.motion_stats(moving)
+    assert m["still_share"] == 0.0 and m["motion_med"] > C.MOTION_MIN
+
+
+def test_gap_sound_measures_the_pauses_against_the_voice():
+    sr = C.SR
+    tl = {"lines": [{"start": 0.0, "dur": 1.0}, {"start": 2.0, "dur": 1.0}]}
+    t = np.arange(3 * sr) / sr
+    voice = np.where((t < 1.0) | (t >= 2.0), 0.3 * np.sin(2 * np.pi * 220 * t), 0.0)
+    quiet = C.gap_sound(voice, tl)
+    loud = C.gap_sound(voice + np.where((t >= 1.4) & (t < 1.6), 0.3 * np.sin(2 * np.pi * 900 * t), 0.0), tl)
+    assert quiet["gap_sound_db"] < -40 and abs(loud["gap_sound_db"]) < 1.5
+    assert abs(loud["wordless_share"] - 0.33) < 0.03

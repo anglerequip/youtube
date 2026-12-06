@@ -185,6 +185,83 @@ def video_checks(video: Path, info: dict) -> tuple[list[dict], dict]:
     return out, meta
 
 
+# ---- craft: what the reference study measured (docs/styles/SKETCH_V2.md). Nine reference skit ads against our
+# first six sketches, 2026-12-06: theirs move (median change 1.4-6.1 against our 0.3-0.8), almost never sit still
+# (0-19 % of the time against 23-56 %), and fill the pauses with sound as loud as the voice (-3 to +5 dB against
+# -7 to -12 dB). These are warnings: they point at a flat video, they don't prove one.
+MOTION_MIN = 1.0                          # median picture change between frames 0.1 s apart (0-255 grey, cuts left out)
+STILL_MAX = 0.20                          # share of 0.1 s steps where nothing moves
+SHOT_MAX_S = 6.0                          # longest single shot
+GAP_SOUND_MIN_DB = -6.0                   # median over the pauses: loudest moment in the pause against the voice level
+WORDLESS_MIN = 0.20                       # share of the runtime with nobody talking (room for action and sound)
+
+
+def motion_stats(fr: np.ndarray, fps: float = 10.0) -> dict:
+    """fr: grey frames (n, h, w) sampled at `fps`. The bottom 32 % (captions) is left out."""
+    n, h, _ = fr.shape
+    top = fr[:, : int(h * 0.68), :].astype(np.float32)
+    d = np.abs(np.diff(top, axis=0)).mean(axis=(1, 2))
+    thr = max(12.0, float(np.median(d)) * 8)
+    cuts = [i for i in range(len(d)) if d[i] > thr and (i == 0 or d[i - 1] <= thr)]
+    shots = np.diff([0.0] + [(c + 1) / fps for c in cuts] + [n / fps])
+    dn = d[d <= thr]
+    return {"motion_med": round(float(np.median(dn)), 2), "still_share": round(float((dn < 0.35).mean()), 2),
+            "cuts": len(cuts), "shot_mean_s": round(float(shots.mean()), 2), "shot_max_s": round(float(shots.max()), 1)}
+
+
+def gap_sound(m: np.ndarray, timeline: dict) -> dict:
+    """the loudest 50 ms in each pause between lines, relative to the level of the speech (90th percentile)"""
+    w = int(0.05 * SR)
+    lv = np.array([db(float(np.sqrt(np.mean(m[i:i + w] ** 2)))) for i in range(0, len(m) - w, w)])
+    tt = np.arange(len(lv)) * 0.05
+    talk = np.zeros(len(lv), bool)
+    for L in timeline["lines"]:
+        talk |= (tt >= L["start"]) & (tt < L["start"] + L["dur"])
+    if not talk.any() or talk.all():
+        return {"gaps": 0}
+    voice = float(np.percentile(lv[talk], 90))
+    gaps, i = [], 0
+    while i < len(lv):
+        if not talk[i]:
+            j = i
+            while j < len(lv) and not talk[j]:
+                j += 1
+            if (j - i) * 0.05 >= 0.4:
+                gaps.append(float(lv[i:j].max()) - voice)
+            i = j
+        else:
+            i += 1
+    return {"gaps": len(gaps), "gap_sound_db": round(float(np.median(gaps)), 1) if gaps else None,
+            "wordless_share": round(float((~talk).mean()), 2)}
+
+
+def craft_checks(video: Path, m: np.ndarray | None, timeline: dict | None) -> tuple[list[dict], dict]:
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-vf", "fps=10,scale=96:170", "-pix_fmt", "gray",
+                          "-f", "rawvideo", "-"], capture_output=True).stdout
+    fr = np.frombuffer(raw, np.uint8)
+    out, meta = [], {}
+    if len(fr) >= 96 * 170 * 3:
+        ms = motion_stats(fr[: len(fr) // (96 * 170) * 96 * 170].reshape(-1, 170, 96))
+        meta.update(ms)
+        out.append(R("craft.motion", "warn" if ms["motion_med"] < MOTION_MIN else "pass",
+                     f"picture change {ms['motion_med']} (reference ads 1.4-6.1)", ms["motion_med"], MOTION_MIN))
+        out.append(R("craft.still", "warn" if ms["still_share"] > STILL_MAX else "pass",
+                     f"nothing moves {ms['still_share'] * 100:.0f} % of the time", ms["still_share"], STILL_MAX))
+        out.append(R("craft.longest_shot", "warn" if ms["shot_max_s"] > SHOT_MAX_S else "pass",
+                     f"longest shot {ms['shot_max_s']} s, average {ms['shot_mean_s']} s", ms["shot_max_s"], SHOT_MAX_S))
+    if m is not None and timeline:
+        gs = gap_sound(m, timeline)
+        meta.update(gs)
+        if gs.get("gap_sound_db") is not None:
+            out.append(R("craft.gap_sound", "warn" if gs["gap_sound_db"] < GAP_SOUND_MIN_DB else "pass",
+                         f"sound in the pauses {gs['gap_sound_db']:+.1f} dB against the voice (reference ads -3 to +5)",
+                         gs["gap_sound_db"], GAP_SOUND_MIN_DB))
+            out.append(R("craft.wordless", "warn" if gs["wordless_share"] < WORDLESS_MIN else "pass",
+                         f"{gs['wordless_share'] * 100:.0f} % of the runtime has nobody talking (reference ads 24-34 %)",
+                         gs["wordless_share"], WORDLESS_MIN))
+    return out, meta
+
+
 EM_DASH = "\u2014"
 
 
@@ -220,8 +297,10 @@ def run(video: Path, timeline: Path | None = None, package: Path | None = None) 
     extra = voice_checks(timeline) if timeline else []
     tl = json.loads(Path(timeline).read_text(encoding="utf-8")) if timeline else None
     res, meta = video_checks(video, info)
+    m = None
     if any(s.get("codec_type") == "audio" for s in info["streams"]):
-        a, am = audio_checks(audio_samples(video), tl)
+        m = audio_samples(video)
+        a, am = audio_checks(m, tl)
         res += a
         meta.update(am)
         ln = loudness(video)
@@ -236,6 +315,9 @@ def run(video: Path, timeline: Path | None = None, package: Path | None = None) 
     else:
         res.append(R("audio.missing", "fail", "the video has no audio track"))
     res += extra
+    c, cm = craft_checks(video, m, tl)
+    res += c
+    meta.update(cm)
     if package:
         res += package_checks(json.loads(Path(package).read_text(encoding="utf-8")))
     fails = [r["id"] for r in res if r["level"] == "fail"]
