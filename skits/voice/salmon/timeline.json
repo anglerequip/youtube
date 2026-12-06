@@ -1,0 +1,410 @@
+{
+ "lines": [
+  {
+   "i": 1,
+   "who": "theo",
+   "text": "Look! The juiciest worm in Sweden!",
+   "wav": "l01_theo.wav",
+   "dur": 2.76,
+   "start": 0.1,
+   "words": [
+    {
+     "w": "Look!",
+     "s": 0.0,
+     "e": 0.38
+    },
+    {
+     "w": "The",
+     "s": 0.78,
+     "e": 0.94
+    },
+    {
+     "w": "juiciest",
+     "s": 0.94,
+     "e": 1.7
+    },
+    {
+     "w": "worm",
+     "s": 1.7,
+     "e": 2.0
+    },
+    {
+     "w": "in",
+     "s": 2.0,
+     "e": 2.32
+    },
+    {
+     "w": "Sweden!",
+     "s": 2.32,
+     "e": 2.64
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "who": "nils",
+   "text": "For the salmon?",
+   "wav": "l02_nils.wav",
+   "dur": 0.92,
+   "start": 3.26,
+   "words": [
+    {
+     "w": "For",
+     "s": 0.0,
+     "e": 0.26
+    },
+    {
+     "w": "the",
+     "s": 0.26,
+     "e": 0.4
+    },
+    {
+     "w": "salmon?",
+     "s": 0.4,
+     "e": 0.8
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "who": "theo",
+   "text": "Obviously. Who says no to this?",
+   "wav": "l03_theo.wav",
+   "dur": 2.48,
+   "start": 4.48,
+   "words": [
+    {
+     "w": "Obviously.",
+     "s": 0.06,
+     "e": 0.62
+    },
+    {
+     "w": "Who",
+     "s": 1.3,
+     "e": 1.42
+    },
+    {
+     "w": "says",
+     "s": 1.42,
+     "e": 1.66
+    },
+    {
+     "w": "NO",
+     "s": 1.66,
+     "e": 1.94
+    },
+    {
+     "w": "to",
+     "s": 1.94,
+     "e": 2.08
+    },
+    {
+     "w": "this?",
+     "s": 2.08,
+     "e": 2.36
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "who": "nils",
+   "text": "Salmon stop eating the moment they come back to fresh water.",
+   "wav": "l04_nils.wav",
+   "dur": 2.7,
+   "start": 7.41,
+   "words": [
+    {
+     "w": "Salmon",
+     "s": 0.06,
+     "e": 0.06
+    },
+    {
+     "w": "stop",
+     "s": 0.06,
+     "e": 0.4
+    },
+    {
+     "w": "eating",
+     "s": 0.4,
+     "e": 0.68
+    },
+    {
+     "w": "the",
+     "s": 0.68,
+     "e": 0.92
+    },
+    {
+     "w": "moment",
+     "s": 0.92,
+     "e": 1.18
+    },
+    {
+     "w": "they",
+     "s": 1.18,
+     "e": 1.44
+    },
+    {
+     "w": "come",
+     "s": 1.44,
+     "e": 1.6
+    },
+    {
+     "w": "back",
+     "s": 1.6,
+     "e": 1.8
+    },
+    {
+     "w": "to",
+     "s": 1.8,
+     "e": 1.96
+    },
+    {
+     "w": "fresh",
+     "s": 1.96,
+     "e": 2.16
+    },
+    {
+     "w": "water.",
+     "s": 2.16,
+     "e": 2.58
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "who": "nils",
+   "text": "They live on the fat they brought from the sea. For months.",
+   "wav": "l05_nils.wav",
+   "dur": 3.0,
+   "start": 10.51,
+   "words": [
+    {
+     "w": "They",
+     "s": 0.06,
+     "e": 0.16
+    },
+    {
+     "w": "live",
+     "s": 0.16,
+     "e": 0.34
+    },
+    {
+     "w": "on",
+     "s": 0.34,
+     "e": 0.5
+    },
+    {
+     "w": "the",
+     "s": 0.5,
+     "e": 0.62
+    },
+    {
+     "w": "fat",
+     "s": 0.62,
+     "e": 0.92
+    },
+    {
+     "w": "they",
+     "s": 0.92,
+     "e": 1.16
+    },
+    {
+     "w": "brought",
+     "s": 1.16,
+     "e": 1.34
+    },
+    {
+     "w": "from",
+     "s": 1.34,
+     "e": 1.56
+    },
+    {
+     "w": "the",
+     "s": 1.56,
+     "e": 1.7
+    },
+    {
+     "w": "sea.",
+     "s": 1.7,
+     "e": 1.98
+    },
+    {
+     "w": "For",
+     "s": 2.38,
+     "e": 2.56
+    },
+    {
+     "w": "months.",
+     "s": 2.56,
+     "e": 2.88
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "who": "theo",
+   "text": "So... they're fasting?",
+   "wav": "l06_theo.wav",
+   "dur": 1.58,
+   "start": 13.96,
+   "words": [
+    {
+     "w": "So... they're",
+     "s": 0.06,
+     "e": 0.82
+    },
+    {
+     "w": "fasting?",
+     "s": 0.82,
+     "e": 1.46
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "who": "nils",
+   "text": "You're not offering lunch. You have to annoy one into biting.",
+   "wav": "l07_nils.wav",
+   "dur": 3.62,
+   "start": 15.94,
+   "words": [
+    {
+     "w": "You're",
+     "s": 0.06,
+     "e": 0.32
+    },
+    {
+     "w": "not",
+     "s": 0.32,
+     "e": 0.52
+    },
+    {
+     "w": "offering",
+     "s": 0.52,
+     "e": 0.98
+    },
+    {
+     "w": "lunch.",
+     "s": 0.98,
+     "e": 1.34
+    },
+    {
+     "w": "You",
+     "s": 1.92,
+     "e": 2.0
+    },
+    {
+     "w": "have",
+     "s": 2.0,
+     "e": 2.14
+    },
+    {
+     "w": "to",
+     "s": 2.14,
+     "e": 2.32
+    },
+    {
+     "w": "annoy",
+     "s": 2.32,
+     "e": 2.68
+    },
+    {
+     "w": "one",
+     "s": 2.68,
+     "e": 2.96
+    },
+    {
+     "w": "into",
+     "s": 2.96,
+     "e": 3.2
+    },
+    {
+     "w": "biting.",
+     "s": 3.2,
+     "e": 3.5
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "who": "theo",
+   "text": "I can be VERY annoying.",
+   "wav": "l08_theo.wav",
+   "dur": 2.1,
+   "start": 19.96,
+   "words": [
+    {
+     "w": "I",
+     "s": 0.06,
+     "e": 0.34
+    },
+    {
+     "w": "can",
+     "s": 0.34,
+     "e": 0.56
+    },
+    {
+     "w": "be",
+     "s": 0.56,
+     "e": 0.84
+    },
+    {
+     "w": "VERY",
+     "s": 0.84,
+     "e": 1.34
+    },
+    {
+     "w": "annoying.",
+     "s": 1.34,
+     "e": 1.98
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "who": "nils",
+   "text": "I know.",
+   "wav": "l09_nils.wav",
+   "dur": 0.6,
+   "start": 22.41,
+   "words": [
+    {
+     "w": "I",
+     "s": 0.06,
+     "e": 0.24
+    },
+    {
+     "w": "know.",
+     "s": 0.24,
+     "e": 0.48
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "who": "nils",
+   "text": "AnglerMind dot com.",
+   "wav": "l10_nils.wav",
+   "dur": 1.42,
+   "start": 23.81,
+   "words": [
+    {
+     "w": "AnglerMind",
+     "s": 0.06,
+     "e": 0.56
+    },
+    {
+     "w": "dot",
+     "s": 0.56,
+     "e": 0.94
+    },
+    {
+     "w": "com.",
+     "s": 0.94,
+     "e": 1.3
+    }
+   ]
+  }
+ ],
+ "total": 26.33
+}

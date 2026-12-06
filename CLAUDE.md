@@ -48,6 +48,13 @@ character (art-style study in its own thread); then the blueprint is replaced.
    Caesar with its score and the reviewers' notes, whatever it scored. Caesar decides; don't start round 3.
    Fix anything QC flags. Commit the episode folder only (never `out/`, `data/`, `.env`).
 
+## Sketch standard v2 (Caesar, 2026-12-06)
+
+Every Nils and Theo sketch follows `docs/styles/SKETCH_V2.md`: something moving every half second, body accents
+on stressed words, a camera that takes part, the fact as a drawn 2D cutaway, the real site page as a card, a
+recorded sound on every action, music that stops before the punchline, popping captions, 60 real frames a second.
+Read it before writing or building a sketch. First sketch on it: `skits/scenes/tongue.py` + `skits/v2/tongue/`.
+
 ## Learning loop (every video, Caesar 2026-12-05)
 
 Every video runs the self-improving loop in `docs/LEARNING_LOOP.md` (`python -m factory.improve`):
