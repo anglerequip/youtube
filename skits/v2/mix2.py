@@ -83,6 +83,10 @@ def main():
         y = np.stack([sd._voice_chain(y[:, 0])] * 2, 1)
         place(voice, L['start'], y)
         talk[int(L['start'] * SR): int((L['start'] + L['dur']) * SR)] = True
+    for a, b, db in music.get('voice_gain', []):                   # lift a soft word or line to its speaker's level
+        tt_ = np.arange(n) / SR
+        env = np.clip(np.minimum((tt_ - a) / 0.04, (b - tt_) / 0.04), 0, 1)
+        voice *= (10 ** (db * env / 20.0))[:, None]
     vpk = np.percentile(np.abs(voice[talk]), 99.9)
 
     fx = np.zeros((n, 2)); report = []

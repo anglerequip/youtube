@@ -18,13 +18,14 @@ def wt(i, word):
 T_SWAP = ts(8) + 1.45; T_REL = te(9) + 0.62; T_PLOP = T_REL + 0.95; T_YANK = T_PLOP + 2.45
 T_SKI0, T_SKI1 = ts(10) - 0.1, ts(10) + 1.9
 T_SHINY = wt(1, 'SHINIEST'); T_MILE = wt(3, 'MILE'); T_SOUP = wt(6, 'SOUP'); T_SOCK = wt(8, 'SOCK'); T_IDEA = ts(8) + 1.3
-UW1 = (wt(4, 'A') - 0.08, te(5) + 0.1)
-SOUP = (wt(6, 'to') - 0.03, ts(7) - 0.12)
+SOUP = (wt(6, 'SOUP') + 0.15, ts(7) - 0.04)
 CARD = (wt(7, 'AnglerMind') - 0.1, ts(8) - 0.2)
-UW2 = (T_PLOP + 0.1, T_YANK - 0.02)
+UW2 = (T_PLOP - 0.42, T_YANK - 0.02)
+BOOT = (T_SWAP + 0.01, wt(8, 'My') - 0.03)            # the sock comes off: a drawn insert while he ducks out of frame
 T_BUDS = wt(4, 'covered'); T_SKIN, T_FINS, T_TAIL = wt(4, 'Skin'), wt(4, 'fins'), wt(4, 'tail')
-T_TONGUE = wt(5, 'tongue') + 0.05; T_LICK = T_TONGUE + 0.28
-T_SNIFF = UW2[0] + 0.75; T_LOVE = UW2[0] + 1.15; T_CHOMP = UW2[0] + 1.95
+T_TONGUE = wt(5, 'tongue') + 0.05; T_LICK = T_TONGUE + 0.78
+UW1 = (wt(4, 'A') - 0.08, T_LICK + 0.23)             # leaves on the lick, as a wipe
+T_SNIFF = T_PLOP + 0.85; T_LOVE = T_PLOP + 1.25; T_CHOMP = T_PLOP + 2.05
 T_URL = wt(11, 'anglermind')
 EMPH = {'tongue', 'smelliest', 'anglermind.com', 'no', 'taste', 'buds'}
 
@@ -100,7 +101,7 @@ def catfish(c, x, y, s, t, flip=False, lid=0.55, buds=0.0, tongue=0.0, hearts=0.
     c.drawPath(pf, K.stroke(K.INK, 9)); c.drawPath(pf, K.fill(fin_c))
     if pulse_part is not None:                                     # a white ring flashing over the part being named
         px, py, pr, pu = pulse_part
-        c.drawCircle(*dfm(px, py), pr * (0.7 + 0.5 * K.ease_out(pu / 0.3)), K.stroke(K.WHITE, 12 * max(0.0, 1 - pu / 0.45), max(0.0, 1 - pu / 0.45)))
+        c.drawCircle(*dfm(px, py), pr * (0.7 + 0.5 * K.ease_out(pu / 0.3)), K.stroke(K.WHITE, 20 * max(0.0, 1 - pu / 0.45), max(0.0, 1 - pu / 0.6)))
     # taste buds: pink dots popping from the head to the tail
     n_on = int(len(_BUDS) * K.clamp(buds))
     for k, (bx, by, br) in enumerate(_BUDS[:n_on]):
@@ -176,18 +177,24 @@ def seg_uw1(c, t, u):
     ant = K.pulse(t, T_TONGUE - 0.16, 0.12, 0.16)
     part = None
     for tp, (px, py, pr) in ((T_SKIN, (-80, -10, 120)), (T_FINS, (10, -150, 70)), (T_TAIL, (315, 0, 95))):
-        if 0 <= t - tp < 0.45: part = (px, py, pr, t - tp)
+        if 0 <= t - tp < 0.6: part = (px, py, pr, t - tp)
     buds = K.clamp((t - T_BUDS) / 0.85)
     sc = 1.38 * (1 + 0.22 * pop - 0.1 * ant)
     catfish(c, xin, 930 + bob, sc, t, lid=0.5 if t < T_TONGUE else 1.0, buds=buds if tongue < 0.5 else 0.0, tongue=tongue,
-            wag=K.lerp(1.6, 0.7, K.clamp(u / 1.2)), pulse_part=part, squash=0.1 * ant - 0.06 * pop, rot=-3 + 2 * math.sin(t * 1.1))
+            wag=K.lerp(1.6, 0.7, K.clamp(u / 1.2)) + 1.3 * tongue, pulse_part=part, squash=0.1 * ant - 0.06 * pop + 0.05 * tongue * math.sin(t * 16),
+            rot=-3 + 2 * math.sin(t * 1.1) + 7 * tongue * math.sin(t * 9))
     K.burst(c, xin, 930, t - T_TONGUE, r=560, n=16, col=0xFFFFD0D8, dur=0.32)
-    for k, (tp, s_, lx_, ly_) in enumerate(((T_SKIN, 'SKIN', 330, 640), (T_FINS, 'FINS', 760, 600), (T_TAIL, 'TAIL', 800, 1180))):
-        if t < T_TONGUE - 0.1: K.label(c, s_, lx_, ly_ + bob * 0.5, t - tp, size=66, rot=(-6, 5, -3)[k])
+    for k, (tp, s_, lx_, ly_, ax, ay) in enumerate(((T_SKIN, 'SKIN', 240, 1125, -150, 60), (T_FINS, 'FINS', 820, 610, 20, -150), (T_TAIL, 'TAIL', 930, 1125, 300, 40))):
+        if tp <= t < T_TONGUE - 0.1:
+            px, py = xin + ax * sc, 930 + bob + ay * sc; g_ = K.ease_out((t - tp) / 0.15)
+            ex_, ey_ = K.lerp(lx_, px, g_), K.lerp(ly_ + bob * 0.5, py, g_)
+            c.drawLine(lx_, ly_ + bob * 0.5, ex_, ey_, K.stroke(K.INK, 14)); c.drawLine(lx_, ly_ + bob * 0.5, ex_, ey_, K.stroke(K.CREAM, 6))
+            c.drawCircle(ex_, ey_, 15, K.fill(K.INK)); c.drawCircle(ex_, ey_, 9, K.fill(K.CREAM))
+            K.label(c, s_, lx_, ly_ + bob * 0.5, t - tp, size=72, rot=(-6, 5, -3)[k])
     # the lick: a huge tongue comes up the glass and leaves it wet
     ul = t - T_LICK
     if ul > 0:
-        up = K.ease_out(ul / 0.2) if ul < 0.24 else 1 - K.ease_in((ul - 0.24) / 0.22)
+        up = K.ease_out(ul / 0.2)
         if up > 0:
             top = H - up * H * 1.05
             tp_ = skia.Path(); tp_.addRoundRect(skia.Rect.MakeXYWH(40, top, W - 80, H * 1.4), 420, 420)
@@ -219,11 +226,11 @@ def seg_soup(c, t, u):
     c.drawOval(lake, K.fill(0xFF2FA6DC)); c.drawOval(lake, K.stroke(K.INK, 7))
     for j in range(5): c.drawLine(-260 + j * 120, -40 + 18 * math.sin(j * 2.0), -200 + j * 120, -40 + 18 * math.sin(j * 2.0), K.stroke(0xFFE9FBFF, 8, 0.9))
     c.save(); c.clipRect(skia.Rect.MakeXYWH(-500, -700, 1000, 668))
-    catfish(c, 30, -40, 0.95, t, lid=1.0, mouth=0.8, wag=0.0, rot=64)       # head up out of the soup, mouth open
+    catfish(c, 30, -40 + 26 * math.sin(u * 15), 0.95, t, lid=1.0, mouth=0.55 + 0.45 * math.sin(u * 15), wag=0.0, rot=64 + 5 * math.sin(u * 7.5))   # slurping
     c.restore()
     c.drawOval(skia.Rect.MakeXYWH(-80, -62, 250, 50), K.stroke(0xFFE9FBFF, 9, 0.9))
     # spoon
-    c.save(); c.translate(330, -210); c.rotate(24)
+    c.save(); c.translate(330 + 26 * math.sin(u * 9), -210); c.rotate(24 + 9 * math.sin(u * 9))
     c.drawRoundRect(skia.Rect.MakeXYWH(-13, -20, 26, 330), 13, 13, K.stroke(K.INK, 12)); c.drawRoundRect(skia.Rect.MakeXYWH(-13, -20, 26, 330), 13, 13, K.fill(0xFFC9CED3))
     c.drawOval(skia.Rect.MakeXYWH(-48, -130, 96, 130), K.stroke(K.INK, 12)); c.drawOval(skia.Rect.MakeXYWH(-48, -130, 96, 130), K.fill(0xFFDDE2E6))
     c.restore()
@@ -234,7 +241,7 @@ def seg_soup(c, t, u):
             st.moveTo(xx, yy) if q == 0 else st.lineTo(xx, yy)
         c.drawPath(st, K.stroke(K.WHITE, 16, 0.85))
     c.restore()
-    K.label(c, 'SOUP', W / 2, 500, u - 0.02, size=150, rot=-5)
+    for j in range(3): K.heart(c, W / 2 - 150 + 150 * j + 20 * math.sin(t * 5 + j), 470 - 260 * ((u * 0.9 + j * 0.33) % 1.0), 46, a=math.sin(math.pi * ((u * 0.9 + j * 0.33) % 1.0)))
 
 
 _CARD = {}
@@ -266,13 +273,13 @@ def seg_card(c, t, u):
     c.save(); c.clipRRect(rr, doAntiAlias=True)
     c.drawImageRect(im, skia.Rect.MakeXYWH(0, 0, cw, ch), skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear))
     c.drawRect(skia.Rect.MakeXYWH(0, -86, cw, 86), K.fill(K.INK))
-    c.drawCircle(46, -43, 13, K.fill(K.OLIVE)); K.text(c, 'anglermind.com/guides', 76, -29, 36, K.CREAM, 'SemiBold', align='l')
+    c.drawCircle(46, -43, 13, K.fill(K.OLIVE)); K.text(c, 'anglermind.com/guides/channel-catfish-muddy-water', 74, -31, 30, K.CREAM, 'SemiBold', align='l')
     # the marker sweeps over the answer as he says it
     sw = K.smooth((t - t_sm + 0.12) / 0.4)
     if sw > 0:
         c.drawRoundRect(skia.Rect.MakeXYWH(bx - 10, by - 6, (bw + 20) * sw, bh + 12), 10, 10, skia.Paint(AntiAlias=True, Color=K.rgba(0xFFFFD84D), BlendMode=skia.BlendMode.kMultiply))
     c.restore(); c.drawRRect(rr, K.stroke(K.INK, 8))
-    row = skia.Rect.MakeXYWH(bx - 62, by - 78, cw - 2 * (bx - 62), 176)
+    row = skia.Rect.MakeXYWH(110, by - 78, cw - 220, 176)
     kk = K.pulse(t, t_sm, 0.08, 0.5)
     if t > t_sm - 0.08: c.drawRoundRect(row.makeOutset(6 + 16 * kk, 6 + 16 * kk), 16, 16, K.stroke(K.RUST, 9))
     c.restore()
@@ -321,18 +328,49 @@ def seg_uw2(c, t, u):
             if 0.0 <= ch < 0.3: K.label(c, 'CHOMP', W / 2, 520, ch, size=170, rot=-7)
 
 
-SEGS = [(UW1[0], UW1[1], seg_uw1), (SOUP[0], SOUP[1], seg_soup), (CARD[0], CARD[1], seg_card), (UW2[0], UW2[1], seg_uw2)]
+def seg_boot(c, t, u):
+    """the idea: one boot comes off with a pop and the sock under it is alive with smell"""
+    c.drawRect(skia.Rect.MakeWH(W, H), K.fill(K.SAND))
+    K.focus_lines(c, t, W / 2, 1000, a=0.55, col=0xFFD3C79F, inner=560, n=40, seed=4)
+    pop = K.ease_out((u - 0.1) / 0.22) if u > 0.1 else 0.0
+    wig = math.sin(u * 30) * 10 * (1 - pop) * K.clamp(u / 0.1)            # the tug before it lets go
+    # the foot in its sock, toes wiggling, under where the boot was
+    c.save(); c.translate(W / 2 - 70, 1130); c.scale(2.3, 2.3); c.rotate(-8 + 5 * math.sin(u * 22) * pop)
+    c.drawRect(skia.Rect.MakeXYWH(-40, -420, 80, 310), K.fill(0xFF27375E)); c.drawRect(skia.Rect.MakeXYWH(-40, -420, 80, 310), K.stroke(K.INK, 5))
+    c.restore()
+    sock2d(c, W / 2 - 70, 1130, 2.3, rot=-8 + 5 * math.sin(u * 22) * pop)
+    if pop > 0.3:
+        K.stink(c, W / 2 + 40, 1010, t, s=2.6, col=0xFF8FA83A, n=4)
+        K.flies(c, W / 2 + 60, 1150, t, s=2.4)
+    # the boot flying off, up and to the right
+    bx = W / 2 - 70 + 20 + pop * 330 + wig; by_ = 1150 - pop * 640; br = pop * 38
+    c.save(); c.translate(bx, by_); c.rotate(br); c.scale(2.3 * (1 + 0.1 * K.pulse(u, 0.1, 0.03, 0.2)), 2.3)
+    b = skia.Path(); b.moveTo(-52, -210); b.lineTo(52, -210); b.lineTo(54, 40); b.quadTo(60, 70, 110, 72); b.quadTo(178, 76, 178, 122)
+    b.lineTo(178, 150); b.lineTo(-58, 150); b.close()
+    if pop < 1.0 or True:
+        c.drawPath(b, K.stroke(K.INK, 9)); c.drawPath(b, K.fill(0xFF3E7A3A))
+        c.drawRect(skia.Rect.MakeXYWH(-58, 128, 236, 22), K.fill(0xFF27482A)); c.drawRect(skia.Rect.MakeXYWH(-52, -210, 104, 30), K.fill(0xFF2F5F2E))
+        c.drawPath(b, K.stroke(K.INK, 4))
+    c.restore()
+    if u > 0.1:
+        K.burst(c, W / 2 - 40, 900, u - 0.1, r=520, n=16, col=K.WHITE, dur=0.3)
+        K.label(c, 'POP!', W / 2 - 200, 560, u - 0.1, size=150, rot=-9)
+
+
+SEGS = [(UW1[0], UW1[1], seg_uw1), (SOUP[0], SOUP[1], seg_soup), (CARD[0], CARD[1], seg_card), (BOOT[0], BOOT[1], seg_boot), (UW2[0], UW2[1], seg_uw2)]
 
 
 def cap_y(t):
     if CARD[0] <= t < CARD[1]: return 0.845
+    if BOOT[0] <= t < BOOT[1]: return None
     if SOUP[0] <= t < SOUP[1]: return 0.80
     if t >= T_URL - 0.05: return None                              # the address is on its own pill
+    if T_SKI0 - 0.1 <= t < ts(11) - 0.15: return 0.2               # the ski run owns the middle of the frame
     return 0.70
 
 
 # ------------------------------------------------------------------------------------------------ camera hits
-HITS = [(T_SHINY, 0.10, 10), (T_MILE + 0.05, 0.07, 6), (T_SOUP, 0.14, 14), (T_IDEA, 0.06, 0), (T_SWAP + 0.3, 0.12, 12), (T_TONGUE, 0.08, 10),
+HITS = [(T_SHINY, 0.10, 10), (T_MILE + 0.05, 0.07, 6), (T_SOUP, 0.14, 14), (T_IDEA, 0.06, 0), (BOOT[0] + 0.12, 0.08, 12), (BOOT[1] + 0.04, 0.12, 12), (T_TONGUE, 0.08, 10),
         (T_LICK + 0.05, 0.0, 12), (wt(9, 'No'), 0.06, 0), (T_REL, 0.05, 8), (T_PLOP, 0.03, 5), (T_CHOMP, 0.12, 16), (T_YANK + 0.12, 0.10, 16), (te(11) + 0.3, 0.06, 0)]
 
 
@@ -340,6 +378,7 @@ def cam(t):
     in2d = any(a <= t < b for a, b, _ in SEGS)
     z = 1.0 if in2d else 1.035
     dx = dy = 0.0
+    if UW1[0] <= t < UW1[1]: z += 0.14 * K.smooth((t - ts(5)) / 2.6)        # a slow push on 'the whole fish'
     if not in2d:                                                   # handheld: the 3D shots breathe a little
         dx, dy = 7.0 * K.noise(t * 1.1, 1.0), 6.0 * K.noise(t * 0.9, 4.0)
     for th, zk, sh in HITS:
@@ -350,7 +389,10 @@ def cam(t):
                 R = random.Random(int(t * 60) * 7 + int(th * 10))
                 dx += R.uniform(-1, 1) * sh * p; dy += R.uniform(-1, 1) * sh * p
     out = dict(zoom=z, dx=dx, dy=dy)
+    if UW1[0] <= t < UW1[1]: out.update(cx=W * 0.54, cy=930)
     name = A.shot(t)[1]
+    if not in2d and name == 'ski_follow':                          # start punched in on him, ease out as he comes at the lens
+        sx_, sy_, ss_ = A('ski', t); out.update(zoom=z * K.lerp(2.1, 1.0, K.smooth((t - A.shot(t)[0]) / 1.0)), cx=sx_, cy=sy_ - 2 * ss_)
     if not in2d and name.startswith('theo'):
         hx, hy, _ = A('theo_head', t); out.update(cx=hx, cy=hy)
     elif not in2d and name.startswith('nils'):
@@ -386,13 +428,9 @@ def world(c, t, A):
             if t - T_IDEA < 0.45: K.text(c, '!', hx, hy - 2.0 * s - 0.6 * s * K.back((t - T_IDEA) / 0.14), 2.6 * s, 0xFFFFD84D, outline=K.INK, ow=16)
     if name == 'theo_sock':
         x, y, s = A('sock', t)
-        K.focus_lines(c, t, x, y, a=0.8 * (1 - K.clamp((t - start - 0.15) / 0.5)), inner=4.6 * s, col=0xFFE9F5B8)
+        K.focus_lines(c, t, x, y, a=0.8 * (1 - K.clamp((t - BOOT[1] - 0.15) / 0.5)), inner=4.6 * s, col=0xFFE9F5B8)
         K.stink(c, x, y - 0.8 * s, t, s=s / 55.0); K.flies(c, x, y, t, s=s / 60.0)
-        K.burst(c, x, y, t - (T_SWAP + 0.3), r=3.4 * s, n=12, col=0xFFDDEB8A, dur=0.3)
-    if name == 'nils_no':
-        for k in range(4):                                         # the smell reaches him
-            ph = (t * 0.5 + k * 0.25) % 1.0
-            K.stink(c, -80 + 520 * ph + 40 * k, H * (0.42 + 0.06 * k), t + k, s=1.5, n=1, a=0.9 * (1 - ph))
+        K.burst(c, x, y, t - (BOOT[1] + 0.02), r=3.4 * s, n=12, col=0xFFDDEB8A, dur=0.3)
     if name == 'cast_wide':
         if T_REL < t < T_PLOP:
             pts = [A('sock', t - k / 60.0)[:2] for k in range(0, 9)]
@@ -402,23 +440,25 @@ def world(c, t, A):
     if name == 'yank':
         fx, fy, s = A('theo_feet', T_YANK + 0.1)
         K.burst(c, fx, fy - 1.0 * s, t - (T_YANK + 0.12), r=4.0 * s, n=12, dur=0.3)
-        hx, hy, hs = A('theo_head', t)
-        if t > T_YANK + 0.12: K.trail(c, [A('theo_head', t - k / 60.0)[:2] for k in range(0, 8)], w0=60, a=0.6)
-    if name == 'nils_ski':
-        nx, ny, ns = A('nils_head', t)
-        R = random.Random(2)
-        for k in range(70):                                        # spray thrown up behind him as he goes
-            age = (k / 70.0) * 0.7 + R.random() * 0.02
-            x0, y0, s0 = A('ski', t - age)
-            if s0 < 1: continue
-            px = x0 + R.uniform(-1, 1) * s0 * 1.2 - age * s0 * 2.0; py = y0 + 2.6 * s0 - R.uniform(0.5, 4.5) * s0 * math.sin(math.pi * min(1.0, age / 0.7))
-            if abs(px - nx) < 3.3 * ns and py > ny - 2.2 * ns: continue          # behind Nils
-            if 0 < px < W: c.drawCircle(px, py, s0 * R.uniform(0.18, 0.5) * (1 - age / 0.8), K.fill(K.WHITE, 0.95 * (1 - age / 0.75)))
+        if t > T_YANK + 0.12: K.focus_lines(c, t, fx, fy - 6 * s, a=0.7 * (1 - K.clamp((t - T_YANK - 0.12) / 0.4)), inner=9 * s)
+    if name == 'ski_follow':
+        x, y, s = A('ski', t); fy = y + 3.2 * s                    # boots on the water
+        K.focus_lines(c, t, x, y - 4 * s, a=0.45, inner=13 * s)
+        R = random.Random(5)
+        for k in range(60):                                        # two fans of spray off the boots, and the wake behind
+            ph = (t * R.uniform(2.2, 3.4) + R.random()) % 1.0; sd_ = -1 if k % 2 else 1
+            px = x + sd_ * (1.0 + 6.5 * ph) * s * R.uniform(0.6, 1.2); py = fy - math.sin(math.pi * ph) * R.uniform(1.5, 5.5) * s + 0.6 * s
+            c.drawCircle(px, py, s * R.uniform(0.25, 0.7) * (1 - ph * 0.7), K.fill(K.WHITE, 0.95 * (1 - ph)))
+        for sd_ in (-1, 1):
+            w_ = skia.Path(); w_.moveTo(x + sd_ * 0.8 * s, fy); w_.quadTo(x + sd_ * 5 * s, fy - 1.2 * s, x + sd_ * 13 * s, fy - 2.2 * s + 0.5 * s * math.sin(t * 20))
+            c.drawPath(w_, K.stroke(K.WHITE, 0.55 * s, 0.9))
+        c.drawOval(skia.Rect.MakeXYWH(x - 2.6 * s, fy - 0.5 * s, 5.2 * s, 1.3 * s), K.fill(K.WHITE, 0.95))
     if name == 'end_lure':
         x, y, s = A('lure', t)
-        K.sparkles(c, x, y, t, spread=1.6 * s, n=6, size=0.8 * s, seed=3)
+        s = min(s, 34.0)
+        K.sparkles(c, x, y, t, spread=2.6 * s, n=5, size=0.8 * s, seed=3)
         g = K.pulse(t, te(11) + 0.3, 0.06, 0.6)
-        if g > 0: K.star4(c, x, y, 6.0 * s * g, rot=40 * g)
+        if g > 0: K.star4(c, x, y - 1.5 * s, 4.0 * s * g, rot=40 * g)
 
 
 def screen(c, t, A):
@@ -452,8 +492,8 @@ def sound():
         (CARD[1] - 0.2, 'whoosh_a', -12, {}),
         (ts(8) + 0.35, 'bubble_b', -12, dict(rate=1.3)), (ts(8) + 0.75, 'bubble_b', -12, dict(rate=1.5)), (ts(8) + 1.1, 'bubble_b', -12, dict(rate=1.7)),
         (T_IDEA, 'sparkle_b', -8, dict(dur=0.8)), (T_IDEA + 0.3, 'whoosh_b', -11, {}),
-        (T_IDEA + 0.5, 'bootpop_a', -5, dict(dur=1.2, tail=True)),
-        (T_SWAP + 0.28, 'sting_b', -5, {}), (T_SWAP + 0.4, 'flies_a', -13, dict(dur=te(9) - T_SWAP + 0.4, fade=0.3)),
+        (BOOT[0] + 0.1, 'bootpop_a', -3, dict(dur=1.2, tail=True)),
+        (BOOT[1], 'sting_b', -5, {}), (BOOT[0] + 0.2, 'flies_a', -11, dict(dur=te(9) - BOOT[0], fade=0.3)),
         (ts(9) - 0.5, 'scratch_a', -9, {}),
         (te(9) + 0.3, 'cast_b', -4, dict(norm=True)), (T_PLOP, 'plop_a', -3, dict(norm=True)),
         (UW2[0], 'underwater_a', -13, dict(dur=UW2[1] - UW2[0], fade=0.2)), (T_SNIFF, 'bubble_a', -9, dict(rate=0.7)),
@@ -463,7 +503,8 @@ def sound():
         (T_SKI1 - 0.05, 'slurp_a', -6, dict(norm=True)),
         (T_URL, 'marimba_b', -9, {}), (te(11) + 0.28, 'sparkle_a', -6, {}),
     ]
-    amb = [(0.0, UW1[0], 'lake_a', -27), (UW1[1], UW2[0], 'lake_a', -27), (UW2[1], TL['total'], 'lake_a', -27)]
+    amb = [(0.0, UW1[0], 'lake_a', -21), (UW1[1], UW2[0], 'lake_a', -21), (UW2[1], TL['total'], 'lake_a', -21)]
     # music: where the bed plays; it drops out for the fact cutaways' hits and before the punchlines
-    music = dict(fx_gain=4.0, stops=[(T_SOUP - 0.25, SOUP[1]), (ts(9) - 0.5, te(9) + 0.25), (UW2[0], T_CHOMP)], duck=-8)
+    music = dict(fx_gain=4.0, stops=[(T_SOUP - 0.25, SOUP[1]), (ts(9) - 0.5, te(9) + 0.25), (UW2[0], T_CHOMP)], duck=-8,
+                 voice_gain=[(wt(8, 'Smelliest') - 0.05, wt(8, 'My') - 0.25, 6.0), (ts(11) - 0.05, wt(11, 'anglermind') - 0.1, 3.0)])
     return ev, amb, music

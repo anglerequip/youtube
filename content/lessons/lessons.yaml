@@ -354,3 +354,86 @@ lessons:
   seen_in:
   - sketch-salmon-fast
   hits: 1
+- id: scene.the-punchline-gets-its-own-shot
+  stage: scene
+  rule: The punchline gets its own shot with the acting character at 30 % of the frame height or more; never play
+    it small in the background of another shot.
+  why: 'Swimming Tongue round 1 (2026-12-06): Theo''s ski gag was 5 % of the frame behind Nils and hidden by its
+    own caption.'
+  status: candidate
+  source: reviewer
+  checks: []
+  first_seen: '2026-12-06'
+  last_seen: '2026-12-06'
+  seen_in:
+  - sketch-swimming-tongue
+  hits: 1
+- id: scene.a-prop-stays-in-frame-large
+  stage: scene
+  rule: A prop stays in frame, large enough to read, for the whole time it is being named; check a still on every
+    word that names it.
+  why: 'Swimming Tongue round 1: the shiniest lure was off frame during SHINIEST and the sock swung out of frame
+    on SOCK.'
+  status: candidate
+  source: reviewer
+  checks: []
+  first_seen: '2026-12-06'
+  last_seen: '2026-12-06'
+  seen_in:
+  - sketch-swimming-tongue
+  hits: 1
+- id: script.every-prop-a-joke-depends-on
+  stage: script
+  rule: 'Every prop a joke depends on is seen arriving: show where it comes from in a short insert before it is
+    used.'
+  why: 'Swimming Tongue round 1: the sock was already on the line with no boot coming off; fixed with a 0.5 s drawn
+    insert.'
+  status: candidate
+  source: reviewer
+  checks: []
+  first_seen: '2026-12-06'
+  last_seen: '2026-12-06'
+  seen_in:
+  - sketch-swimming-tongue
+  hits: 1
+- id: render.captions-keep-a-clear-space-between
+  stage: render
+  rule: Captions keep a clear space between words, end at the cut to the next speaker, and move out of the way of
+    the action in a shot where the gag is in the middle of the frame.
+  why: 'Swimming Tongue round 1: For catfish? read as one word, three captions trailed onto the next shot, and IT
+    WOOOORKS! covered the gag.'
+  status: candidate
+  source: reviewer
+  checks: []
+  first_seen: '2026-12-06'
+  last_seen: '2026-12-06'
+  seen_in:
+  - sketch-swimming-tongue
+  hits: 1
+- id: animation.2d-effects-are-anchored-to-the
+  stage: animation
+  rule: 2D effects are anchored to the thing that causes them and checked on the first frame after each cut; drawn
+    labels sit beside their part with a leader line.
+  why: 'Swimming Tongue round 1: a motion trail drew a white blob over Theo''s head, stink lines floated beside
+    Nils, labels sat on the lure.'
+  status: candidate
+  source: reviewer
+  checks: []
+  first_seen: '2026-12-06'
+  last_seen: '2026-12-06'
+  seen_in:
+  - sketch-swimming-tongue
+  hits: 1
+- id: mix.keep-the-place-ambience-audible-about
+  stage: mix
+  rule: Keep the place ambience audible (about 20 dB under the voice) through every pause and music stop, and lift
+    soft words to the speaker's median level.
+  why: 'Swimming Tongue round 1: pauses dropped to near silence and Smelliest... sat 8 dB under Theo''s other lines.'
+  status: candidate
+  source: reviewer
+  checks: []
+  first_seen: '2026-12-06'
+  last_seen: '2026-12-06'
+  seen_in:
+  - sketch-swimming-tongue
+  hits: 1

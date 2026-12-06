@@ -239,7 +239,7 @@ class Tracks:
 
 
 # ------------------------------------------------------------------------------------------------ captions
-def caption_groups(TL, max_chars=15, max_words=3):
+def caption_groups(TL, max_chars=15, max_words=3, bounds=()):
     groups = []
     for L in TL['lines']:
         cur = []
@@ -252,6 +252,8 @@ def caption_groups(TL, max_chars=15, max_words=3):
     for i, g in enumerate(groups):
         nx = groups[i + 1]['t0'] if i + 1 < len(groups) else 1e9
         g['t1'] = min(nx, g['line_end'] + 0.35)
+        for b in bounds:                                           # a caption never trails onto the next shot
+            if g['line_end'] - 0.15 < b < g['t1'] and b > g['t0'] + 0.2: g['t1'] = b; break
     return groups
 
 
@@ -259,7 +261,7 @@ def draw_caption(c, g, t, y_share, emph=()):
     size = 84
     shown = [(w.rstrip('.,:;'), tw) for w, tw in g['words']]
     shown = [(w[:-2] if w.endswith('..') else w, tw) for w, tw in shown]
-    f = skia.Font(TF['ExtraBold'], size); gap = size * 0.3
+    f = skia.Font(TF['ExtraBold'], size); gap = size * 0.44
     ws = [f.measureText(w) for w, _ in shown]
     total = sum(ws) + gap * (len(ws) - 1)
     k_all = min(1.0, 0.9 + 0.1 * back((t - g['t0']) / 0.12))
@@ -305,11 +307,12 @@ def main():
     TL = json.load(open(tl_json)); A = Tracks(tracks_json); FR = Frames(frames_dir)
     E.__dict__.update(TL=TL, A=A); spec.loader.exec_module(E)
     FPS = 60; N = int(math.ceil(TL['total'] * FPS))
-    groups = caption_groups(TL); emph = set(getattr(E, 'EMPH', ()))
+    emph = set(getattr(E, 'EMPH', ()))
     grain, vig = make_finish()
     surf = skia.Surface(W, H); c = surf.getCanvas()
     samp = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)
     segs = getattr(E, 'SEGS', [])
+    groups = caption_groups(TL, bounds=sorted([c_[0] for c_ in A.cuts] + [s[0] for s in segs] + [s[1] for s in segs]))
 
     def render(t):
         c.clear(0xFF000000)
