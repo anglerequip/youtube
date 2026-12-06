@@ -566,3 +566,17 @@ lessons:
   seen_in:
   - sketch-swimming-tongue
   hits: 1
+- id: script.the-swimming-tongue-sketch-standard-v2
+  stage: script
+  rule: 'The Swimming Tongue (sketch standard v2) is the approved benchmark: every new sketch is built on docs/styles/SKETCH_V2.md
+    and compared with it before it is queued.'
+  why: 'Caesar 2026-12-06 on the round 2 video: ''this is so awesome, save this and remove the queue''. Old-standard
+    sketches were taken off the posting queue.'
+  status: active
+  source: caesar
+  checks: []
+  first_seen: '2026-12-06'
+  last_seen: '2026-12-06'
+  seen_in:
+  - sketch-swimming-tongue
+  hits: 1
