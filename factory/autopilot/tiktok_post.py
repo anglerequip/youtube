@@ -92,7 +92,7 @@ def enqueue(src: Path, pkg: dict, publish_at: str | None = None, now: datetime |
     dst = QUEUE / slug
     dst.mkdir(parents=True)
     shutil.copy2(src / "video.mp4", dst / "video.mp4")
-    tk = {"title": pkg["title"], "caption": caption(pkg["title"], pkg.get("description", "")),
+    tk = {"title": re.sub(r"s*#shortsb", "", pkg["title"], flags=re.I).strip(), "caption": caption(pkg["title"], pkg.get("description", "")),
           "publish_at": publish_at or pkg.get("publish_at") or _fmt(now),
           "queued_at": _fmt(now), "is_ai_generated": TIKTOK_AI_LABEL,
           "publish_now": bool(pkg.get("publish_now", False))}
