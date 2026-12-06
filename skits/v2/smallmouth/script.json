@@ -1,0 +1,84 @@
+{
+ "name": "smallmouth",
+ "takes_dir": "takes",
+ "tail": 0.8,
+ "lines": [
+  {
+   "i": 1,
+   "who": "theo",
+   "take": "l01_a.mp3",
+   "prompt": "[eyes closed, dreamy] I can feel the bottom. It feels like... soup.",
+   "text": "I can feel the bottom. It feels like... soup.",
+   "at": 0.05
+  },
+  {
+   "i": 2,
+   "who": "nils",
+   "take": "l02_a.mp3",
+   "prompt": "[deadpan] That's mud.",
+   "text": "That's mud.",
+   "gap": 0.3,
+   "max_pause": 0.3
+  },
+  {
+   "i": 3,
+   "who": "nils",
+   "take": "l03_a.mp3",
+   "prompt": "[deadpan] Rock feels sharp and clicky. Gravel, grainy. Sand, smooth.",
+   "text": "Rock feels sharp and clicky. Gravel, grainy. Sand, smooth.",
+   "gap": 0.25,
+   "max_pause": 0.3
+  },
+  {
+   "i": 4,
+   "who": "nils",
+   "take": "l04_a.mp3",
+   "prompt": "[deadpan] Mud feels like nothing at all.",
+   "text": "Mud feels like nothing at all.",
+   "gap": 0.25,
+   "max_pause": 0.3
+  },
+  {
+   "i": 5,
+   "who": "theo",
+   "take": "l05_a.mp3",
+   "prompt": "[confused] So soup is... nothing?",
+   "text": "So soup is... nothing?",
+   "gap": 0.25
+  },
+  {
+   "i": 6,
+   "who": "nils",
+   "take": "l06_a.mp3",
+   "prompt": "[deadpan] AnglerMind says: smallmouth hold on rock, gravel and current. Feel for the click.",
+   "text": "AnglerMind says: smallmouth hold on rock, gravel and current. Feel for the click.",
+   "gap": 0.3,
+   "max_pause": 0.3
+  },
+  {
+   "i": 7,
+   "who": "theo",
+   "take": "l07_a.mp3",
+   "prompt": "[concentrating, whispering] Smooth... grainy... CLICK!",
+   "text": "Smooth... grainy... CLICK!",
+   "gap": 0.35
+  },
+  {
+   "i": 8,
+   "who": "theo",
+   "take": "l08_a.mp3",
+   "prompt": "[screaming, overjoyed] BASS!",
+   "text": "BASS!",
+   "gap": 0.8
+  },
+  {
+   "i": 9,
+   "who": "nils",
+   "take": "l09_a.mp3",
+   "prompt": "[deadpan] Feel for the click. anglermind.com.",
+   "text": "Feel for the click. anglermind.com.",
+   "gap": 0.6,
+   "max_pause": 0.3
+  }
+ ]
+}

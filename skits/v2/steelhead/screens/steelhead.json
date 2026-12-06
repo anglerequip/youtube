@@ -1,0 +1,19 @@
+{
+ "url": "http://localhost:3000/guides/steelhead-fishing",
+ "dsf": 3,
+ "boxes": {
+  "Walking-pace water, 1m to 2.5m": [
+   54,
+   366.171875,
+   226.03125,
+   18
+  ],
+  "Near the bottom, at current speed": [
+   54,
+   441.78125,
+   242.75,
+   18
+  ]
+ },
+ "title": "Steelhead Fishing: Runs, Holding Water and Methods | AnglerMind"
+}

@@ -1,0 +1,896 @@
+{
+ "l01_a.mp3": {
+  "prompt": "[happy] Perfect day! Flat calm and SUNNY!",
+  "dur": 3.68,
+  "words": [
+   {
+    "text": "[happy]",
+    "type": "word",
+    "start": 0,
+    "end": 0.064
+   },
+   {
+    "text": "Perfect",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.56
+   },
+   {
+    "text": "day!",
+    "type": "word",
+    "start": 0.64,
+    "end": 1.32
+   },
+   {
+    "text": "Flat",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.84
+   },
+   {
+    "text": "calm",
+    "type": "word",
+    "start": 1.92,
+    "end": 2.32
+   },
+   {
+    "text": "and",
+    "type": "word",
+    "start": 2.4,
+    "end": 2.64
+   },
+   {
+    "text": "SUNNY!",
+    "type": "word",
+    "start": 2.88,
+    "end": 3.68
+   }
+  ],
+  "gen": "Bzhw8qkqXk3T008C2274"
+ },
+ "l01_b.mp3": {
+  "prompt": "[happy] Perfect day! Flat calm and SUNNY!",
+  "dur": 3.68,
+  "words": [
+   {
+    "text": "[happy]",
+    "type": "word",
+    "start": 0,
+    "end": 0.064
+   },
+   {
+    "text": "Perfect",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.56
+   },
+   {
+    "text": "day!",
+    "type": "word",
+    "start": 0.64,
+    "end": 1.32
+   },
+   {
+    "text": "Flat",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.84
+   },
+   {
+    "text": "calm",
+    "type": "word",
+    "start": 2,
+    "end": 2.32
+   },
+   {
+    "text": "and",
+    "type": "word",
+    "start": 2.4,
+    "end": 2.64
+   },
+   {
+    "text": "SUNNY!",
+    "type": "word",
+    "start": 2.88,
+    "end": 3.68
+   }
+  ],
+  "gen": "XCZ37ThDRieGTh0n35D4"
+ },
+ "l02_a.mp3": {
+  "prompt": "[deadpan] Worst day for walleye.",
+  "dur": 2.16,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.26
+   },
+   {
+    "text": "Worst",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.64
+   },
+   {
+    "text": "day",
+    "type": "word",
+    "start": 0.72,
+    "end": 0.88
+   },
+   {
+    "text": "for",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.12
+   },
+   {
+    "text": "walleye.",
+    "type": "word",
+    "start": 1.2,
+    "end": 2
+   }
+  ],
+  "gen": "2Bb9Bj0OgLR48ZeF667B"
+ },
+ "l02_b.mp3": {
+  "prompt": "[deadpan] Worst day for walleye.",
+  "dur": 2.16,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.26
+   },
+   {
+    "text": "Worst",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.64
+   },
+   {
+    "text": "day",
+    "type": "word",
+    "start": 0.72,
+    "end": 0.88
+   },
+   {
+    "text": "for",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.12
+   },
+   {
+    "text": "walleye.",
+    "type": "word",
+    "start": 1.2,
+    "end": 2
+   }
+  ],
+  "gen": "IzKrpkzNZbnnSIjOJuC2"
+ },
+ "l03_a.mp3": {
+  "prompt": "[confused] Why?",
+  "dur": 1.2,
+  "words": [
+   {
+    "text": "[confused]",
+    "type": "word",
+    "start": 0,
+    "end": 0.267
+   },
+   {
+    "text": "Why?",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.96
+   }
+  ],
+  "gen": "QcpXZ1WqY2c39nQ5NCrz"
+ },
+ "l03_b.mp3": {
+  "prompt": "[confused] Why?",
+  "dur": 1.12,
+  "words": [
+   {
+    "text": "[confused]",
+    "type": "word",
+    "start": 0,
+    "end": 0.2
+   },
+   {
+    "text": "Why?",
+    "type": "word",
+    "start": 0.24,
+    "end": 1.12
+   }
+  ],
+  "gen": "tUDcgGuEhN4oZ2Q28hdn"
+ },
+ "l04_a.mp3": {
+  "prompt": "[deadpan] A walleye's eye gathers light. Low light is its advantage.",
+  "dur": 4.64,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "A",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.16
+   },
+   {
+    "text": "walleye's",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.8
+   },
+   {
+    "text": "eye",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.2
+   },
+   {
+    "text": "gathers",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.68
+   },
+   {
+    "text": "light.",
+    "type": "word",
+    "start": 1.76,
+    "end": 2.44
+   },
+   {
+    "text": "Low",
+    "type": "word",
+    "start": 2.72,
+    "end": 2.88
+   },
+   {
+    "text": "light",
+    "type": "word",
+    "start": 2.96,
+    "end": 3.28
+   },
+   {
+    "text": "is",
+    "type": "word",
+    "start": 3.44,
+    "end": 3.52
+   },
+   {
+    "text": "its",
+    "type": "word",
+    "start": 3.6,
+    "end": 3.76
+   },
+   {
+    "text": "advantage.",
+    "type": "word",
+    "start": 3.88,
+    "end": 4.72
+   }
+  ],
+  "gen": "1ghtpI5H32LzRxFYF3lE"
+ },
+ "l04_b.mp3": {
+  "prompt": "[deadpan] A walleye's eye gathers light. Low light is its advantage.",
+  "dur": 4.64,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "A",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.16
+   },
+   {
+    "text": "walleye's",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.8
+   },
+   {
+    "text": "eye",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.2
+   },
+   {
+    "text": "gathers",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.68
+   },
+   {
+    "text": "light.",
+    "type": "word",
+    "start": 1.76,
+    "end": 2.44
+   },
+   {
+    "text": "Low",
+    "type": "word",
+    "start": 2.72,
+    "end": 2.88
+   },
+   {
+    "text": "light",
+    "type": "word",
+    "start": 2.96,
+    "end": 3.28
+   },
+   {
+    "text": "is",
+    "type": "word",
+    "start": 3.44,
+    "end": 3.52
+   },
+   {
+    "text": "its",
+    "type": "word",
+    "start": 3.6,
+    "end": 3.76
+   },
+   {
+    "text": "advantage.",
+    "type": "word",
+    "start": 3.88,
+    "end": 4.72
+   }
+  ],
+  "gen": "OgVQlVFlIQZc1VgwlM2a"
+ },
+ "l05_a.mp3": {
+  "prompt": "[deadpan] Bright sun... takes that away.",
+  "dur": 2.56,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.133
+   },
+   {
+    "text": "Bright",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.4
+   },
+   {
+    "text": "sun...",
+    "type": "word",
+    "start": 0.48,
+    "end": 1.44
+   },
+   {
+    "text": "takes",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.76
+   },
+   {
+    "text": "that",
+    "type": "word",
+    "start": 1.84,
+    "end": 1.92
+   },
+   {
+    "text": "away.",
+    "type": "word",
+    "start": 2.12,
+    "end": 2.64
+   }
+  ],
+  "gen": "reWP4lp0gxKhEwAaKJCU"
+ },
+ "l05_b.mp3": {
+  "prompt": "[deadpan] Bright sun... takes that away.",
+  "dur": 2.64,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.2
+   },
+   {
+    "text": "Bright",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.48
+   },
+   {
+    "text": "sun...",
+    "type": "word",
+    "start": 0.56,
+    "end": 1.52
+   },
+   {
+    "text": "takes",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.84
+   },
+   {
+    "text": "that",
+    "type": "word",
+    "start": 1.92,
+    "end": 2
+   },
+   {
+    "text": "away.",
+    "type": "word",
+    "start": 2.2,
+    "end": 2.72
+   }
+  ],
+  "gen": "nXT2npMq5aqdUEQjsQEE"
+ },
+ "l06_a.mp3": {
+  "prompt": "[awed] So the wind is their... SUNGLASSES?",
+  "dur": 3.68,
+  "words": [
+   {
+    "text": "[awed]",
+    "type": "word",
+    "start": 0,
+    "end": 0.2
+   },
+   {
+    "text": "So",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.4
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.56
+   },
+   {
+    "text": "wind",
+    "type": "word",
+    "start": 0.72,
+    "end": 1.04
+   },
+   {
+    "text": "is",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.28
+   },
+   {
+    "text": "their...",
+    "type": "word",
+    "start": 1.36,
+    "end": 2.04
+   },
+   {
+    "text": "SUNGLASSES?",
+    "type": "word",
+    "start": 2.4,
+    "end": 3.68
+   }
+  ],
+  "gen": "26so427ZMvokJLUBW9vT"
+ },
+ "l06_b.mp3": {
+  "prompt": "[awed] So the wind is their... SUNGLASSES?",
+  "dur": 3.52,
+  "words": [
+   {
+    "text": "[awed]",
+    "type": "word",
+    "start": 0,
+    "end": 0.2
+   },
+   {
+    "text": "So",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.4
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.64
+   },
+   {
+    "text": "wind",
+    "type": "word",
+    "start": 0.72,
+    "end": 1.04
+   },
+   {
+    "text": "is",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.28
+   },
+   {
+    "text": "their...",
+    "type": "word",
+    "start": 1.44,
+    "end": 2.16
+   },
+   {
+    "text": "SUNGLASSES?",
+    "type": "word",
+    "start": 2.32,
+    "end": 3.6
+   }
+  ],
+  "gen": "WzlGHK9q61RjZb8KKRa7"
+ },
+ "l07_a.mp3": {
+  "prompt": "[deadpan] Pretty much. AnglerMind says: chop onto rock. Never flat and bright.",
+  "dur": 6.32,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "Pretty",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.32
+   },
+   {
+    "text": "much.",
+    "type": "word",
+    "start": 0.4,
+    "end": 1.24
+   },
+   {
+    "text": "AnglerMind",
+    "type": "word",
+    "start": 1.68,
+    "end": 2.32
+   },
+   {
+    "text": "says:",
+    "type": "word",
+    "start": 2.4,
+    "end": 2.8
+   },
+   {
+    "text": "chop",
+    "type": "word",
+    "start": 3.2,
+    "end": 3.44
+   },
+   {
+    "text": "onto",
+    "type": "word",
+    "start": 3.52,
+    "end": 3.84
+   },
+   {
+    "text": "rock.",
+    "type": "word",
+    "start": 3.92,
+    "end": 4.56
+   },
+   {
+    "text": "Never",
+    "type": "word",
+    "start": 4.8,
+    "end": 5.04
+   },
+   {
+    "text": "flat",
+    "type": "word",
+    "start": 5.2,
+    "end": 5.52
+   },
+   {
+    "text": "and",
+    "type": "word",
+    "start": 5.6,
+    "end": 5.68
+   },
+   {
+    "text": "bright.",
+    "type": "word",
+    "start": 5.76,
+    "end": 6.4
+   }
+  ],
+  "gen": "Eom9G2a0fVMk29bfCc9a"
+ },
+ "l07_b.mp3": {
+  "prompt": "[deadpan] Pretty much. AnglerMind says: chop onto rock. Never flat and bright.",
+  "dur": 6.56,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "Pretty",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.32
+   },
+   {
+    "text": "much.",
+    "type": "word",
+    "start": 0.4,
+    "end": 1.24
+   },
+   {
+    "text": "AnglerMind",
+    "type": "word",
+    "start": 1.68,
+    "end": 2.4
+   },
+   {
+    "text": "says:",
+    "type": "word",
+    "start": 2.6,
+    "end": 2.88
+   },
+   {
+    "text": "chop",
+    "type": "word",
+    "start": 3.28,
+    "end": 3.6
+   },
+   {
+    "text": "onto",
+    "type": "word",
+    "start": 3.68,
+    "end": 4
+   },
+   {
+    "text": "rock.",
+    "type": "word",
+    "start": 4.08,
+    "end": 4.56
+   },
+   {
+    "text": "Never",
+    "type": "word",
+    "start": 4.96,
+    "end": 5.2
+   },
+   {
+    "text": "flat",
+    "type": "word",
+    "start": 5.36,
+    "end": 5.68
+   },
+   {
+    "text": "and",
+    "type": "word",
+    "start": 5.76,
+    "end": 5.84
+   },
+   {
+    "text": "bright.",
+    "type": "word",
+    "start": 5.92,
+    "end": 6.64
+   }
+  ],
+  "gen": "y325g2CC69djODBgj3L2"
+ },
+ "l08_a.mp3": {
+  "prompt": "[huffing, determined] Fine. I'll make my OWN chop!",
+  "dur": 4.24,
+  "words": [
+   {
+    "text": "[huffing,",
+    "type": "word",
+    "start": 0,
+    "end": 0.48
+   },
+   {
+    "text": "determined]",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.36
+   },
+   {
+    "text": "Fine.",
+    "type": "word",
+    "start": 1.44,
+    "end": 2.32
+   },
+   {
+    "text": "I'll",
+    "type": "word",
+    "start": 2.36,
+    "end": 2.56
+   },
+   {
+    "text": "make",
+    "type": "word",
+    "start": 2.68,
+    "end": 2.8
+   },
+   {
+    "text": "my",
+    "type": "word",
+    "start": 2.92,
+    "end": 3.04
+   },
+   {
+    "text": "OWN",
+    "type": "word",
+    "start": 3.12,
+    "end": 3.36
+   },
+   {
+    "text": "chop!",
+    "type": "word",
+    "start": 3.52,
+    "end": 4.24
+   }
+  ],
+  "gen": "OUDNqvcEZALIDwLXwooo"
+ },
+ "l08_b.mp3": {
+  "prompt": "[huffing, determined] Fine. I'll make my OWN chop!",
+  "dur": 4.24,
+  "words": [
+   {
+    "text": "[huffing,",
+    "type": "word",
+    "start": 0,
+    "end": 0.4
+   },
+   {
+    "text": "determined]",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.44
+   },
+   {
+    "text": "Fine.",
+    "type": "word",
+    "start": 1.52,
+    "end": 2.16
+   },
+   {
+    "text": "I'll",
+    "type": "word",
+    "start": 2.4,
+    "end": 2.64
+   },
+   {
+    "text": "make",
+    "type": "word",
+    "start": 2.76,
+    "end": 2.88
+   },
+   {
+    "text": "my",
+    "type": "word",
+    "start": 3,
+    "end": 3.12
+   },
+   {
+    "text": "OWN",
+    "type": "word",
+    "start": 3.2,
+    "end": 3.44
+   },
+   {
+    "text": "chop!",
+    "type": "word",
+    "start": 3.52,
+    "end": 4.24
+   }
+  ],
+  "gen": "QUQ43pxnEzq8VKqL7POy"
+ },
+ "l09_a.mp3": {
+  "prompt": "[deadpan] Chop on the rocks. anglermind.com.",
+  "dur": 3.44,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.08
+   },
+   {
+    "text": "Chop",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.4
+   },
+   {
+    "text": "on",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.56
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 0.6,
+    "end": 0.64
+   },
+   {
+    "text": "rocks.",
+    "type": "word",
+    "start": 0.72,
+    "end": 1.56
+   },
+   {
+    "text": "anglermind.com.",
+    "type": "word",
+    "start": 1.84,
+    "end": 3.52
+   }
+  ],
+  "gen": "Vi4XPS1MIgIA52DPMw85"
+ },
+ "l09_b.mp3": {
+  "prompt": "[deadpan] Chop on the rocks. anglermind.com.",
+  "dur": 3.52,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.2
+   },
+   {
+    "text": "Chop",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.48
+   },
+   {
+    "text": "on",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.64
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 0.68,
+    "end": 0.72
+   },
+   {
+    "text": "rocks.",
+    "type": "word",
+    "start": 0.8,
+    "end": 1.64
+   },
+   {
+    "text": "anglermind.com.",
+    "type": "word",
+    "start": 1.92,
+    "end": 3.6
+   }
+  ],
+  "gen": "bl2C0HilhvZxaUlWNLvr"
+ }
+}

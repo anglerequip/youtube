@@ -1,0 +1,355 @@
+{
+ "lines": [
+  {
+   "i": 1,
+   "who": "theo",
+   "text": "I can feel the bottom. It feels like... soup.",
+   "wav": "l01_theo.wav",
+   "dur": 4.49,
+   "start": 0.05,
+   "words": [
+    {
+     "w": "I",
+     "s": 0.04,
+     "e": 0.12
+    },
+    {
+     "w": "can",
+     "s": 0.2,
+     "e": 0.36
+    },
+    {
+     "w": "feel",
+     "s": 0.6,
+     "e": 0.84
+    },
+    {
+     "w": "the",
+     "s": 0.92,
+     "e": 1.0
+    },
+    {
+     "w": "bottom.",
+     "s": 1.08,
+     "e": 1.96
+    },
+    {
+     "w": "It",
+     "s": 2.28,
+     "e": 2.44
+    },
+    {
+     "w": "feels",
+     "s": 2.52,
+     "e": 2.84
+    },
+    {
+     "w": "like...",
+     "s": 2.92,
+     "e": 3.56
+    },
+    {
+     "w": "soup.",
+     "s": 3.92,
+     "e": 4.49
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "who": "nils",
+   "text": "That's mud.",
+   "wav": "l02_nils.wav",
+   "dur": 1.24,
+   "start": 4.84,
+   "words": [
+    {
+     "w": "That's",
+     "s": 0.03,
+     "e": 0.43
+    },
+    {
+     "w": "mud.",
+     "s": 0.59,
+     "e": 1.24
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "who": "nils",
+   "text": "Rock feels sharp and clicky. Gravel, grainy. Sand, smooth.",
+   "wav": "l03_nils.wav",
+   "dur": 5.52,
+   "start": 6.33,
+   "words": [
+    {
+     "w": "Rock",
+     "s": 0.09,
+     "e": 0.33
+    },
+    {
+     "w": "feels",
+     "s": 0.49,
+     "e": 0.81
+    },
+    {
+     "w": "sharp",
+     "s": 0.97,
+     "e": 1.29
+    },
+    {
+     "w": "and",
+     "s": 1.37,
+     "e": 1.45
+    },
+    {
+     "w": "clicky.",
+     "s": 1.53,
+     "e": 2.29
+    },
+    {
+     "w": "Gravel,",
+     "s": 2.53,
+     "e": 3.17
+    },
+    {
+     "w": "grainy.",
+     "s": 3.33,
+     "e": 3.97
+    },
+    {
+     "w": "Sand,",
+     "s": 4.2,
+     "e": 4.8
+    },
+    {
+     "w": "smooth.",
+     "s": 5.0,
+     "e": 5.52
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "who": "nils",
+   "text": "Mud feels like nothing at all.",
+   "wav": "l04_nils.wav",
+   "dur": 2.21,
+   "start": 12.1,
+   "words": [
+    {
+     "w": "Mud",
+     "s": 0.15,
+     "e": 0.39
+    },
+    {
+     "w": "feels",
+     "s": 0.47,
+     "e": 0.79
+    },
+    {
+     "w": "like",
+     "s": 0.91,
+     "e": 1.03
+    },
+    {
+     "w": "nothing",
+     "s": 1.19,
+     "e": 1.43
+    },
+    {
+     "w": "at",
+     "s": 1.51,
+     "e": 1.59
+    },
+    {
+     "w": "all.",
+     "s": 1.67,
+     "e": 2.21
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "who": "theo",
+   "text": "So soup is... nothing?",
+   "wav": "l05_theo.wav",
+   "dur": 2.5,
+   "start": 14.56,
+   "words": [
+    {
+     "w": "So",
+     "s": 0.07,
+     "e": 0.31
+    },
+    {
+     "w": "soup",
+     "s": 0.63,
+     "e": 0.95
+    },
+    {
+     "w": "is...",
+     "s": 1.03,
+     "e": 1.71
+    },
+    {
+     "w": "nothing?",
+     "s": 1.99,
+     "e": 2.5
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "who": "nils",
+   "text": "AnglerMind says: smallmouth hold on rock, gravel and current. Feel for the click.",
+   "wav": "l06_nils.wav",
+   "dur": 5.8,
+   "start": 17.36,
+   "words": [
+    {
+     "w": "AnglerMind",
+     "s": 0.0,
+     "e": 0.71
+    },
+    {
+     "w": "says:",
+     "s": 0.91,
+     "e": 1.35
+    },
+    {
+     "w": "smallmouth",
+     "s": 1.59,
+     "e": 2.15
+    },
+    {
+     "w": "hold",
+     "s": 2.23,
+     "e": 2.39
+    },
+    {
+     "w": "on",
+     "s": 2.47,
+     "e": 2.63
+    },
+    {
+     "w": "rock,",
+     "s": 2.71,
+     "e": 3.27
+    },
+    {
+     "w": "gravel",
+     "s": 3.35,
+     "e": 3.75
+    },
+    {
+     "w": "and",
+     "s": 3.83,
+     "e": 3.91
+    },
+    {
+     "w": "current.",
+     "s": 3.99,
+     "e": 4.78
+    },
+    {
+     "w": "Feel",
+     "s": 4.9,
+     "e": 5.02
+    },
+    {
+     "w": "for",
+     "s": 5.1,
+     "e": 5.26
+    },
+    {
+     "w": "the",
+     "s": 5.3,
+     "e": 5.34
+    },
+    {
+     "w": "click.",
+     "s": 5.42,
+     "e": 5.8
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "who": "theo",
+   "text": "Smooth... grainy... CLICK!",
+   "wav": "l07_theo.wav",
+   "dur": 2.95,
+   "start": 23.51,
+   "words": [
+    {
+     "w": "Smooth...",
+     "s": 0.83,
+     "e": 1.32
+    },
+    {
+     "w": "grainy...",
+     "s": 1.4,
+     "e": 2.44
+    },
+    {
+     "w": "CLICK!",
+     "s": 2.64,
+     "e": 2.95
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "who": "theo",
+   "text": "BASS!",
+   "wav": "l08_theo.wav",
+   "dur": 1.02,
+   "start": 27.26,
+   "words": [
+    {
+     "w": "BASS!",
+     "s": 0.0,
+     "e": 1.02
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "who": "nils",
+   "text": "Feel for the click. anglermind.com.",
+   "wav": "l09_nils.wav",
+   "dur": 3.14,
+   "start": 28.88,
+   "words": [
+    {
+     "w": "Feel",
+     "s": 0.14,
+     "e": 0.38
+    },
+    {
+     "w": "for",
+     "s": 0.46,
+     "e": 0.62
+    },
+    {
+     "w": "the",
+     "s": 0.7,
+     "e": 0.78
+    },
+    {
+     "w": "click.",
+     "s": 1.02,
+     "e": 1.52
+    },
+    {
+     "w": "anglermind.com.",
+     "s": 1.65,
+     "e": 3.14
+    }
+   ]
+  }
+ ],
+ "total": 32.82
+}

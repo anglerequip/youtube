@@ -42,8 +42,9 @@ def _fin(name, pts, mat, thick=0.004):
     return o
 
 
-def make_fish(name, L, kind, ink):
-    """kind: 'pike' | 'perch' | 'grayling'. Returns (group empty, tail-wrist radius)."""
+def make_fish(name, L, kind, ink, pal=None):
+    """kind: 'pike' | 'perch' | 'grayling' (body shape). pal = (back, belly, bar, fin, n_bars) recolours it for another
+    species of the same build (muskie on the pike body, smallmouth on the perch body...). Returns (group, tail-wrist radius)."""
     T = lambda n, h: dk.toon(f'{name}_{n}', kit.hexc(h), thr=-0.2)
     if kind == 'pike':
         depth, width = 0.19 * L, 0.1 * L
@@ -54,6 +55,8 @@ def make_fish(name, L, kind, ink):
     else:
         depth, width = 0.22 * L, 0.11 * L
         mats = (T('back', '#7c8794'), T('belly', '#e3e6ea'), T('bar', '#7c8794')); fin = T('fin', '#8a4f8f'); bars = 0
+    if pal:
+        mats = (T('back', pal[0]), T('belly', pal[1]), T('bar', pal[2])); fin = T('fin', pal[3]); bars = pal[4]
     g = empty(f'{name}_g')
     parts = [_fish_mesh(f'{name}_body', L, depth, width, mats, bars)]
     # tail fin below z = 0.05 L, a forked V

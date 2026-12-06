@@ -1,0 +1,84 @@
+{
+ "name": "laketrout",
+ "takes_dir": "takes",
+ "tail": 0.8,
+ "lines": [
+  {
+   "i": 1,
+   "who": "theo",
+   "take": "l01_a.mp3",
+   "prompt": "[proud] My first TROUT through the ice!",
+   "text": "My first TROUT through the ice!",
+   "at": 0.05
+  },
+  {
+   "i": 2,
+   "who": "nils",
+   "take": "l02_a.mp3",
+   "prompt": "[deadpan] That's a lake trout. It's not a trout.",
+   "text": "That's a lake trout. It's not a trout.",
+   "gap": 0.3,
+   "max_pause": 0.3
+  },
+  {
+   "i": 3,
+   "who": "theo",
+   "take": "l03_a.mp3",
+   "prompt": "[offended] It says TROUT in the name!",
+   "text": "It says TROUT in the name!",
+   "gap": 0.2
+  },
+  {
+   "i": 4,
+   "who": "nils",
+   "take": "l04_a.mp3",
+   "prompt": "[deadpan] It's a char. A close relative of the Arctic char.",
+   "text": "It's a char. A close relative of the Arctic char.",
+   "gap": 0.25,
+   "max_pause": 0.3
+  },
+  {
+   "i": 5,
+   "who": "theo",
+   "take": "l05_a.mp3",
+   "prompt": "[gasps] What ELSE have they lied about?",
+   "text": "What ELSE have they lied about?",
+   "gap": 0.25
+  },
+  {
+   "i": 6,
+   "who": "nils",
+   "take": "l06_a.mp3",
+   "prompt": "[deadpan] Under the ice it chases. From the bottom to within a few metres of the ice.",
+   "text": "Under the ice it chases. From the bottom to within a few metres of the ice.",
+   "gap": 0.3,
+   "max_pause": 0.3
+  },
+  {
+   "i": 7,
+   "who": "nils",
+   "take": "l07_a.mp3",
+   "prompt": "[deadpan] AnglerMind says: jig where you see them on the sonar. Keep it moving.",
+   "text": "AnglerMind says: jig where you see them on the sonar. Keep it moving.",
+   "gap": 0.3,
+   "max_pause": 0.3
+  },
+  {
+   "i": 8,
+   "who": "theo",
+   "take": "l08_a.mp3",
+   "prompt": "[suspicious whisper] Nils... are YOU a trout?",
+   "text": "Nils... are YOU a trout?",
+   "gap": 0.5
+  },
+  {
+   "i": 9,
+   "who": "nils",
+   "take": "l09_a.mp3",
+   "prompt": "[deadpan] Keep it moving. anglermind.com.",
+   "text": "Keep it moving. anglermind.com.",
+   "gap": 0.6,
+   "max_pause": 0.3
+  }
+ ]
+}

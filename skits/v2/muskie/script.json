@@ -1,0 +1,83 @@
+{
+ "name": "muskie",
+ "takes_dir": "takes",
+ "tail": 0.8,
+ "lines": [
+  {
+   "i": 1,
+   "who": "theo",
+   "take": "l01_a.mp3",
+   "prompt": "[excited, counting] Cast number nine thousand, nine hundred and ninety-nine!",
+   "text": "Cast number nine thousand, nine hundred and ninety-nine!",
+   "at": 0.05
+  },
+  {
+   "i": 2,
+   "who": "nils",
+   "take": "l02_a.mp3",
+   "prompt": "[deadpan] They call muskie the fish of ten thousand casts.",
+   "text": "They call muskie the fish of ten thousand casts.",
+   "gap": 0.3,
+   "max_pause": 0.3
+  },
+  {
+   "i": 3,
+   "who": "theo",
+   "take": "l03_a.mp3",
+   "prompt": "[gasps, thrilled] So ONE more!",
+   "text": "So ONE more!",
+   "gap": 0.2
+  },
+  {
+   "i": 4,
+   "who": "nils",
+   "take": "l04_a.mp3",
+   "prompt": "[deadpan] And they follow lures to the boat far more often than they strike.",
+   "text": "And they follow lures to the boat far more often than they strike.",
+   "gap": 0.25,
+   "max_pause": 0.3
+  },
+  {
+   "i": 5,
+   "who": "theo",
+   "take": "l05_a.mp3",
+   "prompt": "[confused] Then what do I do?",
+   "text": "Then what do I do?",
+   "gap": 0.25
+  },
+  {
+   "i": 6,
+   "who": "nils",
+   "take": "l06_a.mp3",
+   "prompt": "[deadpan] AnglerMind says: a figure-eight at the boat. Every cast.",
+   "text": "AnglerMind says: a figure-eight at the boat. Every cast.",
+   "gap": 0.3,
+   "max_pause": 0.3
+  },
+  {
+   "i": 7,
+   "who": "theo",
+   "take": "l07_a.mp3",
+   "prompt": "[determined] Figure-eight. Got it.",
+   "text": "Figure-eight. Got it.",
+   "gap": 0.3
+  },
+  {
+   "i": 8,
+   "who": "theo",
+   "take": "l08_a.mp3",
+   "prompt": "[screaming] It FOLLOWED me!",
+   "text": "It FOLLOWED me!",
+   "gap": 1.8
+  },
+  {
+   "i": 9,
+   "who": "nils",
+   "take": "l09_a.mp3",
+   "prompt": "[deadpan] Every cast, Theo. anglermind.com.",
+   "text": "Every cast, Theo. anglermind.com.",
+   "gap": 0.8,
+   "max_pause": 0.3
+  }
+ ]
+}

@@ -1,0 +1,375 @@
+{
+ "lines": [
+  {
+   "i": 1,
+   "who": "theo",
+   "text": "Goodbye, little salmon. You spawned... now you die.",
+   "wav": "l01_theo.wav",
+   "dur": 4.9,
+   "start": 0.05,
+   "words": [
+    {
+     "w": "Goodbye,",
+     "s": 0.54,
+     "e": 1.18
+    },
+    {
+     "w": "little",
+     "s": 1.26,
+     "e": 1.42
+    },
+    {
+     "w": "salmon.",
+     "s": 1.58,
+     "e": 2.33
+    },
+    {
+     "w": "You",
+     "s": 2.65,
+     "e": 2.81
+    },
+    {
+     "w": "spawned...",
+     "s": 2.89,
+     "e": 3.8
+    },
+    {
+     "w": "now",
+     "s": 3.88,
+     "e": 4.12
+    },
+    {
+     "w": "you",
+     "s": 4.2,
+     "e": 4.36
+    },
+    {
+     "w": "die.",
+     "s": 4.44,
+     "e": 4.9
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "who": "nils",
+   "text": "That's a steelhead.",
+   "wav": "l02_nils.wav",
+   "dur": 1.44,
+   "start": 5.25,
+   "words": [
+    {
+     "w": "That's",
+     "s": 0.11,
+     "e": 0.31
+    },
+    {
+     "w": "a",
+     "s": 0.35,
+     "e": 0.43
+    },
+    {
+     "w": "steelhead.",
+     "s": 0.51,
+     "e": 1.44
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "who": "nils",
+   "text": "Unlike most Pacific salmon, it does not have to die after spawning.",
+   "wav": "l03_nils.wav",
+   "dur": 4.42,
+   "start": 6.94,
+   "words": [
+    {
+     "w": "Unlike",
+     "s": 0.0,
+     "e": 0.4
+    },
+    {
+     "w": "most",
+     "s": 0.48,
+     "e": 0.72
+    },
+    {
+     "w": "Pacific",
+     "s": 0.8,
+     "e": 1.2
+    },
+    {
+     "w": "salmon,",
+     "s": 1.28,
+     "e": 1.96
+    },
+    {
+     "w": "it",
+     "s": 2.16,
+     "e": 2.32
+    },
+    {
+     "w": "does",
+     "s": 2.44,
+     "e": 2.56
+    },
+    {
+     "w": "not",
+     "s": 2.64,
+     "e": 2.88
+    },
+    {
+     "w": "have",
+     "s": 2.96,
+     "e": 3.12
+    },
+    {
+     "w": "to",
+     "s": 3.2,
+     "e": 3.28
+    },
+    {
+     "w": "die",
+     "s": 3.4,
+     "e": 3.52
+    },
+    {
+     "w": "after",
+     "s": 3.6,
+     "e": 3.84
+    },
+    {
+     "w": "spawning.",
+     "s": 3.92,
+     "e": 4.42
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "who": "theo",
+   "text": "He's... not dying?",
+   "wav": "l04_theo.wav",
+   "dur": 2.12,
+   "start": 11.61,
+   "words": [
+    {
+     "w": "He's...",
+     "s": 0.17,
+     "e": 0.78
+    },
+    {
+     "w": "not",
+     "s": 1.1,
+     "e": 1.42
+    },
+    {
+     "w": "dying?",
+     "s": 1.5,
+     "e": 2.12
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "who": "nils",
+   "text": "Some go back to the sea, and come back to spawn again.",
+   "wav": "l05_nils.wav",
+   "dur": 3.55,
+   "start": 13.98,
+   "words": [
+    {
+     "w": "Some",
+     "s": 0.05,
+     "e": 0.29
+    },
+    {
+     "w": "go",
+     "s": 0.37,
+     "e": 0.53
+    },
+    {
+     "w": "back",
+     "s": 0.65,
+     "e": 0.77
+    },
+    {
+     "w": "to",
+     "s": 0.81,
+     "e": 0.85
+    },
+    {
+     "w": "the",
+     "s": 0.93,
+     "e": 1.01
+    },
+    {
+     "w": "sea,",
+     "s": 1.09,
+     "e": 1.65
+    },
+    {
+     "w": "and",
+     "s": 1.89,
+     "e": 2.05
+    },
+    {
+     "w": "come",
+     "s": 2.13,
+     "e": 2.29
+    },
+    {
+     "w": "back",
+     "s": 2.37,
+     "e": 2.53
+    },
+    {
+     "w": "to",
+     "s": 2.57,
+     "e": 2.61
+    },
+    {
+     "w": "spawn",
+     "s": 2.69,
+     "e": 3.01
+    },
+    {
+     "w": "again.",
+     "s": 3.09,
+     "e": 3.55
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "who": "theo",
+   "text": "A SEQUEL!",
+   "wav": "l06_theo.wav",
+   "dur": 1.75,
+   "start": 17.83,
+   "words": [
+    {
+     "w": "A",
+     "s": 0.64,
+     "e": 0.72
+    },
+    {
+     "w": "SEQUEL!",
+     "s": 0.96,
+     "e": 1.75
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "who": "nils",
+   "text": "AnglerMind says: walking-pace water. Near the bottom.",
+   "wav": "l07_nils.wav",
+   "dur": 4.03,
+   "start": 19.88,
+   "words": [
+    {
+     "w": "AnglerMind",
+     "s": 0.04,
+     "e": 0.68
+    },
+    {
+     "w": "says:",
+     "s": 0.76,
+     "e": 1.44
+    },
+    {
+     "w": "walking-pace",
+     "s": 1.72,
+     "e": 2.44
+    },
+    {
+     "w": "water.",
+     "s": 2.52,
+     "e": 2.92
+    },
+    {
+     "w": "Near",
+     "s": 3.31,
+     "e": 3.47
+    },
+    {
+     "w": "the",
+     "s": 3.51,
+     "e": 3.55
+    },
+    {
+     "w": "bottom.",
+     "s": 3.63,
+     "e": 4.03
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "who": "theo",
+   "text": "See you next season, buddy.",
+   "wav": "l08_theo.wav",
+   "dur": 1.73,
+   "start": 24.31,
+   "words": [
+    {
+     "w": "See",
+     "s": 0.16,
+     "e": 0.24
+    },
+    {
+     "w": "you",
+     "s": 0.32,
+     "e": 0.4
+    },
+    {
+     "w": "next",
+     "s": 0.48,
+     "e": 0.72
+    },
+    {
+     "w": "season,",
+     "s": 0.8,
+     "e": 1.2
+    },
+    {
+     "w": "buddy.",
+     "s": 1.28,
+     "e": 1.73
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "who": "nils",
+   "text": "Release it gently. anglermind.com.",
+   "wav": "l09_nils.wav",
+   "dur": 3.24,
+   "start": 26.64,
+   "words": [
+    {
+     "w": "Release",
+     "s": 0.03,
+     "e": 0.43
+    },
+    {
+     "w": "it",
+     "s": 0.51,
+     "e": 0.67
+    },
+    {
+     "w": "gently.",
+     "s": 0.75,
+     "e": 1.65
+    },
+    {
+     "w": "anglermind.com.",
+     "s": 1.89,
+     "e": 3.24
+    }
+   ]
+  }
+ ],
+ "total": 30.68
+}

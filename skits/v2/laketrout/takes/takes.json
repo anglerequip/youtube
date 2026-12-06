@@ -1,0 +1,1136 @@
+{
+ "l01_a.mp3": {
+  "prompt": "[proud] My first TROUT through the ice!",
+  "dur": 2.64,
+  "words": [
+   {
+    "text": "[proud]",
+    "type": "word",
+    "start": 0,
+    "end": 0.128
+   },
+   {
+    "text": "My",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.4
+   },
+   {
+    "text": "first",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.8
+   },
+   {
+    "text": "TROUT",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.2
+   },
+   {
+    "text": "through",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.6
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.76
+   },
+   {
+    "text": "ice!",
+    "type": "word",
+    "start": 1.92,
+    "end": 2.64
+   }
+  ],
+  "gen": "5Rj3uiskaE99c0ElZYSb"
+ },
+ "l01_b.mp3": {
+  "prompt": "[proud] My first TROUT through the ice!",
+  "dur": 2.64,
+  "words": [
+   {
+    "text": "[proud]",
+    "type": "word",
+    "start": 0,
+    "end": 0.128
+   },
+   {
+    "text": "My",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.4
+   },
+   {
+    "text": "first",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.8
+   },
+   {
+    "text": "TROUT",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.28
+   },
+   {
+    "text": "through",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.6
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.76
+   },
+   {
+    "text": "ice!",
+    "type": "word",
+    "start": 1.92,
+    "end": 2.64
+   }
+  ],
+  "gen": "EPHAFecsVSsLitVKWWY6"
+ },
+ "l02_a.mp3": {
+  "prompt": "[deadpan] That's a lake trout. It's not a trout.",
+  "dur": 3.04,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.133
+   },
+   {
+    "text": "That's",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.36
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.48
+   },
+   {
+    "text": "lake",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.8
+   },
+   {
+    "text": "trout.",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.52
+   },
+   {
+    "text": "It's",
+    "type": "word",
+    "start": 1.76,
+    "end": 2
+   },
+   {
+    "text": "not",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.24
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 2.28,
+    "end": 2.32
+   },
+   {
+    "text": "trout.",
+    "type": "word",
+    "start": 2.4,
+    "end": 3.12
+   }
+  ],
+  "gen": "jayYPJ8ozIRHTNABmaAR"
+ },
+ "l02_b.mp3": {
+  "prompt": "[deadpan] That's a lake trout. It's not a trout.",
+  "dur": 3.04,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.2
+   },
+   {
+    "text": "That's",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.48
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 0.52,
+    "end": 0.56
+   },
+   {
+    "text": "lake",
+    "type": "word",
+    "start": 0.72,
+    "end": 0.96
+   },
+   {
+    "text": "trout.",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.68
+   },
+   {
+    "text": "It's",
+    "type": "word",
+    "start": 1.92,
+    "end": 2.08
+   },
+   {
+    "text": "not",
+    "type": "word",
+    "start": 2.16,
+    "end": 2.24
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 2.32,
+    "end": 2.4
+   },
+   {
+    "text": "trout.",
+    "type": "word",
+    "start": 2.48,
+    "end": 3.12
+   }
+  ],
+  "gen": "q3I0eoY1nzEQyP73z7la"
+ },
+ "l03_a.mp3": {
+  "prompt": "[offended] It says TROUT in the name!",
+  "dur": 2.4,
+  "words": [
+   {
+    "text": "[offended]",
+    "type": "word",
+    "start": 0,
+    "end": 0.171
+   },
+   {
+    "text": "It",
+    "type": "word",
+    "start": 0.206,
+    "end": 0.24
+   },
+   {
+    "text": "says",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.56
+   },
+   {
+    "text": "TROUT",
+    "type": "word",
+    "start": 0.72,
+    "end": 1.2
+   },
+   {
+    "text": "in",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.36
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.52
+   },
+   {
+    "text": "name!",
+    "type": "word",
+    "start": 1.6,
+    "end": 2.4
+   }
+  ],
+  "gen": "98yeHaUI0wm2jloYpbv0"
+ },
+ "l03_b.mp3": {
+  "prompt": "[offended] It says TROUT in the name!",
+  "dur": 2.32,
+  "words": [
+   {
+    "text": "[offended]",
+    "type": "word",
+    "start": 0,
+    "end": 0.2
+   },
+   {
+    "text": "It",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.28
+   },
+   {
+    "text": "says",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.56
+   },
+   {
+    "text": "TROUT",
+    "type": "word",
+    "start": 0.72,
+    "end": 1.2
+   },
+   {
+    "text": "in",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.36
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 1.4,
+    "end": 1.44
+   },
+   {
+    "text": "name!",
+    "type": "word",
+    "start": 1.6,
+    "end": 2.32
+   }
+  ],
+  "gen": "Epcz2MaS34qiFaoTXc2J"
+ },
+ "l04_a.mp3": {
+  "prompt": "[deadpan] It's a char. A close relative of the Arctic char.",
+  "dur": 3.76,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "It's",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.28
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.4
+   },
+   {
+    "text": "char.",
+    "type": "word",
+    "start": 0.48,
+    "end": 1.04
+   },
+   {
+    "text": "A",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.6
+   },
+   {
+    "text": "close",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.92
+   },
+   {
+    "text": "relative",
+    "type": "word",
+    "start": 2,
+    "end": 2.4
+   },
+   {
+    "text": "of",
+    "type": "word",
+    "start": 2.48,
+    "end": 2.56
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 2.6,
+    "end": 2.64
+   },
+   {
+    "text": "Arctic",
+    "type": "word",
+    "start": 2.72,
+    "end": 3.12
+   },
+   {
+    "text": "char.",
+    "type": "word",
+    "start": 3.2,
+    "end": 3.84
+   }
+  ],
+  "gen": "zGtmEbDuVwQuGV81txBO"
+ },
+ "l04_b.mp3": {
+  "prompt": "[deadpan] It's a char. A close relative of the Arctic char.",
+  "dur": 3.84,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "It's",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.28
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.4
+   },
+   {
+    "text": "char.",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.96
+   },
+   {
+    "text": "A",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.68
+   },
+   {
+    "text": "close",
+    "type": "word",
+    "start": 1.84,
+    "end": 2
+   },
+   {
+    "text": "relative",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.48
+   },
+   {
+    "text": "of",
+    "type": "word",
+    "start": 2.56,
+    "end": 2.64
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 2.72,
+    "end": 2.8
+   },
+   {
+    "text": "Arctic",
+    "type": "word",
+    "start": 2.84,
+    "end": 3.2
+   },
+   {
+    "text": "char.",
+    "type": "word",
+    "start": 3.28,
+    "end": 3.92
+   }
+  ],
+  "gen": "iShPtiFqKxtlJ7uqyI23"
+ },
+ "l05_a.mp3": {
+  "prompt": "[gasps] What ELSE have they lied about?",
+  "dur": 2.88,
+  "words": [
+   {
+    "text": "[gasps]",
+    "type": "word",
+    "start": 0,
+    "end": 0.72
+   },
+   {
+    "text": "What",
+    "type": "word",
+    "start": 0.8,
+    "end": 0.88
+   },
+   {
+    "text": "ELSE",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.28
+   },
+   {
+    "text": "have",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.44
+   },
+   {
+    "text": "they",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.68
+   },
+   {
+    "text": "lied",
+    "type": "word",
+    "start": 1.76,
+    "end": 2
+   },
+   {
+    "text": "about?",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.88
+   }
+  ],
+  "gen": "VDpXZLuTLydhWgu8Rw9u"
+ },
+ "l05_b.mp3": {
+  "prompt": "[gasps] What ELSE have they lied about?",
+  "dur": 2.72,
+  "words": [
+   {
+    "text": "[gasps]",
+    "type": "word",
+    "start": 0,
+    "end": 0.72
+   },
+   {
+    "text": "What",
+    "type": "word",
+    "start": 0.84,
+    "end": 0.96
+   },
+   {
+    "text": "ELSE",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.36
+   },
+   {
+    "text": "have",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.52
+   },
+   {
+    "text": "they",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.68
+   },
+   {
+    "text": "lied",
+    "type": "word",
+    "start": 1.76,
+    "end": 2
+   },
+   {
+    "text": "about?",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.8
+   }
+  ],
+  "gen": "fUOvUKUCQpnfN8NP1DiX"
+ },
+ "l06_a.mp3": {
+  "prompt": "[deadpan] Under the ice it chases. From the bottom to within a few metres of the ice.",
+  "dur": 5.52,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.2
+   },
+   {
+    "text": "Under",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.48
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.64
+   },
+   {
+    "text": "ice",
+    "type": "word",
+    "start": 0.8,
+    "end": 1.12
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.28
+   },
+   {
+    "text": "chases.",
+    "type": "word",
+    "start": 1.36,
+    "end": 2.28
+   },
+   {
+    "text": "From",
+    "type": "word",
+    "start": 2.56,
+    "end": 2.72
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 2.8,
+    "end": 2.88
+   },
+   {
+    "text": "bottom",
+    "type": "word",
+    "start": 3.12,
+    "end": 3.36
+   },
+   {
+    "text": "to",
+    "type": "word",
+    "start": 3.44,
+    "end": 3.52
+   },
+   {
+    "text": "within",
+    "type": "word",
+    "start": 3.64,
+    "end": 3.76
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 3.84,
+    "end": 3.92
+   },
+   {
+    "text": "few",
+    "type": "word",
+    "start": 4,
+    "end": 4.16
+   },
+   {
+    "text": "metres",
+    "type": "word",
+    "start": 4.32,
+    "end": 4.64
+   },
+   {
+    "text": "of",
+    "type": "word",
+    "start": 4.72,
+    "end": 4.8
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 4.84,
+    "end": 4.88
+   },
+   {
+    "text": "ice.",
+    "type": "word",
+    "start": 4.96,
+    "end": 5.6
+   }
+  ],
+  "gen": "hW5L5CPYSN8dvCfOF48x"
+ },
+ "l06_b.mp3": {
+  "prompt": "[deadpan] Under the ice it chases. From the bottom to within a few metres of the ice.",
+  "dur": 5.28,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.133
+   },
+   {
+    "text": "Under",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.4
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.56
+   },
+   {
+    "text": "ice",
+    "type": "word",
+    "start": 0.72,
+    "end": 1.04
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.2
+   },
+   {
+    "text": "chases.",
+    "type": "word",
+    "start": 1.28,
+    "end": 2.12
+   },
+   {
+    "text": "From",
+    "type": "word",
+    "start": 2.4,
+    "end": 2.56
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 2.64,
+    "end": 2.72
+   },
+   {
+    "text": "bottom",
+    "type": "word",
+    "start": 2.96,
+    "end": 3.2
+   },
+   {
+    "text": "to",
+    "type": "word",
+    "start": 3.28,
+    "end": 3.36
+   },
+   {
+    "text": "within",
+    "type": "word",
+    "start": 3.48,
+    "end": 3.6
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 3.76,
+    "end": 3.8
+   },
+   {
+    "text": "few",
+    "type": "word",
+    "start": 3.84,
+    "end": 4
+   },
+   {
+    "text": "metres",
+    "type": "word",
+    "start": 4.08,
+    "end": 4.4
+   },
+   {
+    "text": "of",
+    "type": "word",
+    "start": 4.48,
+    "end": 4.56
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 4.6,
+    "end": 4.64
+   },
+   {
+    "text": "ice.",
+    "type": "word",
+    "start": 4.72,
+    "end": 5.28
+   }
+  ],
+  "gen": "tlR6Vxi8r1we0ldZOJSE"
+ },
+ "l07_a.mp3": {
+  "prompt": "[deadpan] AnglerMind says: jig where you see them on the sonar. Keep it moving.",
+  "dur": 4.8,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.133
+   },
+   {
+    "text": "AnglerMind",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.72
+   },
+   {
+    "text": "says:",
+    "type": "word",
+    "start": 0.8,
+    "end": 1.48
+   },
+   {
+    "text": "jig",
+    "type": "word",
+    "start": 1.76,
+    "end": 2
+   },
+   {
+    "text": "where",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.16
+   },
+   {
+    "text": "you",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.4
+   },
+   {
+    "text": "see",
+    "type": "word",
+    "start": 2.48,
+    "end": 2.56
+   },
+   {
+    "text": "them",
+    "type": "word",
+    "start": 2.64,
+    "end": 2.72
+   },
+   {
+    "text": "on",
+    "type": "word",
+    "start": 2.76,
+    "end": 2.8
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 2.88,
+    "end": 2.96
+   },
+   {
+    "text": "sonar.",
+    "type": "word",
+    "start": 3.12,
+    "end": 3.72
+   },
+   {
+    "text": "Keep",
+    "type": "word",
+    "start": 3.92,
+    "end": 4.08
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 4.16,
+    "end": 4.24
+   },
+   {
+    "text": "moving.",
+    "type": "word",
+    "start": 4.44,
+    "end": 4.88
+   }
+  ],
+  "gen": "DCsfMHJL4YLPLGAlR0ZY"
+ },
+ "l07_b.mp3": {
+  "prompt": "[deadpan] AnglerMind says: jig where you see them on the sonar. Keep it moving.",
+  "dur": 4.8,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "AnglerMind",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.72
+   },
+   {
+    "text": "says:",
+    "type": "word",
+    "start": 0.8,
+    "end": 1.48
+   },
+   {
+    "text": "jig",
+    "type": "word",
+    "start": 1.76,
+    "end": 2
+   },
+   {
+    "text": "where",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.16
+   },
+   {
+    "text": "you",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.32
+   },
+   {
+    "text": "see",
+    "type": "word",
+    "start": 2.4,
+    "end": 2.48
+   },
+   {
+    "text": "them",
+    "type": "word",
+    "start": 2.56,
+    "end": 2.64
+   },
+   {
+    "text": "on",
+    "type": "word",
+    "start": 2.72,
+    "end": 2.8
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 2.88,
+    "end": 2.96
+   },
+   {
+    "text": "sonar.",
+    "type": "word",
+    "start": 3.12,
+    "end": 3.84
+   },
+   {
+    "text": "Keep",
+    "type": "word",
+    "start": 3.92,
+    "end": 4
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 4.08,
+    "end": 4.16
+   },
+   {
+    "text": "moving.",
+    "type": "word",
+    "start": 4.24,
+    "end": 4.88
+   }
+  ],
+  "gen": "AGjXPDgVEEuwOMewzs4W"
+ },
+ "l08_a.mp3": {
+  "prompt": "[suspicious whisper] Nils... are YOU a trout?",
+  "dur": 2.88,
+  "words": [
+   {
+    "text": "[suspicious",
+    "type": "word",
+    "start": 0,
+    "end": 0.126
+   },
+   {
+    "text": "whisper]",
+    "type": "word",
+    "start": 0.149,
+    "end": 0.217
+   },
+   {
+    "text": "Nils...",
+    "type": "word",
+    "start": 0.24,
+    "end": 1.28
+   },
+   {
+    "text": "are",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.6
+   },
+   {
+    "text": "YOU",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.84
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 1.92,
+    "end": 2
+   },
+   {
+    "text": "trout?",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.96
+   }
+  ],
+  "gen": "gvP3Bggl07aHTgmwjuyB"
+ },
+ "l08_b.mp3": {
+  "prompt": "[suspicious whisper] Nils... are YOU a trout?",
+  "dur": 3.04,
+  "words": [
+   {
+    "text": "[suspicious",
+    "type": "word",
+    "start": 0,
+    "end": 0.126
+   },
+   {
+    "text": "whisper]",
+    "type": "word",
+    "start": 0.149,
+    "end": 0.217
+   },
+   {
+    "text": "Nils...",
+    "type": "word",
+    "start": 0.24,
+    "end": 1.36
+   },
+   {
+    "text": "are",
+    "type": "word",
+    "start": 1.48,
+    "end": 1.6
+   },
+   {
+    "text": "YOU",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.76
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 1.84,
+    "end": 2
+   },
+   {
+    "text": "trout?",
+    "type": "word",
+    "start": 2.08,
+    "end": 3.04
+   }
+  ],
+  "gen": "QtD2CB9oQoZc4xFuXvyU"
+ },
+ "l09_a.mp3": {
+  "prompt": "[deadpan] Keep it moving. anglermind.com.",
+  "dur": 3.2,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "Keep",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.24
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.4
+   },
+   {
+    "text": "moving.",
+    "type": "word",
+    "start": 0.48,
+    "end": 1.28
+   },
+   {
+    "text": "anglermind.com.",
+    "type": "word",
+    "start": 1.6,
+    "end": 3.28
+   }
+  ],
+  "gen": "ieWd4SP6ttoUs3qaDjYr"
+ },
+ "l09_b.mp3": {
+  "prompt": "[deadpan] Keep it moving. anglermind.com.",
+  "dur": 3.28,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.133
+   },
+   {
+    "text": "Keep",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.32
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.48
+   },
+   {
+    "text": "moving.",
+    "type": "word",
+    "start": 0.56,
+    "end": 1.36
+   },
+   {
+    "text": "anglermind.com.",
+    "type": "word",
+    "start": 1.68,
+    "end": 3.36
+   }
+  ],
+  "gen": "PiuJyq1jacC9RHLHzbVG"
+ }
+}

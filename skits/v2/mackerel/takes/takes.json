@@ -1,0 +1,932 @@
+{
+ "l01_a.mp3": {
+  "prompt": "[panting] Why won't it STOP swimming?",
+  "dur": 3.44,
+  "words": [
+   {
+    "text": "[panting]",
+    "type": "word",
+    "start": 0,
+    "end": 0.533
+   },
+   {
+    "text": "Why",
+    "type": "word",
+    "start": 0.64,
+    "end": 1.6
+   },
+   {
+    "text": "won't",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.8
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 1.84,
+    "end": 2
+   },
+   {
+    "text": "STOP",
+    "type": "word",
+    "start": 2.16,
+    "end": 2.32
+   },
+   {
+    "text": "swimming?",
+    "type": "word",
+    "start": 2.48,
+    "end": 3.28
+   }
+  ],
+  "gen": "6c3Hx99lfnR636fq9D0a"
+ },
+ "l01_b.mp3": {
+  "prompt": "[panting] Why won't it STOP swimming?",
+  "dur": 3.04,
+  "words": [
+   {
+    "text": "[panting]",
+    "type": "word",
+    "start": 0,
+    "end": 0.533
+   },
+   {
+    "text": "Why",
+    "type": "word",
+    "start": 0.64,
+    "end": 1.12
+   },
+   {
+    "text": "won't",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.36
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.52
+   },
+   {
+    "text": "STOP",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.84
+   },
+   {
+    "text": "swimming?",
+    "type": "word",
+    "start": 2,
+    "end": 3.04
+   }
+  ],
+  "gen": "SYEkw0PxuMYoyeUiKXbd"
+ },
+ "l02_a.mp3": {
+  "prompt": "[deadpan] A mackerel has no swim bladder.",
+  "dur": 2.48,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.133
+   },
+   {
+    "text": "A",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.24
+   },
+   {
+    "text": "mackerel",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.8
+   },
+   {
+    "text": "has",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.2
+   },
+   {
+    "text": "no",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.44
+   },
+   {
+    "text": "swim",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.76
+   },
+   {
+    "text": "bladder.",
+    "type": "word",
+    "start": 1.84,
+    "end": 2.56
+   }
+  ],
+  "gen": "EFigLriiaF3GpxothyNw"
+ },
+ "l02_b.mp3": {
+  "prompt": "[deadpan] A mackerel has no swim bladder.",
+  "dur": 2.48,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.133
+   },
+   {
+    "text": "A",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.24
+   },
+   {
+    "text": "mackerel",
+    "type": "word",
+    "start": 0.28,
+    "end": 0.8
+   },
+   {
+    "text": "has",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.12
+   },
+   {
+    "text": "no",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.28
+   },
+   {
+    "text": "swim",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.68
+   },
+   {
+    "text": "bladder.",
+    "type": "word",
+    "start": 1.76,
+    "end": 2.48
+   }
+  ],
+  "gen": "uh3Iue3yX73anq0SmwWA"
+ },
+ "l03_a.mp3": {
+  "prompt": "[deadpan] It has to keep swimming.",
+  "dur": 2.0,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.2
+   },
+   {
+    "text": "It",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.32
+   },
+   {
+    "text": "has",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.64
+   },
+   {
+    "text": "to",
+    "type": "word",
+    "start": 0.72,
+    "end": 0.8
+   },
+   {
+    "text": "keep",
+    "type": "word",
+    "start": 0.92,
+    "end": 1.04
+   },
+   {
+    "text": "swimming.",
+    "type": "word",
+    "start": 1.12,
+    "end": 2
+   }
+  ],
+  "gen": "t5zpILF5b4uB8J05LDLf"
+ },
+ "l03_b.mp3": {
+  "prompt": "[deadpan] It has to keep swimming.",
+  "dur": 2.0,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.2
+   },
+   {
+    "text": "It",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.32
+   },
+   {
+    "text": "has",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.64
+   },
+   {
+    "text": "to",
+    "type": "word",
+    "start": 0.72,
+    "end": 0.8
+   },
+   {
+    "text": "keep",
+    "type": "word",
+    "start": 0.92,
+    "end": 1.04
+   },
+   {
+    "text": "swimming.",
+    "type": "word",
+    "start": 1.12,
+    "end": 2
+   }
+  ],
+  "gen": "e9O43VMHkZddXSumCCjV"
+ },
+ "l04_a.mp3": {
+  "prompt": "[moved, whispering] So it's... like me at a party.",
+  "dur": 3.04,
+  "words": [
+   {
+    "text": "[moved,",
+    "type": "word",
+    "start": 0,
+    "end": 0.24
+   },
+   {
+    "text": "whispering]",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.427
+   },
+   {
+    "text": "So",
+    "type": "word",
+    "start": 0.453,
+    "end": 0.48
+   },
+   {
+    "text": "it's...",
+    "type": "word",
+    "start": 0.56,
+    "end": 1.2
+   },
+   {
+    "text": "like",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.68
+   },
+   {
+    "text": "me",
+    "type": "word",
+    "start": 1.76,
+    "end": 1.92
+   },
+   {
+    "text": "at",
+    "type": "word",
+    "start": 1.96,
+    "end": 2
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.16
+   },
+   {
+    "text": "party.",
+    "type": "word",
+    "start": 2.24,
+    "end": 3.04
+   }
+  ],
+  "gen": "eY9N031pcLEUBYXGokjz"
+ },
+ "l04_b.mp3": {
+  "prompt": "[moved, whispering] So it's... like me at a party.",
+  "dur": 3.2,
+  "words": [
+   {
+    "text": "[moved,",
+    "type": "word",
+    "start": 0,
+    "end": 0.187
+   },
+   {
+    "text": "whispering]",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.304
+   },
+   {
+    "text": "So",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.48
+   },
+   {
+    "text": "it's...",
+    "type": "word",
+    "start": 0.56,
+    "end": 1.36
+   },
+   {
+    "text": "like",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.76
+   },
+   {
+    "text": "me",
+    "type": "word",
+    "start": 1.84,
+    "end": 2
+   },
+   {
+    "text": "at",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.16
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.32
+   },
+   {
+    "text": "party.",
+    "type": "word",
+    "start": 2.56,
+    "end": 3.2
+   }
+  ],
+  "gen": "vKqoH7UdDwT0cWXnhuSl"
+ },
+ "l05_a.mp3": {
+  "prompt": "[deadpan] And it will follow your lure right to your feet.",
+  "dur": 3.52,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.133
+   },
+   {
+    "text": "And",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.24
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.4
+   },
+   {
+    "text": "will",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.64
+   },
+   {
+    "text": "follow",
+    "type": "word",
+    "start": 0.72,
+    "end": 1.04
+   },
+   {
+    "text": "your",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.28
+   },
+   {
+    "text": "lure",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.76
+   },
+   {
+    "text": "right",
+    "type": "word",
+    "start": 2,
+    "end": 2.32
+   },
+   {
+    "text": "to",
+    "type": "word",
+    "start": 2.4,
+    "end": 2.48
+   },
+   {
+    "text": "your",
+    "type": "word",
+    "start": 2.56,
+    "end": 2.8
+   },
+   {
+    "text": "feet.",
+    "type": "word",
+    "start": 2.84,
+    "end": 3.36
+   }
+  ],
+  "gen": "uV6Lh6SdRdoH7cYywQwR"
+ },
+ "l05_b.mp3": {
+  "prompt": "[deadpan] And it will follow your lure right to your feet.",
+  "dur": 3.28,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "And",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.24
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.4
+   },
+   {
+    "text": "will",
+    "type": "word",
+    "start": 0.52,
+    "end": 0.64
+   },
+   {
+    "text": "follow",
+    "type": "word",
+    "start": 0.8,
+    "end": 0.96
+   },
+   {
+    "text": "your",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.2
+   },
+   {
+    "text": "lure",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.76
+   },
+   {
+    "text": "right",
+    "type": "word",
+    "start": 1.92,
+    "end": 2.16
+   },
+   {
+    "text": "to",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.32
+   },
+   {
+    "text": "your",
+    "type": "word",
+    "start": 2.44,
+    "end": 2.56
+   },
+   {
+    "text": "feet.",
+    "type": "word",
+    "start": 2.64,
+    "end": 3.28
+   }
+  ],
+  "gen": "cmcAntX6mXVrDXiI2ktb"
+ },
+ "l06_a.mp3": {
+  "prompt": "[deadpan] AnglerMind says: keep winding until the lure is out of the water.",
+  "dur": 4.48,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.133
+   },
+   {
+    "text": "AnglerMind",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.72
+   },
+   {
+    "text": "says:",
+    "type": "word",
+    "start": 0.8,
+    "end": 1.44
+   },
+   {
+    "text": "keep",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.92
+   },
+   {
+    "text": "winding",
+    "type": "word",
+    "start": 2,
+    "end": 2.48
+   },
+   {
+    "text": "until",
+    "type": "word",
+    "start": 2.64,
+    "end": 2.8
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 2.84,
+    "end": 2.88
+   },
+   {
+    "text": "lure",
+    "type": "word",
+    "start": 2.96,
+    "end": 3.2
+   },
+   {
+    "text": "is",
+    "type": "word",
+    "start": 3.28,
+    "end": 3.44
+   },
+   {
+    "text": "out",
+    "type": "word",
+    "start": 3.52,
+    "end": 3.6
+   },
+   {
+    "text": "of",
+    "type": "word",
+    "start": 3.64,
+    "end": 3.68
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 3.76,
+    "end": 3.8
+   },
+   {
+    "text": "water.",
+    "type": "word",
+    "start": 3.84,
+    "end": 4.56
+   }
+  ],
+  "gen": "lKmmx35nEMHex7hqOXvC"
+ },
+ "l06_b.mp3": {
+  "prompt": "[deadpan] AnglerMind says: keep winding until the lure is out of the water.",
+  "dur": 4.72,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.133
+   },
+   {
+    "text": "AnglerMind",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.8
+   },
+   {
+    "text": "says:",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.52
+   },
+   {
+    "text": "keep",
+    "type": "word",
+    "start": 1.76,
+    "end": 2
+   },
+   {
+    "text": "winding",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.56
+   },
+   {
+    "text": "until",
+    "type": "word",
+    "start": 2.72,
+    "end": 2.88
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 2.92,
+    "end": 2.96
+   },
+   {
+    "text": "lure",
+    "type": "word",
+    "start": 3.04,
+    "end": 3.28
+   },
+   {
+    "text": "is",
+    "type": "word",
+    "start": 3.36,
+    "end": 3.52
+   },
+   {
+    "text": "out",
+    "type": "word",
+    "start": 3.6,
+    "end": 3.76
+   },
+   {
+    "text": "of",
+    "type": "word",
+    "start": 3.8,
+    "end": 3.84
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 3.88,
+    "end": 3.92
+   },
+   {
+    "text": "water.",
+    "type": "word",
+    "start": 4,
+    "end": 4.72
+   }
+  ],
+  "gen": "ciW43RBK0itaDdHezT7k"
+ },
+ "l07_a.mp3": {
+  "prompt": "[fast, frantic] Winding! Winding! WINDING!",
+  "dur": 2.32,
+  "words": [
+   {
+    "text": "[fast,",
+    "type": "word",
+    "start": 0,
+    "end": 0.036
+   },
+   {
+    "text": "frantic]",
+    "type": "word",
+    "start": 0.044,
+    "end": 0.071
+   },
+   {
+    "text": "Winding!",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.6
+   },
+   {
+    "text": "Winding!",
+    "type": "word",
+    "start": 0.72,
+    "end": 1.32
+   },
+   {
+    "text": "WINDING!",
+    "type": "word",
+    "start": 1.44,
+    "end": 2.32
+   }
+  ],
+  "gen": "xtVPFU0gdXEsGvBut8RE"
+ },
+ "l07_b.mp3": {
+  "prompt": "[fast, frantic] Winding! Winding! WINDING!",
+  "dur": 2.24,
+  "words": [
+   {
+    "text": "[fast,",
+    "type": "word",
+    "start": 0,
+    "end": 0.036
+   },
+   {
+    "text": "frantic]",
+    "type": "word",
+    "start": 0.044,
+    "end": 0.071
+   },
+   {
+    "text": "Winding!",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.6
+   },
+   {
+    "text": "Winding!",
+    "type": "word",
+    "start": 0.72,
+    "end": 1.32
+   },
+   {
+    "text": "WINDING!",
+    "type": "word",
+    "start": 1.44,
+    "end": 2.24
+   }
+  ],
+  "gen": "0Ba0PxcLlnwpRYnr5mf9"
+ },
+ "l08_a.mp3": {
+  "prompt": "[startled shriek] It's at my FEET!",
+  "dur": 2.0,
+  "words": [
+   {
+    "text": "[startled",
+    "type": "word",
+    "start": 0,
+    "end": 0.08
+   },
+   {
+    "text": "shriek]",
+    "type": "word",
+    "start": 0.107,
+    "end": 0.213
+   },
+   {
+    "text": "It's",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.72
+   },
+   {
+    "text": "at",
+    "type": "word",
+    "start": 0.8,
+    "end": 0.96
+   },
+   {
+    "text": "my",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.28
+   },
+   {
+    "text": "FEET!",
+    "type": "word",
+    "start": 1.36,
+    "end": 2
+   }
+  ],
+  "gen": "qZRMcMTu5b5vpJsXXQoC"
+ },
+ "l08_b.mp3": {
+  "prompt": "[startled shriek] It's at my FEET!",
+  "dur": 1.92,
+  "words": [
+   {
+    "text": "[startled",
+    "type": "word",
+    "start": 0,
+    "end": 0.137
+   },
+   {
+    "text": "shriek]",
+    "type": "word",
+    "start": 0.194,
+    "end": 0.423
+   },
+   {
+    "text": "It's",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.72
+   },
+   {
+    "text": "at",
+    "type": "word",
+    "start": 0.8,
+    "end": 0.88
+   },
+   {
+    "text": "my",
+    "type": "word",
+    "start": 1,
+    "end": 1.12
+   },
+   {
+    "text": "FEET!",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.92
+   }
+  ],
+  "gen": "UGoS3DXT67e15PC7p8YX"
+ },
+ "l09_a.mp3": {
+  "prompt": "[deadpan] Keep winding. anglermind.com.",
+  "dur": 3.44,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "Keep",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.32
+   },
+   {
+    "text": "winding.",
+    "type": "word",
+    "start": 0.4,
+    "end": 1.04
+   },
+   {
+    "text": "anglermind.com.",
+    "type": "word",
+    "start": 1.68,
+    "end": 3.28
+   }
+  ],
+  "gen": "hlyCrp8HupI9Ij1sMwMY"
+ },
+ "l09_b.mp3": {
+  "prompt": "[deadpan] Keep winding. anglermind.com.",
+  "dur": 3.52,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "Keep",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.32
+   },
+   {
+    "text": "winding.",
+    "type": "word",
+    "start": 0.4,
+    "end": 1.04
+   },
+   {
+    "text": "anglermind.com.",
+    "type": "word",
+    "start": 1.68,
+    "end": 3.6
+   }
+  ],
+  "gen": "xQ4obNU9V84AMoRl62ZC"
+ }
+}

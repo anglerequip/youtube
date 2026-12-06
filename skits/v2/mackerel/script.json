@@ -1,0 +1,84 @@
+{
+ "name": "mackerel",
+ "takes_dir": "takes",
+ "tail": 0.8,
+ "lines": [
+  {
+   "i": 1,
+   "who": "theo",
+   "take": "l01_a.mp3",
+   "prompt": "[panting] Why won't it STOP swimming?",
+   "text": "Why won't it STOP swimming?",
+   "at": 0.05
+  },
+  {
+   "i": 2,
+   "who": "nils",
+   "take": "l02_a.mp3",
+   "prompt": "[deadpan] A mackerel has no swim bladder.",
+   "text": "A mackerel has no swim bladder.",
+   "gap": 0.3,
+   "max_pause": 0.3
+  },
+  {
+   "i": 3,
+   "who": "nils",
+   "take": "l03_a.mp3",
+   "prompt": "[deadpan] It has to keep swimming.",
+   "text": "It has to keep swimming.",
+   "gap": 0.25,
+   "max_pause": 0.3
+  },
+  {
+   "i": 4,
+   "who": "theo",
+   "take": "l04_a.mp3",
+   "prompt": "[moved, whispering] So it's... like me at a party.",
+   "text": "So it's... like me at a party.",
+   "gap": 0.25
+  },
+  {
+   "i": 5,
+   "who": "nils",
+   "take": "l05_a.mp3",
+   "prompt": "[deadpan] And it will follow your lure right to your feet.",
+   "text": "And it will follow your lure right to your feet.",
+   "gap": 0.3,
+   "max_pause": 0.3
+  },
+  {
+   "i": 6,
+   "who": "nils",
+   "take": "l06_a.mp3",
+   "prompt": "[deadpan] AnglerMind says: keep winding until the lure is out of the water.",
+   "text": "AnglerMind says: keep winding until the lure is out of the water.",
+   "gap": 0.25,
+   "max_pause": 0.3
+  },
+  {
+   "i": 7,
+   "who": "theo",
+   "take": "l07_a.mp3",
+   "prompt": "[fast, frantic] Winding! Winding! WINDING!",
+   "text": "Winding! Winding! WINDING!",
+   "gap": 0.3
+  },
+  {
+   "i": 8,
+   "who": "theo",
+   "take": "l08_a.mp3",
+   "prompt": "[startled shriek] It's at my FEET!",
+   "text": "It's at my FEET!",
+   "gap": 1.6
+  },
+  {
+   "i": 9,
+   "who": "nils",
+   "take": "l09_a.mp3",
+   "prompt": "[deadpan] Keep winding. anglermind.com.",
+   "text": "Keep winding. anglermind.com.",
+   "gap": 0.6,
+   "max_pause": 0.3
+  }
+ ]
+}

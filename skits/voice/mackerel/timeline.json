@@ -1,0 +1,370 @@
+{
+ "lines": [
+  {
+   "i": 1,
+   "who": "theo",
+   "text": "Why won't it STOP swimming?",
+   "wav": "l01_theo.wav",
+   "dur": 3.16,
+   "start": 0.05,
+   "words": [
+    {
+     "w": "Why",
+     "s": 0.58,
+     "e": 1.54
+    },
+    {
+     "w": "won't",
+     "s": 1.62,
+     "e": 1.74
+    },
+    {
+     "w": "it",
+     "s": 1.78,
+     "e": 1.94
+    },
+    {
+     "w": "STOP",
+     "s": 2.1,
+     "e": 2.26
+    },
+    {
+     "w": "swimming?",
+     "s": 2.42,
+     "e": 3.16
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "who": "nils",
+   "text": "A mackerel has no swim bladder.",
+   "wav": "l02_nils.wav",
+   "dur": 2.29,
+   "start": 3.51,
+   "words": [
+    {
+     "w": "A",
+     "s": 0.05,
+     "e": 0.13
+    },
+    {
+     "w": "mackerel",
+     "s": 0.21,
+     "e": 0.69
+    },
+    {
+     "w": "has",
+     "s": 0.85,
+     "e": 1.09
+    },
+    {
+     "w": "no",
+     "s": 1.17,
+     "e": 1.33
+    },
+    {
+     "w": "swim",
+     "s": 1.41,
+     "e": 1.65
+    },
+    {
+     "w": "bladder.",
+     "s": 1.73,
+     "e": 2.29
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "who": "nils",
+   "text": "It has to keep swimming.",
+   "wav": "l03_nils.wav",
+   "dur": 1.81,
+   "start": 6.05,
+   "words": [
+    {
+     "w": "It",
+     "s": 0.15,
+     "e": 0.23
+    },
+    {
+     "w": "has",
+     "s": 0.31,
+     "e": 0.55
+    },
+    {
+     "w": "to",
+     "s": 0.63,
+     "e": 0.71
+    },
+    {
+     "w": "keep",
+     "s": 0.83,
+     "e": 0.95
+    },
+    {
+     "w": "swimming.",
+     "s": 1.03,
+     "e": 1.81
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "who": "theo",
+   "text": "So it's... like me at a party.",
+   "wav": "l04_theo.wav",
+   "dur": 2.69,
+   "start": 8.11,
+   "words": [
+    {
+     "w": "So",
+     "s": 0.303,
+     "e": 0.33
+    },
+    {
+     "w": "it's...",
+     "s": 0.41,
+     "e": 1.05
+    },
+    {
+     "w": "like",
+     "s": 1.29,
+     "e": 1.53
+    },
+    {
+     "w": "me",
+     "s": 1.61,
+     "e": 1.77
+    },
+    {
+     "w": "at",
+     "s": 1.81,
+     "e": 1.85
+    },
+    {
+     "w": "a",
+     "s": 1.93,
+     "e": 2.01
+    },
+    {
+     "w": "party.",
+     "s": 2.09,
+     "e": 2.69
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "who": "nils",
+   "text": "And it will follow your lure right to your feet.",
+   "wav": "l05_nils.wav",
+   "dur": 3.2,
+   "start": 11.1,
+   "words": [
+    {
+     "w": "And",
+     "s": 0.03,
+     "e": 0.11
+    },
+    {
+     "w": "it",
+     "s": 0.19,
+     "e": 0.27
+    },
+    {
+     "w": "will",
+     "s": 0.35,
+     "e": 0.51
+    },
+    {
+     "w": "follow",
+     "s": 0.59,
+     "e": 0.91
+    },
+    {
+     "w": "your",
+     "s": 0.99,
+     "e": 1.15
+    },
+    {
+     "w": "lure",
+     "s": 1.23,
+     "e": 1.63
+    },
+    {
+     "w": "right",
+     "s": 1.87,
+     "e": 2.19
+    },
+    {
+     "w": "to",
+     "s": 2.27,
+     "e": 2.35
+    },
+    {
+     "w": "your",
+     "s": 2.43,
+     "e": 2.67
+    },
+    {
+     "w": "feet.",
+     "s": 2.71,
+     "e": 3.2
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "who": "nils",
+   "text": "AnglerMind says: keep winding until the lure is out of the water.",
+   "wav": "l06_nils.wav",
+   "dur": 4.26,
+   "start": 14.55,
+   "words": [
+    {
+     "w": "AnglerMind",
+     "s": 0.07,
+     "e": 0.63
+    },
+    {
+     "w": "says:",
+     "s": 0.71,
+     "e": 1.35
+    },
+    {
+     "w": "keep",
+     "s": 1.59,
+     "e": 1.83
+    },
+    {
+     "w": "winding",
+     "s": 1.91,
+     "e": 2.39
+    },
+    {
+     "w": "until",
+     "s": 2.55,
+     "e": 2.71
+    },
+    {
+     "w": "the",
+     "s": 2.75,
+     "e": 2.79
+    },
+    {
+     "w": "lure",
+     "s": 2.87,
+     "e": 3.11
+    },
+    {
+     "w": "is",
+     "s": 3.19,
+     "e": 3.35
+    },
+    {
+     "w": "out",
+     "s": 3.43,
+     "e": 3.51
+    },
+    {
+     "w": "of",
+     "s": 3.55,
+     "e": 3.59
+    },
+    {
+     "w": "the",
+     "s": 3.67,
+     "e": 3.71
+    },
+    {
+     "w": "water.",
+     "s": 3.75,
+     "e": 4.26
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "who": "theo",
+   "text": "Winding! Winding! WINDING!",
+   "wav": "l07_theo.wav",
+   "dur": 2.1,
+   "start": 19.11,
+   "words": [
+    {
+     "w": "Winding!",
+     "s": 0.08,
+     "e": 0.6
+    },
+    {
+     "w": "Winding!",
+     "s": 0.72,
+     "e": 1.32
+    },
+    {
+     "w": "WINDING!",
+     "s": 1.44,
+     "e": 2.1
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "who": "theo",
+   "text": "It's at my FEET!",
+   "wav": "l08_theo.wav",
+   "dur": 1.85,
+   "start": 22.81,
+   "words": [
+    {
+     "w": "It's",
+     "s": 0.24,
+     "e": 0.72
+    },
+    {
+     "w": "at",
+     "s": 0.8,
+     "e": 0.96
+    },
+    {
+     "w": "my",
+     "s": 1.04,
+     "e": 1.28
+    },
+    {
+     "w": "FEET!",
+     "s": 1.36,
+     "e": 1.85
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "who": "nils",
+   "text": "Keep winding. anglermind.com.",
+   "wav": "l09_nils.wav",
+   "dur": 2.92,
+   "start": 25.26,
+   "words": [
+    {
+     "w": "Keep",
+     "s": 0.0,
+     "e": 0.24
+    },
+    {
+     "w": "winding.",
+     "s": 0.32,
+     "e": 0.96
+    },
+    {
+     "w": "anglermind.com.",
+     "s": 1.44,
+     "e": 2.92
+    }
+   ]
+  }
+ ],
+ "total": 28.98
+}

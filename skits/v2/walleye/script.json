@@ -1,0 +1,84 @@
+{
+ "name": "walleye",
+ "takes_dir": "takes",
+ "tail": 0.8,
+ "lines": [
+  {
+   "i": 1,
+   "who": "theo",
+   "take": "l01_a.mp3",
+   "prompt": "[happy] Perfect day! Flat calm and SUNNY!",
+   "text": "Perfect day! Flat calm and SUNNY!",
+   "at": 0.05
+  },
+  {
+   "i": 2,
+   "who": "nils",
+   "take": "l02_a.mp3",
+   "prompt": "[deadpan] Worst day for walleye.",
+   "text": "Worst day for walleye.",
+   "gap": 0.3,
+   "max_pause": 0.3
+  },
+  {
+   "i": 3,
+   "who": "theo",
+   "take": "l03_a.mp3",
+   "prompt": "[confused] Why?",
+   "text": "Why?",
+   "gap": 0.2
+  },
+  {
+   "i": 4,
+   "who": "nils",
+   "take": "l04_a.mp3",
+   "prompt": "[deadpan] A walleye's eye gathers light. Low light is its advantage.",
+   "text": "A walleye's eye gathers light. Low light is its advantage.",
+   "gap": 0.25,
+   "max_pause": 0.3
+  },
+  {
+   "i": 5,
+   "who": "nils",
+   "take": "l05_a.mp3",
+   "prompt": "[deadpan] Bright sun... takes that away.",
+   "text": "Bright sun... takes that away.",
+   "gap": 0.3,
+   "max_pause": 0.3
+  },
+  {
+   "i": 6,
+   "who": "theo",
+   "take": "l06_a.mp3",
+   "prompt": "[awed] So the wind is their... SUNGLASSES?",
+   "text": "So the wind is their... SUNGLASSES?",
+   "gap": 0.3
+  },
+  {
+   "i": 7,
+   "who": "nils",
+   "take": "l07_a.mp3",
+   "prompt": "[deadpan] Pretty much. AnglerMind says: chop onto rock. Never flat and bright.",
+   "text": "Pretty much. AnglerMind says: chop onto rock. Never flat and bright.",
+   "gap": 0.3,
+   "max_pause": 0.3
+  },
+  {
+   "i": 8,
+   "who": "theo",
+   "take": "l08_a.mp3",
+   "prompt": "[huffing, determined] Fine. I'll make my OWN chop!",
+   "text": "Fine. I'll make my OWN chop!",
+   "gap": 0.3
+  },
+  {
+   "i": 9,
+   "who": "nils",
+   "take": "l09_a.mp3",
+   "prompt": "[deadpan] Chop on the rocks. anglermind.com.",
+   "text": "Chop on the rocks. anglermind.com.",
+   "gap": 1.4,
+   "max_pause": 0.3
+  }
+ ]
+}

@@ -1,0 +1,455 @@
+{
+ "l01_a.mp3": {
+  "prompt": "[eyes closed, dreamy] I can feel the bottom. It feels like... soup.",
+  "dur": 4.64,
+  "words": [
+   {
+    "text": "[eyes",
+    "type": "word",
+    "start": 0,
+    "end": 0.022
+   },
+   {
+    "text": "closed,",
+    "type": "word",
+    "start": 0.029,
+    "end": 0.044
+   },
+   {
+    "text": "dreamy]",
+    "type": "word",
+    "start": 0.051,
+    "end": 0.073
+   },
+   {
+    "text": "I",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.16
+   },
+   {
+    "text": "can",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.4
+   },
+   {
+    "text": "feel",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.88
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.04
+   },
+   {
+    "text": "bottom.",
+    "type": "word",
+    "start": 1.12,
+    "end": 2
+   },
+   {
+    "text": "It",
+    "type": "word",
+    "start": 2.32,
+    "end": 2.48
+   },
+   {
+    "text": "feels",
+    "type": "word",
+    "start": 2.56,
+    "end": 2.88
+   },
+   {
+    "text": "like...",
+    "type": "word",
+    "start": 2.96,
+    "end": 3.64
+   },
+   {
+    "text": "soup.",
+    "type": "word",
+    "start": 4,
+    "end": 4.72
+   }
+  ],
+  "gen": "2PhYgxtG2N5aM5Yopbsl"
+ },
+ "l02_a.mp3": {
+  "prompt": "[deadpan] That's mud.",
+  "dur": 1.52,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.08
+   },
+   {
+    "text": "That's",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.56
+   },
+   {
+    "text": "mud.",
+    "type": "word",
+    "start": 0.72,
+    "end": 1.52
+   }
+  ],
+  "gen": "hxtDCLMsefhHUK1kuy3X"
+ },
+ "l03_a.mp3": {
+  "prompt": "[deadpan] Rock feels sharp and clicky. Gravel, grainy. Sand, smooth.",
+  "dur": 6.0,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.2
+   },
+   {
+    "text": "Rock",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.48
+   },
+   {
+    "text": "feels",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.96
+   },
+   {
+    "text": "sharp",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.44
+   },
+   {
+    "text": "and",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.6
+   },
+   {
+    "text": "clicky.",
+    "type": "word",
+    "start": 1.68,
+    "end": 2.44
+   },
+   {
+    "text": "Gravel,",
+    "type": "word",
+    "start": 2.72,
+    "end": 3.36
+   },
+   {
+    "text": "grainy.",
+    "type": "word",
+    "start": 3.52,
+    "end": 4.28
+   },
+   {
+    "text": "Sand,",
+    "type": "word",
+    "start": 4.56,
+    "end": 5.16
+   },
+   {
+    "text": "smooth.",
+    "type": "word",
+    "start": 5.36,
+    "end": 6.08
+   }
+  ],
+  "gen": "d39RRKX7iJaKP1iryCBE"
+ },
+ "l04_a.mp3": {
+  "prompt": "[deadpan] Mud feels like nothing at all.",
+  "dur": 2.56,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.26
+   },
+   {
+    "text": "Mud",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.56
+   },
+   {
+    "text": "feels",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.96
+   },
+   {
+    "text": "like",
+    "type": "word",
+    "start": 1.08,
+    "end": 1.2
+   },
+   {
+    "text": "nothing",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.6
+   },
+   {
+    "text": "at",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.76
+   },
+   {
+    "text": "all.",
+    "type": "word",
+    "start": 1.84,
+    "end": 2.56
+   }
+  ],
+  "gen": "w5cscgoBphu6zsVe9N5f"
+ },
+ "l05_a.mp3": {
+  "prompt": "[confused] So soup is... nothing?",
+  "dur": 2.72,
+  "words": [
+   {
+    "text": "[confused]",
+    "type": "word",
+    "start": 0,
+    "end": 0.133
+   },
+   {
+    "text": "So",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.4
+   },
+   {
+    "text": "soup",
+    "type": "word",
+    "start": 0.72,
+    "end": 1.04
+   },
+   {
+    "text": "is...",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.8
+   },
+   {
+    "text": "nothing?",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.8
+   }
+  ],
+  "gen": "hFmNjm3TwUVZhPPWcL3P"
+ },
+ "l06_a.mp3": {
+  "prompt": "[deadpan] AnglerMind says: smallmouth hold on rock, gravel and current. Feel for the click.",
+  "dur": 6.08,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "AnglerMind",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.8
+   },
+   {
+    "text": "says:",
+    "type": "word",
+    "start": 1,
+    "end": 1.44
+   },
+   {
+    "text": "smallmouth",
+    "type": "word",
+    "start": 1.68,
+    "end": 2.24
+   },
+   {
+    "text": "hold",
+    "type": "word",
+    "start": 2.32,
+    "end": 2.48
+   },
+   {
+    "text": "on",
+    "type": "word",
+    "start": 2.56,
+    "end": 2.72
+   },
+   {
+    "text": "rock,",
+    "type": "word",
+    "start": 2.8,
+    "end": 3.36
+   },
+   {
+    "text": "gravel",
+    "type": "word",
+    "start": 3.44,
+    "end": 3.84
+   },
+   {
+    "text": "and",
+    "type": "word",
+    "start": 3.92,
+    "end": 4
+   },
+   {
+    "text": "current.",
+    "type": "word",
+    "start": 4.08,
+    "end": 4.96
+   },
+   {
+    "text": "Feel",
+    "type": "word",
+    "start": 5.08,
+    "end": 5.2
+   },
+   {
+    "text": "for",
+    "type": "word",
+    "start": 5.28,
+    "end": 5.44
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 5.48,
+    "end": 5.52
+   },
+   {
+    "text": "click.",
+    "type": "word",
+    "start": 5.6,
+    "end": 6.16
+   }
+  ],
+  "gen": "OkhwOFFCwH6ReYR7mcQs"
+ },
+ "l07_a.mp3": {
+  "prompt": "[concentrating, whispering] Smooth... grainy... CLICK!",
+  "dur": 3.6,
+  "words": [
+   {
+    "text": "[concentrating,",
+    "type": "word",
+    "start": 0,
+    "end": 0.272
+   },
+   {
+    "text": "whispering]",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.8
+   },
+   {
+    "text": "Smooth...",
+    "type": "word",
+    "start": 0.92,
+    "end": 1.52
+   },
+   {
+    "text": "grainy...",
+    "type": "word",
+    "start": 1.6,
+    "end": 2.8
+   },
+   {
+    "text": "CLICK!",
+    "type": "word",
+    "start": 3,
+    "end": 3.6
+   }
+  ],
+  "gen": "SrIMGQwcdcORRlUBSJEY"
+ },
+ "l08_a.mp3": {
+  "prompt": "[screaming, overjoyed] BASS!",
+  "dur": 1.36,
+  "words": [
+   {
+    "text": "[screaming,",
+    "type": "word",
+    "start": 0,
+    "end": 0.107
+   },
+   {
+    "text": "overjoyed]",
+    "type": "word",
+    "start": 0.116,
+    "end": 0.151
+   },
+   {
+    "text": "BASS!",
+    "type": "word",
+    "start": 0.16,
+    "end": 1.36
+   }
+  ],
+  "gen": "kpzcPbJtaCKpakdYZvOX"
+ },
+ "l09_a.mp3": {
+  "prompt": "[deadpan] Feel for the click. anglermind.com.",
+  "dur": 3.6,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.2
+   },
+   {
+    "text": "Feel",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.48
+   },
+   {
+    "text": "for",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.72
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 0.8,
+    "end": 0.88
+   },
+   {
+    "text": "click.",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.68
+   },
+   {
+    "text": "anglermind.com.",
+    "type": "word",
+    "start": 2,
+    "end": 3.68
+   }
+  ],
+  "gen": "BvVBJxKs4YqlMsNv04H5"
+ }
+}

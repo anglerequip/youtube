@@ -1,0 +1,365 @@
+{
+ "lines": [
+  {
+   "i": 1,
+   "who": "theo",
+   "text": "Perfect day! Flat calm and SUNNY!",
+   "wav": "l01_theo.wav",
+   "dur": 3.28,
+   "start": 0.05,
+   "words": [
+    {
+     "w": "Perfect",
+     "s": 0.01,
+     "e": 0.49
+    },
+    {
+     "w": "day!",
+     "s": 0.57,
+     "e": 1.25
+    },
+    {
+     "w": "Flat",
+     "s": 1.45,
+     "e": 1.77
+    },
+    {
+     "w": "calm",
+     "s": 1.85,
+     "e": 2.25
+    },
+    {
+     "w": "and",
+     "s": 2.33,
+     "e": 2.57
+    },
+    {
+     "w": "SUNNY!",
+     "s": 2.81,
+     "e": 3.28
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "who": "nils",
+   "text": "Worst day for walleye.",
+   "wav": "l02_nils.wav",
+   "dur": 1.85,
+   "start": 3.63,
+   "words": [
+    {
+     "w": "Worst",
+     "s": 0.16,
+     "e": 0.48
+    },
+    {
+     "w": "day",
+     "s": 0.56,
+     "e": 0.72
+    },
+    {
+     "w": "for",
+     "s": 0.8,
+     "e": 0.96
+    },
+    {
+     "w": "walleye.",
+     "s": 1.04,
+     "e": 1.84
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "who": "theo",
+   "text": "Why?",
+   "wav": "l03_theo.wav",
+   "dur": 0.95,
+   "start": 5.68,
+   "words": [
+    {
+     "w": "Why?",
+     "s": 0.29,
+     "e": 0.93
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "who": "nils",
+   "text": "A walleye's eye gathers light. Low light is its advantage.",
+   "wav": "l04_nils.wav",
+   "dur": 4.27,
+   "start": 6.88,
+   "words": [
+    {
+     "w": "A",
+     "s": 0.0,
+     "e": 0.08
+    },
+    {
+     "w": "walleye's",
+     "s": 0.16,
+     "e": 0.72
+    },
+    {
+     "w": "eye",
+     "s": 0.8,
+     "e": 1.12
+    },
+    {
+     "w": "gathers",
+     "s": 1.28,
+     "e": 1.6
+    },
+    {
+     "w": "light.",
+     "s": 1.68,
+     "e": 2.3
+    },
+    {
+     "w": "Low",
+     "s": 2.49,
+     "e": 2.65
+    },
+    {
+     "w": "light",
+     "s": 2.73,
+     "e": 3.05
+    },
+    {
+     "w": "is",
+     "s": 3.21,
+     "e": 3.29
+    },
+    {
+     "w": "its",
+     "s": 3.37,
+     "e": 3.53
+    },
+    {
+     "w": "advantage.",
+     "s": 3.65,
+     "e": 4.27
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "who": "nils",
+   "text": "Bright sun... takes that away.",
+   "wav": "l05_nils.wav",
+   "dur": 2.41,
+   "start": 11.45,
+   "words": [
+    {
+     "w": "Bright",
+     "s": 0.1,
+     "e": 0.34
+    },
+    {
+     "w": "sun...",
+     "s": 0.42,
+     "e": 1.38
+    },
+    {
+     "w": "takes",
+     "s": 1.54,
+     "e": 1.7
+    },
+    {
+     "w": "that",
+     "s": 1.78,
+     "e": 1.86
+    },
+    {
+     "w": "away.",
+     "s": 2.06,
+     "e": 2.41
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "who": "theo",
+   "text": "So the wind is their... SUNGLASSES?",
+   "wav": "l06_theo.wav",
+   "dur": 3.11,
+   "start": 14.16,
+   "words": [
+    {
+     "w": "So",
+     "s": 0.15,
+     "e": 0.31
+    },
+    {
+     "w": "the",
+     "s": 0.39,
+     "e": 0.47
+    },
+    {
+     "w": "wind",
+     "s": 0.63,
+     "e": 0.95
+    },
+    {
+     "w": "is",
+     "s": 1.03,
+     "e": 1.19
+    },
+    {
+     "w": "their...",
+     "s": 1.27,
+     "e": 1.74
+    },
+    {
+     "w": "SUNGLASSES?",
+     "s": 2.06,
+     "e": 3.11
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "who": "nils",
+   "text": "Pretty much. AnglerMind says: chop onto rock. Never flat and bright.",
+   "wav": "l07_nils.wav",
+   "dur": 5.78,
+   "start": 17.57,
+   "words": [
+    {
+     "w": "Pretty",
+     "s": 0.0,
+     "e": 0.24
+    },
+    {
+     "w": "much.",
+     "s": 0.32,
+     "e": 1.14
+    },
+    {
+     "w": "AnglerMind",
+     "s": 1.28,
+     "e": 1.92
+    },
+    {
+     "w": "says:",
+     "s": 2.0,
+     "e": 2.4
+    },
+    {
+     "w": "chop",
+     "s": 2.77,
+     "e": 3.01
+    },
+    {
+     "w": "onto",
+     "s": 3.09,
+     "e": 3.41
+    },
+    {
+     "w": "rock.",
+     "s": 3.49,
+     "e": 4.13
+    },
+    {
+     "w": "Never",
+     "s": 4.37,
+     "e": 4.61
+    },
+    {
+     "w": "flat",
+     "s": 4.77,
+     "e": 5.09
+    },
+    {
+     "w": "and",
+     "s": 5.17,
+     "e": 5.25
+    },
+    {
+     "w": "bright.",
+     "s": 5.33,
+     "e": 5.78
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "who": "theo",
+   "text": "Fine. I'll make my OWN chop!",
+   "wav": "l08_theo.wav",
+   "dur": 3.44,
+   "start": 23.65,
+   "words": [
+    {
+     "w": "Fine.",
+     "s": 1.05,
+     "e": 1.93
+    },
+    {
+     "w": "I'll",
+     "s": 1.97,
+     "e": 2.17
+    },
+    {
+     "w": "make",
+     "s": 2.29,
+     "e": 2.41
+    },
+    {
+     "w": "my",
+     "s": 2.53,
+     "e": 2.65
+    },
+    {
+     "w": "OWN",
+     "s": 2.73,
+     "e": 2.97
+    },
+    {
+     "w": "chop!",
+     "s": 3.13,
+     "e": 3.44
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "who": "nils",
+   "text": "Chop on the rocks. anglermind.com.",
+   "wav": "l09_nils.wav",
+   "dur": 3.12,
+   "start": 28.49,
+   "words": [
+    {
+     "w": "Chop",
+     "s": 0.05,
+     "e": 0.29
+    },
+    {
+     "w": "on",
+     "s": 0.37,
+     "e": 0.45
+    },
+    {
+     "w": "the",
+     "s": 0.49,
+     "e": 0.53
+    },
+    {
+     "w": "rocks.",
+     "s": 0.61,
+     "e": 1.45
+    },
+    {
+     "w": "anglermind.com.",
+     "s": 1.63,
+     "e": 3.12
+    }
+   ]
+  }
+ ],
+ "total": 32.41
+}
