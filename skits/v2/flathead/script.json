@@ -1,0 +1,90 @@
+{
+ "name": "flathead",
+ "takes_dir": "takes",
+ "tail": 0.8,
+ "lines": [
+  {
+   "i": 1,
+   "who": "theo",
+   "take": "l01_a.mp3",
+   "prompt": "[excited, proud] The lucky SOCK is back! Catfish LOVE it!",
+   "text": "The lucky SOCK is back! Catfish LOVE it!",
+   "at": 0.05
+  },
+  {
+   "i": 2,
+   "who": "nils",
+   "take": "l02_a.mp3",
+   "prompt": "[deadpan] That was a channel cat.",
+   "text": "That was a channel cat.",
+   "gap": 0.3
+  },
+  {
+   "i": 3,
+   "who": "theo",
+   "take": "l03_a.mp3",
+   "prompt": "[confused] A catfish is a catfish.",
+   "text": "A catfish is a catfish.",
+   "gap": 0.2
+  },
+  {
+   "i": 4,
+   "who": "nils",
+   "take": "l04_a.mp3",
+   "prompt": "[deadpan] Not a flathead. A flathead eats LIVE fish. Almost nothing else.",
+   "text": "Not a flathead. A flathead eats LIVE fish. Almost nothing else.",
+   "gap": 0.25,
+   "max_pause": 0.3
+  },
+  {
+   "i": 5,
+   "who": "nils",
+   "take": "l05_a.mp3",
+   "prompt": "[deadpan, slow] It hides in a log jam all day... and hunts after dark.",
+   "text": "It hides in a log jam all day... and hunts after dark.",
+   "gap": 0.3,
+   "max_pause": 0.3
+  },
+  {
+   "i": 6,
+   "who": "theo",
+   "take": "l06_a.mp3",
+   "prompt": "[whispering, awed] So he's a... VAMPIRE?",
+   "text": "So he's a... VAMPIRE?",
+   "gap": 0.3
+  },
+  {
+   "i": 7,
+   "who": "nils",
+   "take": "l07_a.mp3",
+   "prompt": "[deadpan] Pretty much. AnglerMind says: live bait, in heavy wood, after dark.",
+   "text": "Pretty much. AnglerMind says: live bait, in heavy wood, after dark.",
+   "gap": 0.3,
+   "max_pause": 0.3
+  },
+  {
+   "i": 8,
+   "who": "theo",
+   "take": "l08_a.mp3",
+   "prompt": "[nervous whisper] Okay. Live bait. Tonight.",
+   "text": "Okay. Live bait. Tonight.",
+   "gap": 0.3
+  },
+  {
+   "i": 9,
+   "who": "theo",
+   "take": "l09_a.mp3",
+   "prompt": "[screaming] He's PULLING me in!",
+   "text": "He's PULLING me in!",
+   "gap": 2.2
+  },
+  {
+   "i": 10,
+   "who": "nils",
+   "take": "l10_a.mp3",
+   "prompt": "[deadpan] Live fish. After dark. anglermind.com.",
+   "text": "Live fish. After dark. anglermind.com.",
+   "gap": 1.0
+  }
+ ]
+}

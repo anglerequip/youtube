@@ -1,0 +1,980 @@
+{
+ "l01_a.mp3": {
+  "prompt": "[fast, excited] Cast! Reel! Cast! Reel! SPEED fishing!",
+  "dur": 3.92,
+  "words": [
+   {
+    "text": "[fast,",
+    "type": "word",
+    "start": 0,
+    "end": 0.192
+   },
+   {
+    "text": "excited]",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.384
+   },
+   {
+    "text": "Cast!",
+    "type": "word",
+    "start": 0.432,
+    "end": 0.64
+   },
+   {
+    "text": "Reel!",
+    "type": "word",
+    "start": 0.72,
+    "end": 1.2
+   },
+   {
+    "text": "Cast!",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.84
+   },
+   {
+    "text": "Reel!",
+    "type": "word",
+    "start": 1.92,
+    "end": 2.56
+   },
+   {
+    "text": "SPEED",
+    "type": "word",
+    "start": 2.6,
+    "end": 2.96
+   },
+   {
+    "text": "fishing!",
+    "type": "word",
+    "start": 3.04,
+    "end": 3.92
+   }
+  ],
+  "gen": "qQxKZmAwf3AhYLFktDeR"
+ },
+ "l01_b.mp3": {
+  "prompt": "[fast, excited] Cast! Reel! Cast! Reel! SPEED fishing!",
+  "dur": 3.84,
+  "words": [
+   {
+    "text": "[fast,",
+    "type": "word",
+    "start": 0,
+    "end": 0.192
+   },
+   {
+    "text": "excited]",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.384
+   },
+   {
+    "text": "Cast!",
+    "type": "word",
+    "start": 0.432,
+    "end": 0.6
+   },
+   {
+    "text": "Reel!",
+    "type": "word",
+    "start": 0.72,
+    "end": 1.16
+   },
+   {
+    "text": "Cast!",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.8
+   },
+   {
+    "text": "Reel!",
+    "type": "word",
+    "start": 1.92,
+    "end": 2.4
+   },
+   {
+    "text": "SPEED",
+    "type": "word",
+    "start": 2.56,
+    "end": 2.88
+   },
+   {
+    "text": "fishing!",
+    "type": "word",
+    "start": 3.04,
+    "end": 3.84
+   }
+  ],
+  "gen": "N2xoQKbDfHac8r1Rp9Qa"
+ },
+ "l02_a.mp3": {
+  "prompt": "[deadpan] The bass bites while it SINKS.",
+  "dur": 2.72,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.2
+   },
+   {
+    "text": "The",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.32
+   },
+   {
+    "text": "bass",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.72
+   },
+   {
+    "text": "bites",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.36
+   },
+   {
+    "text": "while",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.6
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.84
+   },
+   {
+    "text": "SINKS.",
+    "type": "word",
+    "start": 1.88,
+    "end": 2.72
+   }
+  ],
+  "gen": "vXPttokpzk8iNg4n8qmm"
+ },
+ "l02_b.mp3": {
+  "prompt": "[deadpan] The bass bites while it SINKS.",
+  "dur": 2.56,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.133
+   },
+   {
+    "text": "The",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.32
+   },
+   {
+    "text": "bass",
+    "type": "word",
+    "start": 0.36,
+    "end": 0.64
+   },
+   {
+    "text": "bites",
+    "type": "word",
+    "start": 0.8,
+    "end": 1.2
+   },
+   {
+    "text": "while",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.6
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.76
+   },
+   {
+    "text": "SINKS.",
+    "type": "word",
+    "start": 1.84,
+    "end": 2.64
+   }
+  ],
+  "gen": "nFdCvXZBrSLlG6PaNh9X"
+ },
+ "l03_a.mp3": {
+  "prompt": "[confused] While it sinks?",
+  "dur": 1.68,
+  "words": [
+   {
+    "text": "[confused]",
+    "type": "word",
+    "start": 0,
+    "end": 0.2
+   },
+   {
+    "text": "While",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.48
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.72
+   },
+   {
+    "text": "sinks?",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.68
+   }
+  ],
+  "gen": "kTwVXc6hMRcluI6x43Um"
+ },
+ "l03_b.mp3": {
+  "prompt": "[confused] While it sinks?",
+  "dur": 1.68,
+  "words": [
+   {
+    "text": "[confused]",
+    "type": "word",
+    "start": 0,
+    "end": 0.2
+   },
+   {
+    "text": "While",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.48
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.8
+   },
+   {
+    "text": "sinks?",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.68
+   }
+  ],
+  "gen": "oiDiTm2lBHgawUzu21jx"
+ },
+ "l04_a.mp3": {
+  "prompt": "[deadpan] Almost always. You reel it away before it lands.",
+  "dur": 4.0,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.133
+   },
+   {
+    "text": "Almost",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.64
+   },
+   {
+    "text": "always.",
+    "type": "word",
+    "start": 0.72,
+    "end": 1.6
+   },
+   {
+    "text": "You",
+    "type": "word",
+    "start": 1.92,
+    "end": 2.08
+   },
+   {
+    "text": "reel",
+    "type": "word",
+    "start": 2.16,
+    "end": 2.32
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 2.36,
+    "end": 2.4
+   },
+   {
+    "text": "away",
+    "type": "word",
+    "start": 2.48,
+    "end": 2.8
+   },
+   {
+    "text": "before",
+    "type": "word",
+    "start": 2.88,
+    "end": 3.12
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 3.2,
+    "end": 3.28
+   },
+   {
+    "text": "lands.",
+    "type": "word",
+    "start": 3.36,
+    "end": 4.08
+   }
+  ],
+  "gen": "d3alp9XY1NJwE4VONROZ"
+ },
+ "l04_b.mp3": {
+  "prompt": "[deadpan] Almost always. You reel it away before it lands.",
+  "dur": 3.76,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.133
+   },
+   {
+    "text": "Almost",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.56
+   },
+   {
+    "text": "always.",
+    "type": "word",
+    "start": 0.72,
+    "end": 1.48
+   },
+   {
+    "text": "You",
+    "type": "word",
+    "start": 1.76,
+    "end": 1.92
+   },
+   {
+    "text": "reel",
+    "type": "word",
+    "start": 1.96,
+    "end": 2.16
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 2.2,
+    "end": 2.24
+   },
+   {
+    "text": "away",
+    "type": "word",
+    "start": 2.32,
+    "end": 2.64
+   },
+   {
+    "text": "before",
+    "type": "word",
+    "start": 2.8,
+    "end": 2.96
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 3.04,
+    "end": 3.12
+   },
+   {
+    "text": "lands.",
+    "type": "word",
+    "start": 3.36,
+    "end": 3.84
+   }
+  ],
+  "gen": "53h4Hus57tMKYpIqcQWE"
+ },
+ "l05_a.mp3": {
+  "prompt": "[disappointed] So I just... do nothing?",
+  "dur": 2.56,
+  "words": [
+   {
+    "text": "[disappointed]",
+    "type": "word",
+    "start": 0,
+    "end": 0.2
+   },
+   {
+    "text": "So",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.4
+   },
+   {
+    "text": "I",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.64
+   },
+   {
+    "text": "just...",
+    "type": "word",
+    "start": 0.84,
+    "end": 1.52
+   },
+   {
+    "text": "do",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.84
+   },
+   {
+    "text": "nothing?",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.64
+   }
+  ],
+  "gen": "eS3pjTzalpatLAGGX58J"
+ },
+ "l05_b.mp3": {
+  "prompt": "[disappointed] So I just... do nothing?",
+  "dur": 2.72,
+  "words": [
+   {
+    "text": "[disappointed]",
+    "type": "word",
+    "start": 0,
+    "end": 0.2
+   },
+   {
+    "text": "So",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.4
+   },
+   {
+    "text": "I",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.64
+   },
+   {
+    "text": "just...",
+    "type": "word",
+    "start": 0.72,
+    "end": 1.44
+   },
+   {
+    "text": "do",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.84
+   },
+   {
+    "text": "nothing?",
+    "type": "word",
+    "start": 2,
+    "end": 2.8
+   }
+  ],
+  "gen": "qM7Cc3KKIE4qujI9hdgs"
+ },
+ "l06_a.mp3": {
+  "prompt": "[deadpan] AnglerMind says: the strike comes while the lure is sinking. Let it sink.",
+  "dur": 5.52,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.133
+   },
+   {
+    "text": "AnglerMind",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.8
+   },
+   {
+    "text": "says:",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.48
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.84
+   },
+   {
+    "text": "strike",
+    "type": "word",
+    "start": 2.04,
+    "end": 2.24
+   },
+   {
+    "text": "comes",
+    "type": "word",
+    "start": 2.44,
+    "end": 2.64
+   },
+   {
+    "text": "while",
+    "type": "word",
+    "start": 2.76,
+    "end": 2.88
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 2.96,
+    "end": 3.04
+   },
+   {
+    "text": "lure",
+    "type": "word",
+    "start": 3.12,
+    "end": 3.28
+   },
+   {
+    "text": "is",
+    "type": "word",
+    "start": 3.4,
+    "end": 3.52
+   },
+   {
+    "text": "sinking.",
+    "type": "word",
+    "start": 3.68,
+    "end": 4.48
+   },
+   {
+    "text": "Let",
+    "type": "word",
+    "start": 4.64,
+    "end": 4.72
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 4.8,
+    "end": 4.96
+   },
+   {
+    "text": "sink.",
+    "type": "word",
+    "start": 5.04,
+    "end": 5.6
+   }
+  ],
+  "gen": "FSv1d1mvdEVocrc2Tb3G"
+ },
+ "l06_b.mp3": {
+  "prompt": "[deadpan] AnglerMind says: the strike comes while the lure is sinking. Let it sink.",
+  "dur": 5.52,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.133
+   },
+   {
+    "text": "AnglerMind",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.8
+   },
+   {
+    "text": "says:",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.52
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 1.76,
+    "end": 1.84
+   },
+   {
+    "text": "strike",
+    "type": "word",
+    "start": 1.92,
+    "end": 2.24
+   },
+   {
+    "text": "comes",
+    "type": "word",
+    "start": 2.32,
+    "end": 2.64
+   },
+   {
+    "text": "while",
+    "type": "word",
+    "start": 2.72,
+    "end": 2.88
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 2.92,
+    "end": 2.96
+   },
+   {
+    "text": "lure",
+    "type": "word",
+    "start": 3.04,
+    "end": 3.28
+   },
+   {
+    "text": "is",
+    "type": "word",
+    "start": 3.4,
+    "end": 3.52
+   },
+   {
+    "text": "sinking.",
+    "type": "word",
+    "start": 3.68,
+    "end": 4.28
+   },
+   {
+    "text": "Let",
+    "type": "word",
+    "start": 4.56,
+    "end": 4.72
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 4.8,
+    "end": 4.88
+   },
+   {
+    "text": "sink.",
+    "type": "word",
+    "start": 4.96,
+    "end": 5.6
+   }
+  ],
+  "gen": "wE99AHf7M0isA8CBJqyO"
+ },
+ "l07_a.mp3": {
+  "prompt": "[smug, yawning] Doing nothing. I'm GREAT at this.",
+  "dur": 3.6,
+  "words": [
+   {
+    "text": "[smug,",
+    "type": "word",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "yawning]",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.44
+   },
+   {
+    "text": "Doing",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.96
+   },
+   {
+    "text": "nothing.",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.84
+   },
+   {
+    "text": "I'm",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.32
+   },
+   {
+    "text": "GREAT",
+    "type": "word",
+    "start": 2.4,
+    "end": 2.8
+   },
+   {
+    "text": "at",
+    "type": "word",
+    "start": 2.88,
+    "end": 3.04
+   },
+   {
+    "text": "this.",
+    "type": "word",
+    "start": 3.12,
+    "end": 3.68
+   }
+  ],
+  "gen": "T8Eesr0XfdfWHOlrgbFy"
+ },
+ "l07_b.mp3": {
+  "prompt": "[smug, yawning] Doing nothing. I'm GREAT at this.",
+  "dur": 3.52,
+  "words": [
+   {
+    "text": "[smug,",
+    "type": "word",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "yawning]",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.38
+   },
+   {
+    "text": "Doing",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.88
+   },
+   {
+    "text": "nothing.",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.8
+   },
+   {
+    "text": "I'm",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.4
+   },
+   {
+    "text": "GREAT",
+    "type": "word",
+    "start": 2.48,
+    "end": 2.8
+   },
+   {
+    "text": "at",
+    "type": "word",
+    "start": 2.88,
+    "end": 2.96
+   },
+   {
+    "text": "this.",
+    "type": "word",
+    "start": 3.04,
+    "end": 3.6
+   }
+  ],
+  "gen": "DcXT9W47we2JCrSpMLwd"
+ },
+ "l08_a.mp3": {
+  "prompt": "[startled, shouting] He ate it on the way DOWN!",
+  "dur": 1.92,
+  "words": [
+   {
+    "text": "[startled,",
+    "type": "word",
+    "start": 0,
+    "end": 0.036
+   },
+   {
+    "text": "shouting]",
+    "type": "word",
+    "start": 0.044,
+    "end": 0.071
+   },
+   {
+    "text": "He",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.24
+   },
+   {
+    "text": "ate",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.48
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.64
+   },
+   {
+    "text": "on",
+    "type": "word",
+    "start": 0.68,
+    "end": 0.72
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 0.8,
+    "end": 0.88
+   },
+   {
+    "text": "way",
+    "type": "word",
+    "start": 1,
+    "end": 1.12
+   },
+   {
+    "text": "DOWN!",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.92
+   }
+  ],
+  "gen": "vNF2cnar2g0Wa50825zv"
+ },
+ "l08_b.mp3": {
+  "prompt": "[startled, shouting] He ate it on the way DOWN!",
+  "dur": 1.92,
+  "words": [
+   {
+    "text": "[startled,",
+    "type": "word",
+    "start": 0,
+    "end": 0.036
+   },
+   {
+    "text": "shouting]",
+    "type": "word",
+    "start": 0.044,
+    "end": 0.071
+   },
+   {
+    "text": "He",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.24
+   },
+   {
+    "text": "ate",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.56
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 0.6,
+    "end": 0.64
+   },
+   {
+    "text": "on",
+    "type": "word",
+    "start": 0.72,
+    "end": 0.8
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 0.84,
+    "end": 0.88
+   },
+   {
+    "text": "way",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.12
+   },
+   {
+    "text": "DOWN!",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.92
+   }
+  ],
+  "gen": "X77MOqBjJzXGWhfovNtf"
+ },
+ "l09_a.mp3": {
+  "prompt": "[deadpan] Let it sink. anglermind.com.",
+  "dur": 3.52,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.2
+   },
+   {
+    "text": "Let",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.32
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.56
+   },
+   {
+    "text": "sink.",
+    "type": "word",
+    "start": 0.64,
+    "end": 1.12
+   },
+   {
+    "text": "anglermind.com.",
+    "type": "word",
+    "start": 1.76,
+    "end": 3.6
+   }
+  ],
+  "gen": "DiYOeeQrECKKSpdA5qSU"
+ },
+ "l09_b.mp3": {
+  "prompt": "[deadpan] Let it sink. anglermind.com.",
+  "dur": 3.52,
+  "words": [
+   {
+    "text": "[deadpan]",
+    "type": "word",
+    "start": 0,
+    "end": 0.2
+   },
+   {
+    "text": "Let",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.4
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.56
+   },
+   {
+    "text": "sink.",
+    "type": "word",
+    "start": 0.64,
+    "end": 1.12
+   },
+   {
+    "text": "anglermind.com.",
+    "type": "word",
+    "start": 1.84,
+    "end": 3.6
+   }
+  ],
+  "gen": "dnJ8iGeKITupPWL4S0YP"
+ }
+}

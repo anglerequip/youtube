@@ -1,0 +1,83 @@
+{
+ "name": "crappie",
+ "takes_dir": "takes",
+ "tail": 0.8,
+ "lines": [
+  {
+   "i": 1,
+   "who": "theo",
+   "take": "l01_a.mp3",
+   "prompt": "[frustrated] Two hours on the BOTTOM and nothing!",
+   "text": "Two hours on the BOTTOM and nothing!",
+   "at": 0.05
+  },
+  {
+   "i": 2,
+   "who": "nils",
+   "take": "l02_a.mp3",
+   "prompt": "[deadpan] Crappie don't live on the bottom.",
+   "text": "Crappie don't live on the bottom.",
+   "gap": 0.3
+  },
+  {
+   "i": 3,
+   "who": "theo",
+   "take": "l03_a.mp3",
+   "prompt": "[confused] Then where?",
+   "text": "Then where?",
+   "gap": 0.2
+  },
+  {
+   "i": 4,
+   "who": "nils",
+   "take": "l04_a.mp3",
+   "prompt": "[deadpan] Look at the eyes. Way up on top. A crappie looks UP.",
+   "text": "Look at the eyes. Way up on top. A crappie looks UP.",
+   "gap": 0.25,
+   "max_pause": 0.3
+  },
+  {
+   "i": 5,
+   "who": "nils",
+   "take": "l05_a.mp3",
+   "prompt": "[deadpan] A jig below a crappie... gets ignored all day.",
+   "text": "A jig below a crappie... gets ignored all day.",
+   "gap": 0.3,
+   "max_pause": 0.3
+  },
+  {
+   "i": 6,
+   "who": "theo",
+   "take": "l06_a.mp3",
+   "prompt": "[gasps] So all day... he's been staring at the SKY?",
+   "text": "So all day... he's been staring at the SKY?",
+   "gap": 0.3,
+   "max_pause": 0.3
+  },
+  {
+   "i": 7,
+   "who": "nils",
+   "take": "l07_a.mp3",
+   "prompt": "[deadpan] AnglerMind says: present above them. Never below.",
+   "text": "AnglerMind says: present above them. Never below.",
+   "gap": 0.3,
+   "max_pause": 0.3
+  },
+  {
+   "i": 8,
+   "who": "theo",
+   "take": "l08_a.mp3",
+   "prompt": "[muffled, lying down] Okay. I'm a crappie. I see... a seagull.",
+   "text": "Okay. I'm a crappie. I see... a seagull.",
+   "gap": 0.6
+  },
+  {
+   "i": 9,
+   "who": "nils",
+   "take": "l09_a.mp3",
+   "prompt": "[deadpan] Fish ABOVE them, Theo. anglermind.com.",
+   "text": "Fish ABOVE them, Theo. anglermind.com.",
+   "gap": 0.6
+  }
+ ]
+}

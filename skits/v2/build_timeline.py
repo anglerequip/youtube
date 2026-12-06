@@ -79,8 +79,11 @@ for L in S['lines']:
     dur = len(y2) / SR
     start = L['at'] if 'at' in L else prev_end + L.get('gap', 0.25)
     words = []
+    in_tag = False
     for wd in META[L['take']]['words']:
-        if wd['text'].startswith('['): continue
+        tx = wd['text']
+        if tx.startswith('[') or in_tag:                # a multi-word tag such as [muffled, lying down] spans tokens
+            in_tag = not tx.endswith(']'); continue
         words.append({'w': wd['text'], 's': round(max(0.0, tmap(wd['start'] / tempo)), 3), 'e': round(min(dur, tmap(wd['end'] / tempo)), 3)})
     wav = f"l{L['i']:02d}_{L['who']}.wav"
     sf.write(os.path.join(out_dir, wav), y2.astype(np.float32), SR)

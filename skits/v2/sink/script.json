@@ -1,0 +1,81 @@
+{
+ "name": "sink",
+ "takes_dir": "takes",
+ "tail": 0.8,
+ "lines": [
+  {
+   "i": 1,
+   "who": "theo",
+   "take": "l01_a.mp3",
+   "prompt": "[fast, excited] Cast! Reel! Cast! Reel! SPEED fishing!",
+   "text": "Cast! Reel! Cast! Reel! SPEED fishing!",
+   "at": 0.05
+  },
+  {
+   "i": 2,
+   "who": "nils",
+   "take": "l02_a.mp3",
+   "prompt": "[deadpan] The bass bites while it SINKS.",
+   "text": "The bass bites while it SINKS.",
+   "gap": 0.3
+  },
+  {
+   "i": 3,
+   "who": "theo",
+   "take": "l03_a.mp3",
+   "prompt": "[confused] While it sinks?",
+   "text": "While it sinks?",
+   "gap": 0.2
+  },
+  {
+   "i": 4,
+   "who": "nils",
+   "take": "l04_a.mp3",
+   "prompt": "[deadpan] Almost always. You reel it away before it lands.",
+   "text": "Almost always. You reel it away before it lands.",
+   "gap": 0.25,
+   "max_pause": 0.3
+  },
+  {
+   "i": 5,
+   "who": "theo",
+   "take": "l05_a.mp3",
+   "prompt": "[disappointed] So I just... do nothing?",
+   "text": "So I just... do nothing?",
+   "gap": 0.4
+  },
+  {
+   "i": 6,
+   "who": "nils",
+   "take": "l06_a.mp3",
+   "prompt": "[deadpan] AnglerMind says: the strike comes while the lure is sinking. Let it sink.",
+   "text": "AnglerMind says: the strike comes while the lure is sinking. Let it sink.",
+   "gap": 0.3,
+   "max_pause": 0.3
+  },
+  {
+   "i": 7,
+   "who": "theo",
+   "take": "l07_a.mp3",
+   "prompt": "[smug, yawning] Doing nothing. I'm GREAT at this.",
+   "text": "Doing nothing. I'm GREAT at this.",
+   "gap": 0.4
+  },
+  {
+   "i": 8,
+   "who": "theo",
+   "take": "l08_a.mp3",
+   "prompt": "[startled, shouting] He ate it on the way DOWN!",
+   "text": "He ate it on the way DOWN!",
+   "gap": 2.2
+  },
+  {
+   "i": 9,
+   "who": "nils",
+   "take": "l09_a.mp3",
+   "prompt": "[deadpan] Let it sink. anglermind.com.",
+   "text": "Let it sink. anglermind.com.",
+   "gap": 0.5
+  }
+ ]
+}
