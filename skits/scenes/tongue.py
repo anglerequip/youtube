@@ -62,16 +62,16 @@ def act():
     LURE = _lure(); SOCK = _sock()
     LINE = _unit_cyl('fishline', FX_INK, seg=6)
     EXTRA_ANIM.extend([ROD2, LURE, SOCK, LINE])
-    RODE, RODF, SWING, LINEL = Track(60.0), Track(25.0), Track(5.0), Track(0.9)
+    RODE, RODF, SWING, LINEL = Track(60.0), Track(25.0), Track(5.0), Track(0.5)
     T_SWAP = ts(8) + 1.45; T_REL = te(9) + 0.62; T_PLOP = T_REL + 0.95; T_YANK = T_PLOP + 2.45
     T_SKI0, T_SKI1 = ts(10) - 0.1, ts(10) + 1.9
     S = lambda i, w: wt(i, w)
     REST_R = (-28.0, 12.0, -78.0); HIGH_R = (-118.0, 30.0, -30.0); REST_L = (-6.0, 9.0, -12.0)
-    NREST_R = (-30.0, 14.0, -70.0); SIP_R = (-62.0, 10.0, -118.0)
+    NREST_R = (-30.0, 14.0, -70.0); SIP_R = (-50.0, -16.0, -130.0)
     # ---- 1 Theo: "Behold! The SHINIEST lure money can buy!"  rod up high, lure swinging in front of his face
     TT['armR'].k(0.0, REST_R, 'io', 0.01)
     RODE.k(0.0, 60.0, 'io', 0.01).k(S(1, 'SHINIEST') - 0.05, 60.0).k(S(1, 'SHINIEST') + 0.1, 68.0, 'back', 0.14).k(te(1) + 0.4, 60.0, 'io', 0.5)
-    SWING.k(0.0, 16.0, 'io', 0.01).k(1.2, 7.0, 'io', 1.0).k(S(1, 'SHINIEST') + 0.1, 20.0, 'back', 0.12).k(te(1), 6.0, 'io', 1.0)
+    SWING.k(0.0, 7.0, 'io', 0.01).k(1.2, 4.0, 'io', 1.0).k(S(1, 'SHINIEST') + 0.1, 10.0, 'back', 0.12).k(te(1), 5.0, 'io', 1.0)
     TT['armL'].k(0.0, (-52.0, 30.0, -70.0), 'io', 0.01).k(S(1, 'SHINIEST') - 0.05, (-52.0, 30.0, -70.0))\
         .k(S(1, 'SHINIEST') + 0.12, (-95.0, 62.0, -20.0), 'back', 0.16).k(S(1, 'money'), (-70.0, 40.0, -50.0), 'io', 0.3)\
         .k(S(1, 'buy') + 0.1, (-100.0, 70.0, -12.0), 'back', 0.18).k(ts(2) + 0.3, REST_L, 'io', 0.45)
@@ -91,7 +91,7 @@ def act():
     TT['ryaw'].k(S(3, 'MILE') - 0.1, 0.0).k(S(3, 'MILE') + 0.15, -24.0, 'back', 0.22).k(te(3) + 0.4, -24.0).k(te(3) + 0.85, 0.0, 'io', 0.4)
     TT['yaw'].k(S(3, 'MILE') + 0.15, -20.0, 'io', 0.2).k(te(3) + 0.2, 16.0, 'io', 0.25).k(ts(4) + 0.8, 16.0).k(ts(4) + 1.2, 0.0, 'io', 0.4)
     TT['smile'].k(te(3), 1.0)
-    SWING.k(S(3, 'MILE') + 0.15, 22.0, 'back', 0.15).k(te(3) + 0.8, 5.0, 'io', 0.8)
+    SWING.k(S(3, 'MILE') + 0.15, 14.0, 'back', 0.15).k(te(3) + 0.8, 5.0, 'io', 0.8)
     # Nils sips through the end of it: the pause is his answer
     NT['armR'].k(0.0, NREST_R, 'io', 0.01).k(S(3, 'away') - 0.1, NREST_R).k(S(3, 'away') + 0.3, SIP_R, 'io', 0.35)\
         .k(te(3) + 0.12, SIP_R).k(ts(4) + 0.1, NREST_R, 'io', 0.3)
@@ -125,8 +125,8 @@ def act():
     TT['lean'].k(td + 0.32, 38.0, 'io', 0.24).k(T_SWAP + 0.12, 38.0).k(T_SWAP + 0.32, -10.0, 'back', 0.2).k(te(8) + 0.5, -4.0, 'io', 0.4)
     TT['sq'].k(T_SWAP + 0.14, 0.0).k(T_SWAP + 0.3, 0.12, 'back', 0.14).k(T_SWAP + 0.55, 0.0, 'io', 0.22)
     RODE.k(td, 60.0).k(td + 0.3, 40.0, 'io', 0.25).k(T_SWAP + 0.12, 40.0).k(T_SWAP + 0.3, 70.0, 'back', 0.2).k(te(8) + 0.5, 60.0, 'io', 0.5)
-    LINEL.k(T_SWAP - 0.1, 0.9).k(T_SWAP, 0.78, 'io', 0.05)
-    SWING.k(T_SWAP + 0.3, 24.0, 'back', 0.1).k(te(8) + 0.6, 8.0, 'io', 0.8)
+    LINEL.k(T_SWAP - 0.1, 0.5).k(T_SWAP, 0.46, 'io', 0.05)
+    SWING.k(T_SWAP + 0.3, 12.0, 'back', 0.1).k(te(8) + 0.6, 8.0, 'io', 0.8)
     TT['armL'].k(T_SWAP + 0.15, REST_L).k(T_SWAP + 0.34, (-100.0, 70.0, -12.0), 'back', 0.2).k(te(8) + 0.3, (-100.0, 70.0, -12.0)).k(te(8) + 0.8, REST_L, 'io', 0.4)
     # ---- 9 Nils: "Theo. No."  leans away from the smell
     NT['lean'].k(ts(9) - 0.45, -9.0, 'back', 0.3).k(te(9) + 0.4, -9.0).k(te(9) + 1.2, 0.0, 'io', 0.5)
@@ -156,13 +156,14 @@ def act():
     # skiing: a straight run left to right across the lake behind Nils (root offsets from his dock mark)
     TT['ry'].k(T_SKI0 - 0.02, 3.6, 'io', 0.01).k(T_SKI1 + 2.0, 3.6)
     TT['rx'].k(T_SKI0 - 0.02, -5.5, 'io', 0.01).k(T_SKI1, 6.5, 'io', T_SKI1 - T_SKI0 + 0.02).k(T_SKI1 + 0.05, 60.0, 'io', 0.04)
-    TT['ryaw'].k(T_SKI0 - 0.02, 240.0, 'io', 0.01)
+    TT['ryaw'].k(T_SKI0 - 0.02, 60.0, 'io', 0.01)
     TT['lean'].k(T_SKI0 - 0.02, -22.0, 'io', 0.01)
     TT['bounce'].k(T_SKI0 - 0.02, -0.32, 'io', 0.01)
     RODE.k(T_SKI0 - 0.02, 8.0, 'io', 0.01)
     # Nils: watches him go with his eyes only, sips, then the advice to the lens
     NT['eyex'].k(T_SKI0 + 0.25, -1.0, 'io', 0.15).k(T_SKI1 - 0.15, 1.0, 'io', T_SKI1 - T_SKI0 - 0.5).k(ts(11) - 0.25, 0.0, 'io', 0.2)
     NT['armR'].k(T_SKI1 - 0.5, NREST_R).k(T_SKI1 - 0.1, SIP_R, 'io', 0.35).k(T_SKI1 + 0.35, SIP_R).k(ts(11) - 0.05, NREST_R, 'io', 0.3)
+    NT['yaw'].k(T_SKI1 - 0.3, 0.0).k(T_SKI1 - 0.05, 24.0, 'io', 0.25).k(T_SKI1 + 0.3, 24.0).k(ts(11) - 0.1, 0.0, 'io', 0.2)
     NT['mug'].k(T_SKI1 - 0.2, 0.0).k(T_SKI1, -26.0, 'io', 0.2).k(T_SKI1 + 0.3, -26.0).k(ts(11) - 0.1, 0.0, 'io', 0.2)
     NT['brows'].k(S(11, 'Smelliest'), 0.6, 'back', 0.2).k(S(11, 'have') + 0.3, 0.2, 'io', 0.3).k(S(11, 'anglermind'), 0.7, 'back', 0.2)
     NT['smile'].k(ts(11), 0.6, 'io', 0.3).k(S(11, 'anglermind'), 0.9, 'io', 0.3)
@@ -226,6 +227,15 @@ def _lure_cam():
     return lp + d * 0.5 + side * 0.2 + Vector((0, 0, -0.06)), lp.lerp(hd, 0.55) + Vector((0, 0, 0.0))
 
 
+def _ski_cam():
+    """in front of the run, low over the water: he comes at the lens"""
+    sc.frame_set(F(T_SKI0 + 0.1)); bpy.context.view_layer.update(); p0 = THEO.root.matrix_world.translation.copy()
+    sc.frame_set(F(T_SKI0 + 1.3)); bpy.context.view_layer.update(); p1 = THEO.root.matrix_world.translation.copy()
+    d = (p1 - p0); d.z = 0; d.normalize(); side = Vector((d.y, -d.x, 0))
+    print('SKI', tuple(round(v, 2) for v in p0), tuple(round(v, 2) for v in p1))
+    return p1 + d * 3.5 + side * 0.15 + Vector((0, 0, 0.95)), p0.lerp(p1, 0.7) + Vector((0, 0, 0.8))
+
+
 def _end_cam():
     return LURE_DOCK + Vector((-0.16, -0.36, 0.07)), LURE_DOCK.lerp(HN0, 0.3)
 
@@ -233,7 +243,7 @@ def _end_cam():
 def shots():
     S = lambda i, w: wt(i, w)
     cut(0.0, 'lure_ecu', _lure_cam, None, 48, 4.0, 0.06, None)
-    cut(S(1, 'SHINIEST') - 0.07, 'theo_low', HT0 + Vector((0.42, -1.3, -0.72)), HT0 + Vector((0.06, -0.3, -0.02)), 26, 4.0, 0.06, None)
+    cut(S(1, 'money') - 0.06, 'theo_low', HT0 + Vector((0.42, -1.3, -0.72)), HT0 + Vector((0.06, -0.3, -0.02)), 26, 4.0, 0.06, None)
     _cu(HN0, (-0.55, -1.45, -0.05), 58, t0=ts(2) - 0.14, name='nils_a')
     cut(ts(3) - 0.08, 'two_a', MID + Vector((-0.2, -2.55, 0.0)), MID + Vector((-0.1, 0.2, -0.3)), 40, 8.0, 0.05, None)
     _cu(HN0, (-0.5, -1.4, -0.02), 72, t0=ts(4) - 0.13, name='nils_b', creep=0.05)
@@ -242,8 +252,9 @@ def shots():
     _cu(HT0, (0.42, -1.45, -0.05), 50, t0=ts(8) - 0.2, name='theo_think', creep=0.05)
     cut(T_SWAP + 0.1, 'theo_sock', HT0 + Vector((0.42, -1.3, -0.72)), HT0 + Vector((0.06, -0.3, -0.02)), 26, 4.0, 0.06, None)
     _cu(HN0, (-0.45, -1.4, 0.0), 74, t0=ts(9) - 0.16, name='nils_no', creep=0.04)
-    cut(te(9) + 0.06, 'cast_wide', Vector((-1.45, -1.75, 1.6)), Vector((0.4, 3.0, 1.2)), 22, 8.0, 0.03, None)
-    cut(T_YANK - 0.02, 'yank', Vector((-1.45, -1.75, 1.6)), Vector((0.4, 3.0, 1.2)), 22, 8.0, 0.0, None)
-    cut(T_SKI0 - 0.04, 'nils_ski', HN0 + Vector((-0.95, -1.75, -0.2)), HN0 + Vector((-0.62, 0, 0.0)), 36, 4.0, 0.03, None)
+    cut(te(9) + 0.06, 'cast_wide', Vector((-1.45, -1.75, 1.6)), Vector((0.4, 3.0, 1.2)), 32, 8.0, 0.03, None)
+    cut(T_YANK - 0.02, 'yank', Vector((-1.45, -1.75, 1.6)), Vector((0.4, 3.0, 1.2)), 32, 8.0, 0.0, None)
+    cut(T_SKI0 - 0.04, 'ski_follow', _ski_cam, None, 85, 8.0, 0.0, None)
+    cut(T_SKI0 + 1.3, 'nils_ski', HN0 + Vector((-0.95, -1.75, -0.2)), HN0 + Vector((-0.62, 0, 0.0)), 36, 4.0, 0.03, None)
     _cu(HN0, (-0.5, -1.45, -0.03), 60, t0=ts(11) - 0.12, name='nils_cta', creep=0.06)
     cut(te(11) + 0.05, 'end_lure', _end_cam, None, 32, 4.0, 0.05, None)
