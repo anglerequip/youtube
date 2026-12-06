@@ -37,7 +37,7 @@ QUEUE = ROOT / "autopilot_queue_tiktok"
 LOG = ROOT / "content" / "ledger" / "tiktok.jsonl"
 API = "https://api.buffer.com"
 UPLOADS = "https://uploads.buffer.com/uploads"
-MAX_PENDING = 8
+MAX_PENDING = 10   # the Buffer free plan holds 10 per channel; 4 a day needs the full room (Caesar, 2026-12-05)
 MIN_GAP = timedelta(hours=4)
 LEAD = timedelta(minutes=15)
 # Caesar, 2026-12-05 ("Do we really need the ai generated tags on tiktok? Can we remove that ... I dont mind risking
@@ -92,7 +92,7 @@ def enqueue(src: Path, pkg: dict, publish_at: str | None = None, now: datetime |
     dst = QUEUE / slug
     dst.mkdir(parents=True)
     shutil.copy2(src / "video.mp4", dst / "video.mp4")
-    tk = {"title": re.sub(r"s*#shortsb", "", pkg["title"], flags=re.I).strip(), "caption": caption(pkg["title"], pkg.get("description", "")),
+    tk = {"title": re.sub(r"\s*#shorts", "", pkg["title"], flags=re.I).strip(), "caption": caption(pkg["title"], pkg.get("description", "")),
           "publish_at": publish_at or pkg.get("publish_at") or _fmt(now),
           "queued_at": _fmt(now), "is_ai_generated": TIKTOK_AI_LABEL,
           "publish_now": bool(pkg.get("publish_now", False))}
