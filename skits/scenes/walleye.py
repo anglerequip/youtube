@@ -13,7 +13,7 @@ def dress():
 
 def act():
     global T_CHOP0, T_CHOP1, BOAT_PARTS
-    T_CHOP0 = te(7) + 0.2; T_CHOP1 = TL_END()
+    T_CHOP0 = wt(8, 'OWN') + 0.3; T_CHOP1 = TL_END()
     BOAT_PARTS = [o for o in bpy.data.objects if o.name.startswith('boat_')]
     for o in BOAT_PARTS: o['_r0'] = tuple(o.rotation_euler); o['_l0'] = tuple(o.location)
     S = lambda i, w: wt(i, w)
@@ -99,6 +99,7 @@ def shots():
     _cu(HT0, (0.4, -1.35, -0.05), 60, t0=ts(3) - 0.1, name='theo_why', creep=0.03, push=(S(3, 'Why'), 1.15))
     _cu(HN0, (-0.5, -1.4, -0.03), 64, t0=te(4) + 0.1, name='nils_b', creep=0.04)
     _cu(HT0, (0.38, -1.3, -0.03), 66, t0=ts(6) - 0.12, name='theo_sung', creep=0.03, push=(S(6, 'SUNGLASSES'), 1.25))
-    cut(T_CHOP0 - 0.15, 'chop_wide', MID + Vector((-0.25, -2.9, 0.15)), MID + Vector((-0.15, 0.2, -0.45)), 32, 8.0, 0.04, None)
+    _cu(HT0, (0.4, -1.35, -0.05), 58, t0=ts(8) - 0.12, name='theo_fine', creep=0.03, push=(S(8, 'OWN'), 1.2))
+    cut(T_CHOP0 - 0.1, 'chop_wide', MID + Vector((-0.25, -2.9, 0.15)), MID + Vector((-0.15, 0.2, -0.45)), 32, 8.0, 0.04, None)
     _cu(HN0, (-0.5, -1.45, -0.03), 60, t0=ts(9) - 0.12, name='nils_cta', creep=0.05)
     cut(te(9) + 0.05, 'end_chop', MID + Vector((-0.25, -2.9, 0.15)), MID + Vector((-0.15, 0.2, -0.45)), 30, 8.0, 0.04, None)
