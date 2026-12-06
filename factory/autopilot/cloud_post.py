@@ -129,7 +129,7 @@ def add_to_playlist(yt, video_id: str, name: str, cache: dict) -> None:
             cache.setdefault("", "")
         if name not in cache:
             made = yt.playlists().insert(part="snippet,status", body={
-                "snippet": {"title": name, "description": f"Counterphysical Shorts: {name.lower()}.",
+                "snippet": {"title": name, "description": f"AnglerMind Shorts: {name.lower()}.",
                             "defaultLanguage": "en"},
                 "status": {"privacyStatus": "public"}}).execute()
             cache[name] = made["id"]

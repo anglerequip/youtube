@@ -39,7 +39,7 @@ def authorize(input_fn=input, print_fn=print) -> str:
     state = secrets.token_urlsafe(16)
     url = AUTH_URL + "?" + urllib.parse.urlencode({"client_key": key, "scope": SCOPES, "response_type": "code",
                                                    "redirect_uri": redirect, "state": state})
-    print_fn(f"Open this link, sign in as @counterphysical and allow access:\n{url}\n")
+    print_fn(f"Open this link, sign in as the AnglerMind TikTok account and allow access:\n{url}\n")
     pasted = input_fn("Paste the full address you were sent to: ").strip()
     q = urllib.parse.parse_qs(urllib.parse.urlparse(pasted).query)
     if q.get("state", [None])[0] != state:

@@ -1,7 +1,34 @@
-# Counterphysical Shorts factory
+# AnglerMind Shorts factory
 
 Read `docs/ARCHITECTURE.md` first. This file is the guide for a Claude session writing new episodes.
 **Every visual must follow the Visual Blueprint below.** It is Caesar's chosen art style.
+
+## AnglerMind (rebrand, Caesar 2026-11-26)
+
+The channel was Counterphysical (counterintuitive physics). It is now **AnglerMind**: YouTube Shorts and TikTok
+marketing for [anglermind.com](https://anglermind.com). Repo `anglerequip/youtube`; the folder on Caesar's PC stays
+`D:\CounterPhysical\` (renaming it would break paths, scheduled tasks and the venv).
+
+- **What AnglerMind is** (read from the site, 2026-11-26): a free web toolkit for anglers, in beta. Omni Map
+  (measured-depth lake maps that rank spots for today), Plan My Trip, Lure Finder, Gear Finder, Solunar score,
+  species guide, catch log, Ask AI. English and Swedish, Swedish lake data. Free, no sign-up, no card; it earns
+  affiliate commission on some gear links. Taglines on the site: "Know the water before the first cast." and
+  "Read the water. Gear up right." Re-check the site before quoting a feature or a number: it is still changing.
+- **Two video types:**
+  1. **Ads** (planned storyboard field `format: ad`, not wired into the factory yet): an original AnglerMind host sells one feature or one angler pain in 20-45 s, in the
+     style module `docs/styles/HOST.md`. Here a call to action is allowed and required: one CTA line at the end
+     ("link in bio" / "anglermind.com"), same wording every video. This overrides "no call to action" in step 4
+     below for ads only.
+  2. **Fishing explainers** (the existing pipeline): counterintuitive fishing science (fish vision, line physics,
+     water temperature) with the same research and honesty rules as before, ending decisively with no CTA.
+- **Honesty is stricter for ads, not looser.** Every feature, number and price said or shown must be true on
+  anglermind.com that day and listed in `claims:` with the page as evidence. No fake testimonials, no invented
+  user counts, no "best in the world", no attacks on named competitors or brands.
+- **Characters are ours.** The host and every side character are original designs. Never parody or imitate an
+  existing character, celebrity, show, film, game or meme character, even renamed. No profanity, no edgy
+  references.
+- The YouTube/TikTok/Facebook account names, handles and avatars are changed by Caesar in each app; code reads
+  the name from `CHANNEL_NAME` (default `AnglerMind`).
 
 ## Writing a new episode
 
@@ -197,7 +224,7 @@ result. Warm daylight, muted colours, soft haze; the only saturated thing on scr
 that signals the phenomenon.
 
 ## 10. Our branding inside this style
-- Small "COUNTERPHYSICAL" wordmark is optional and must stay out of the caption band.
+- Small "ANGLERMIND" wordmark is optional and must stay out of the caption band.
 - Our label cards may use our accent colours, but keep the off-white card + one strong colour rule.
 
 ## 11. Polygon budget (Caesar, 2026-11-20: "increase the poly in the videos")
@@ -223,10 +250,12 @@ Every new or edited model uses at least these segment counts. Prefer more on any
 
 
 ## 12. Optional style modules (Caesar, 2026-11-20)
-Two extra looks studied from TikToks Caesar shared. Use either one whole when the topic fits, or borrow single blocks
+Extra looks studied from TikToks Caesar shared. Use either one whole when the topic fits, or borrow single blocks
 (an overlay, the weather, a caption style) into a normal episode. Both sit on top of sections 1-11 and the honesty rules.
 - **DUO** (`docs/styles/DUO.md`): our two presenters as skeptic + explainer, fast alternating short lines, punch-in
   reaction close-ups, speaker-coloured captions (`caption_style: duo`, beat field `speaker: man|woman`), lighting `clear`.
+- **HOST** (`docs/styles/HOST.md`, 2026-11-26): the ad format. One recurring original host in a new atmospheric
+  set each video, speech on frame 0, product shown in hand and in POV inserts, plain white captions, fixed CTA.
 - **BUILD** (`docs/styles/BUILD.md`): one hero object transforms step by step ("But X... so you Y"), callout labels,
   pill badges, gauges, shrink/grow arrows, dimension brackets, snow/blizzard, freeze and shatter, one-word ALL-CAPS
   captions (`caption_style: build`), lighting `blizzard`.

@@ -1,7 +1,7 @@
 """Cover / thumbnail in the house style (CLAUDE.md, Visual Blueprint sections 6, 7 and 10).
 
 A frame from our own render, with:
-  - a small COUNTERPHYSICAL wordmark at the top (outside the caption band),
+  - a small ANGLERMIND wordmark (the channel name) at the top (outside the caption band),
   - the off-white rounded label card with the one number that matters in red (section 7),
   - a short headline in white with a soft blurred shadow over a gentle dark fade, placed over the
     burned-in caption band so a frame taken from final.mp4 never shows a half caption.

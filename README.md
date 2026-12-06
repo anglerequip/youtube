@@ -1,8 +1,12 @@
-# Counterphysical: science Shorts factory
+# AnglerMind: YouTube Shorts and TikTok factory
 
-Generates original physics and maths YouTube Shorts from code: a real simulation, a free AI voiceover,
-synced captions and generated sound effects, checked automatically and sent to you for approval.
+Marketing Shorts and TikToks for [anglermind.com](https://anglermind.com), the free fishing toolkit (lake
+maps, trip planner, lure and gear finders). Videos are built from code: an original 3D host and world, an AI
+voiceover, synced captions and sound effects, checked automatically and sent to you for approval.
 Nothing is ever uploaded without your explicit approval.
+
+Rebranded from the Counterphysical science channel on 2026-11-26. The physics-explainer machinery (simulations,
+QA, publishing) is kept and reused; see CLAUDE.md "AnglerMind" for what changes for ads.
 
 **Status:** Phases 1-2 done. One finished Short (`falling-slinky`). Telegram approval, YouTube upload
 and analytics are next. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full design, costs

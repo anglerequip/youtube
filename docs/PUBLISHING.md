@@ -3,6 +3,12 @@
 Status 2026-11-19: package generation, approval and the three uploaders are built and tested with
 fakes. Real posting needs the one-time account setup below.
 
+**Rebrand (2026-11-26):** the channel is now AnglerMind. The setup notes below still name the accounts and the
+uploader app "Counterphysical", because those are the names they were registered under. Caesar renames the YouTube
+channel, the TikTok account, the Facebook Page and the Google/TikTok/Meta developer apps himself; until then the
+existing tokens keep working. `docs/index.html` and `docs/privacy.html` (the uploader's public app pages) keep the old
+name on purpose until the developer apps are renamed, so the app reviews still match.
+
 **Approval channel (Caesar, 2026-11-19): the project chat.** For each platform, Claude posts a card
 with the platform's text, the cover and the package hash, and two options: Post and Skip. When Caesar
 taps Post, Claude runs `python -m factory post <slug> <platform> --hash <hash> --by "Caesar via project
